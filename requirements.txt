@@ -1,0 +1,18 @@
+# Exact verified Python dependencies (Python 3.11.1 environment)
+
+# Dataset Collection & Validation
+pandas==3.0.5
+openpyxl==3.1.5
+requests==2.32.5
+beautifulsoup4==4.13.4
+
+# Rules Engine & FastAPI Backend
+pyarrow==23.0.1
+numpy==1.26.4
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.11.3
+
+# Testing
+pytest==8.3.5
+httpx==0.28.1

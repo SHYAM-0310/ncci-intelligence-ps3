@@ -1,0 +1,100 @@
+{
+  "generated_utc": "2026-12-22T19:52:20.625290+00:00",
+  "seed": 20270101,
+  "outputs": {
+    "carrier_normalized_parquet": {
+      "path": "datasets/processed/normalized_claims/carrier_1a_sample_normalized.parquet",
+      "bytes": 3286875,
+      "rows": 93781
+    },
+    "outpatient_normalized_parquet": {
+      "path": "datasets/processed/normalized_claims/outpatient_1_sample_normalized.parquet",
+      "bytes": 4640374,
+      "rows": 238364
+    },
+    "inpatient_normalized_parquet": {
+      "path": "datasets/processed/normalized_claims/inpatient_1_sample_normalized.parquet",
+      "bytes": 606897,
+      "rows": 10000
+    },
+    "carrier_synthetic_parquet": {
+      "path": "datasets/processed/synthetic_enrichment/carrier_1a_sample_synthetic_enriched.parquet",
+      "bytes": 3362698,
+      "rows": 93781
+    },
+    "outpatient_synthetic_parquet": {
+      "path": "datasets/processed/synthetic_enrichment/outpatient_1_sample_synthetic_enriched.parquet",
+      "bytes": 4831169,
+      "rows": 238364
+    },
+    "expected_edit_scenarios_json": {
+      "path": "datasets/processed/test_fixtures/expected_edit_scenarios.json",
+      "bytes": 20366,
+      "scenarios": 10
+    }
+  },
+  "validations": [
+    {
+      "dataset": "normalized_carrier_1a_sample",
+      "records_validated": 93781,
+      "unique_claim_line_ids": 93781,
+      "duplicate_claim_line_ids": 0,
+      "schema_error_count": 0,
+      "sample_errors": [],
+      "passed": true
+    },
+    {
+      "dataset": "normalized_outpatient_1_sample",
+      "records_validated": 238364,
+      "unique_claim_line_ids": 238364,
+      "duplicate_claim_line_ids": 0,
+      "schema_error_count": 0,
+      "sample_errors": [],
+      "passed": true
+    },
+    {
+      "dataset": "normalized_inpatient_1_sample",
+      "records_validated": 10000,
+      "unique_claim_line_ids": 10000,
+      "duplicate_claim_line_ids": 0,
+      "schema_error_count": 0,
+      "sample_errors": [],
+      "passed": true
+    },
+    {
+      "dataset": "synthetic_carrier_1a_sample",
+      "records_validated": 93781,
+      "unique_claim_line_ids": 93781,
+      "duplicate_claim_line_ids": 0,
+      "schema_error_count": 0,
+      "sample_errors": [],
+      "passed": true
+    },
+    {
+      "dataset": "synthetic_outpatient_1_sample",
+      "records_validated": 238364,
+      "unique_claim_line_ids": 238364,
+      "duplicate_claim_line_ids": 0,
+      "schema_error_count": 0,
+      "sample_errors": [],
+      "passed": true
+    }
+  ],
+  "invariants": {
+    "carrier_raw_all_units_none": true,
+    "carrier_raw_all_mods_none": true,
+    "carrier_raw_all_flag_false": true,
+    "outpatient_raw_all_units_none": true,
+    "outpatient_raw_all_flag_false": true,
+    "inpatient_raw_all_hcpcs_none": true,
+    "synthetic_carrier_all_flag_true": true,
+    "synthetic_outpatient_all_flag_true": true
+  },
+  "determinism_check_passed": true,
+  "diagnostics": {
+    "outpatient_null_dos_after_segment1_inheritance": 11,
+    "carrier_synthetic_lines_with_modifier": 9441,
+    "carrier_synthetic_lines_with_units_gt_1": 14111
+  },
+  "all_passed": true
+}

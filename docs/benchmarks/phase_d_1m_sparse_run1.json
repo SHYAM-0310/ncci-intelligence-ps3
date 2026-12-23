@@ -1,0 +1,143 @@
+{
+  "run_id": "run1",
+  "verdict": "PASS",
+  "target_seconds": 60.0,
+  "target_lines_per_second": 16666.67,
+  "mode": "sparse_include_non_violating_false",
+  "environment": {
+    "python": "3.11.1",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+  },
+  "rule_snapshot": {
+    "snapshot_id": "cms_ncci_411c090e5cb1",
+    "loaded_quarters": [
+      "2026_Q4",
+      "2027_Q1"
+    ],
+    "total_ptp_rows": 9020318,
+    "total_mue_rows": 67137,
+    "ptp_versions": {
+      "2026_Q4:hospital": "v323r0",
+      "2026_Q4:practitioner": "v323r0",
+      "2027_Q1:hospital": "v330r0",
+      "2027_Q1:practitioner": "v330r0"
+    },
+    "adj_edges": {
+      "2026_Q4:hospital": 1768659,
+      "2026_Q4:practitioner": 2252087,
+      "2027_Q1:hospital": 1771693,
+      "2027_Q1:practitioner": 2256279
+    }
+  },
+  "dataset": {
+    "seed": 20270101,
+    "total_claims": 270251,
+    "total_lines": 1000000,
+    "lines_by_category": {
+      "practitioner": 650997,
+      "hospital": 349003
+    },
+    "lines_by_quarter": {
+      "2027_Q1": 548378,
+      "2026_Q4": 451622
+    },
+    "claims_by_scenario": {
+      "clean_desynpuf_seed": 188947,
+      "mue_injected": 44752,
+      "ptp_injected": 36552
+    },
+    "claim_size_histogram": {
+      "1": 27060,
+      "2": 54221,
+      "3": 80891,
+      "4": 26974,
+      "5": 27017,
+      "6": 26930,
+      "8": 27158
+    },
+    "source_seeds": [
+      "carrier_1a_sample_synthetic_enriched.parquet",
+      "outpatient_1_sample_synthetic_enriched.parquet"
+    ],
+    "synthetic_overrides_note": "DE-SynPUF Sample 1 provides beneficiary_id, provider_id, and HCPCS procedure-code pools. DOS values (2026_Q4/2027_Q1), units, modifiers, and injected real CMS PTP/MUE scenarios are explicitly synthetic for throughput benchmarking only."
+  },
+  "timings_seconds": {
+    "rule_cold_load": 15.4171,
+    "adjacency_prewarm": 2.0864,
+    "dataset_generation": 12.9727,
+    "claim_warmup": 0.0013,
+    "processing_1m_lines": 40.0963,
+    "serialization_sample_200_claims": 0.0675,
+    "total_elapsed": 72.6515
+  },
+  "throughput": {
+    "lines_per_second": 24939.99,
+    "claims_per_second": 6740.06,
+    "serialization_sample_bytes": 797056
+  },
+  "memory_mb": {
+    "start": {
+      "current_rss_mb": 48.55,
+      "peak_rss_mb": 48.55
+    },
+    "after_load": {
+      "current_rss_mb": 1160.47,
+      "peak_rss_mb": 2277.83
+    },
+    "after_adj": {
+      "current_rss_mb": 1876.77,
+      "peak_rss_mb": 2277.83
+    },
+    "after_generation": {
+      "current_rss_mb": 2420.54,
+      "peak_rss_mb": 2420.54
+    },
+    "before_processing": {
+      "current_rss_mb": 2425.39,
+      "peak_rss_mb": 2436.0
+    },
+    "after_processing": {
+      "current_rss_mb": 3089.5,
+      "peak_rss_mb": 3089.5
+    },
+    "rss_growth_during_processing_mb": 664.11,
+    "peak_rss_mb": 3089.5
+  },
+  "verification": {
+    "input_lines": 1000000,
+    "processed_lines": 1000000,
+    "input_claims": 270251,
+    "processed_claims": 270251,
+    "successful_claims": 270251,
+    "failed_claims": 0,
+    "input_claim_id_sha256": "9457e3e96f5810d13d669cd71c9904797001cd269b224b4da4b6eac43eea031a",
+    "output_claim_id_sha256": "9457e3e96f5810d13d669cd71c9904797001cd269b224b4da4b6eac43eea031a",
+    "exact_id_coverage_match": true,
+    "emitted_explanations": 214951,
+    "skipped_non_violating_explanations": 905107,
+    "missing_provenance_sha256": 0,
+    "mixed_category_count": 0,
+    "mixed_quarter_count": 0,
+    "unexpected_simulation_count": 0
+  },
+  "outcome_counts": {
+    "mue_mai1_violations": 7441,
+    "mue_mai2_violations": 7994,
+    "mue_mai3_violations": 35268,
+    "mue_unresolved": 0,
+    "ptp_bypasses": 0,
+    "ptp_conflicts": 144849,
+    "ptp_unresolved": 19399,
+    "simulation_only_count": 0,
+    "status:EDITS_DETECTED": 105584,
+    "status:MIXED_OUTCOMES": 5545,
+    "status:NO_DETECTED_EDITS": 149359,
+    "status:UNRESOLVED_EVALUATIONS": 9763,
+    "total_bypassed": 0,
+    "total_conflicts": 195552,
+    "total_edits": 1120058,
+    "total_non_violating": 905107,
+    "total_unresolved": 19399
+  }
+}

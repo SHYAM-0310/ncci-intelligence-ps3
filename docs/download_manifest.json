@@ -1,0 +1,777 @@
+{
+  "downloads": {
+    "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "practitioner",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+      "relative_path": "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 409866,
+      "sha256": "dae4b7a1c31c9932bfb49f60fffdd8f823f65735b8b92f4561aad5e68476fcc9",
+      "downloaded_utc": "2026-12-22T19:47:09.014012+00:00",
+      "extracted_files": [
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.xlsx",
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.csv"
+      ]
+    },
+    "datasets/mue/hospital/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "hospital",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip",
+      "relative_path": "datasets/mue/hospital/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 415367,
+      "sha256": "bd0b790581eace654995a0db9bd3f534236ec3b1736cf8d0079dd1f3aadd00d3",
+      "downloaded_utc": "2026-12-22T19:47:09.021147+00:00",
+      "extracted_files": [
+        "datasets/mue/hospital/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_01-01-2027_R1.xlsx",
+        "datasets/mue/hospital/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_01-01-2027_R1.csv"
+      ]
+    },
+    "datasets/mue/dme/medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "dme",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip",
+      "relative_path": "datasets/mue/dme/medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 98941,
+      "sha256": "bdac9f4b77896c495bd7294d4b919f9436cf8d2767abf399973980f9e8a913c1",
+      "downloaded_utc": "2026-12-22T19:47:09.025541+00:00",
+      "extracted_files": [
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_01-01-2027.xlsx",
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_01-01-2027.csv"
+      ]
+    },
+    "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions.zip": {
+      "dataset": "mue",
+      "category": "practitioner",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "quarterly_changes",
+      "filename": "medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions.zip",
+      "relative_path": "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 20769,
+      "sha256": "dc09a1be53deaab940edc005500426549f4aaf204958d5b7d1fc0881537816e2",
+      "downloaded_utc": "2026-12-22T19:47:09.027723+00:00",
+      "extracted_files": [
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions/MCR_MUE_PRA_Additions_Eff_01-01-2027.txt",
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions/MCR_MUE_PRA_Changes_Eff_01-01-2027_R1.xlsx",
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions/MCR_MUE_PRA_Revisions_Eff_01-01-2027_R1.txt",
+        "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions/MCR_MUE_PRA_Deletions_Eff_01-01-2027.txt"
+      ]
+    },
+    "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions.zip": {
+      "dataset": "mue",
+      "category": "hospital",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "quarterly_changes",
+      "filename": "medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions.zip",
+      "relative_path": "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 20234,
+      "sha256": "633dca83da192ba5ac1c0f7495996410c0797827d1c89447094eddd3689a980e",
+      "downloaded_utc": "2026-12-22T19:47:09.029981+00:00",
+      "extracted_files": [
+        "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions/MCR_MUE_OPH_Deletions_Eff_01-01-2027.txt",
+        "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions/MCR_MUE_OPH_Changes_Eff_01-01-2027_R1.xlsx",
+        "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions/MCR_MUE_OPH_Revisions_Eff_01-01-2027_R1.txt",
+        "datasets/mue/hospital/medicare-ncci-q1-2027-oph-mue-quarterly-additions-deletions-revisions/MCR_MUE_OPH_Additions_Eff_01-01-2027.txt"
+      ]
+    },
+    "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions.zip": {
+      "dataset": "mue",
+      "category": "dme",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "quarterly_changes",
+      "filename": "medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions.zip",
+      "relative_path": "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 17581,
+      "sha256": "1f77f45088608faa6d93f8cc9df26e5850682cd1410c4fae52dcd5d083d3d071",
+      "downloaded_utc": "2026-12-22T19:47:09.031570+00:00",
+      "extracted_files": [
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions/MCR_MUE_DME_Revisions_Eff_01-01-2027.txt",
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions/MCR_MUE_DME_Additions_Eff_01-01-2027.txt",
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions/MCR_MUE_DME_Changes_Eff_01-01-2027.xlsx",
+        "datasets/mue/dme/medicare-ncci-q1-2027-dme-mue-quarterly-additions-deletions-revisions/MCR_MUE_DME_Deletions_Eff_01-01-2027.txt"
+      ]
+    },
+    "datasets/mue/practitioner/medicare-ncci-2026-q4-practitioner-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "practitioner",
+      "version": "Q4 2026 (Effective 2026-10-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-2026-q4-practitioner-services-mue-table.zip",
+      "relative_path": "datasets/mue/practitioner/medicare-ncci-2026-q4-practitioner-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-practitioner-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 407831,
+      "sha256": "4574336755ba4e49b7c8ec07de5b74d3f0b8593e3e6192013631724981180d00",
+      "downloaded_utc": "2026-12-22T19:47:09.038439+00:00",
+      "extracted_files": [
+        "datasets/mue/practitioner/medicare-ncci-2026-q4-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_10-01-2026.xlsx",
+        "datasets/mue/practitioner/medicare-ncci-2026-q4-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_10-01-2026.csv"
+      ]
+    },
+    "datasets/mue/hospital/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "hospital",
+      "version": "Q4 2026 (Effective 2026-10-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table.zip",
+      "relative_path": "datasets/mue/hospital/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 411713,
+      "sha256": "a45ee8194cf06a2d733850f4b694d1feca08b1b55a0121b8e86574436440b4a6",
+      "downloaded_utc": "2026-12-22T19:47:09.045799+00:00",
+      "extracted_files": [
+        "datasets/mue/hospital/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_10-01-2026.xlsx",
+        "datasets/mue/hospital/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_10-01-2026.csv"
+      ]
+    },
+    "datasets/mue/dme/medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip": {
+      "dataset": "mue",
+      "category": "dme",
+      "version": "Q4 2026 (Effective 2026-10-01)",
+      "type": "full_table",
+      "filename": "medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip",
+      "relative_path": "datasets/mue/dme/medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-dme-supplier-services-mue-table.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 97578,
+      "sha256": "ab0d63ff45b3855ff5b0c7afbcb8166583ea9fe50d78f7196eeea5998f5d36bd",
+      "downloaded_utc": "2026-12-22T19:47:09.048815+00:00",
+      "extracted_files": [
+        "datasets/mue/dme/medicare-ncci-2026-q4-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_10-01-2026.csv",
+        "datasets/mue/dme/medicare-ncci-2026-q4-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_10-01-2026.xlsx"
+      ]
+    },
+    "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "quarterly_changes",
+      "filename": "medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 252266,
+      "sha256": "9ebd9d8e957558afd5f615fa1c1eb0f68cbff2f09e3bc9f6819d5164d9953edb",
+      "downloaded_utc": "2026-12-22T20:25:24.869499+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_Deletions_Eff_01-01-2027.txt",
+        "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_Additions_Eff_01-01-2027.txt",
+        "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_CCMIChgs_Eff_01-01-2027.txt",
+        "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_Changes_Eff_01-01-2027.xlsx"
+      ]
+    },
+    "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 (Effective 2027-01-01)",
+      "type": "quarterly_changes",
+      "filename": "medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions.zip",
+      "source_url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions.zip",
+      "status": "skipped_existing_valid",
+      "http_status": null,
+      "size_bytes": 219745,
+      "sha256": "12f4e7717944e3976761db4c15735b7058ac745f697f9018e18c4a491fa96435",
+      "downloaded_utc": "2026-12-22T20:25:24.886823+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_Deletions_Eff_01-01-2027.txt",
+        "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_Additions_Eff_01-01-2027.txt",
+        "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_CCMIChgs_Eff_01-01-2027.txt",
+        "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_Changes_Eff_01-01-2027.xlsx"
+      ]
+    },
+    "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f1 (675,047 records: 0001A/0591T -- 25393/G0471)",
+      "filename": "medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.238313+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f2 (674,880 records: 25394/01810 -- 37236/J2001)",
+      "filename": "medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.238857+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f3 (675,176 records: 37237/0075T -- 62287/G0471)",
+      "filename": "medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.238857+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f4 (616,753 records: 62288/61020 -- U0003/U0004)",
+      "filename": "medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.238857+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f1 (475,118 records: 0001A/0591T -- 24105/G0471)",
+      "filename": "medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.238857+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f2 (474,975 records: 24110/0216T -- 36260/G0471)",
+      "filename": "medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f3 (474,870 records: 36261/0213T -- 61558/G0471)",
+      "filename": "medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f4 (446,972 records: 61559/0213T -- U0003/U0004)",
+      "filename": "medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f1 (675,157 records: 0001A/0591T -- 25400/G0471)",
+      "filename": "medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f1.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f1.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f2 (674,914 records: 25405/01810 -- 37238/J2001)",
+      "filename": "medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f3 (675,035 records: 37239/0075T -- 62291/G0471)",
+      "filename": "medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f3.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f3.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f4 (612,539 records: 62292/01912 -- U0003/U0004)",
+      "filename": "medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip",
+      "relative_path": "datasets/ptp/practitioner/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-2026-q4-hospital-ptp-edits-ccioph-v323r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f1 (475,042 records: 0001A/0591T -- 24115/G0471)",
+      "filename": "medicare-ncci-2026-q4-hospital-ptp-edits-ccioph-v323r0-f1.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-2026-q4-hospital-ptp-edits-ccioph-v323r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026-q4-hospital-ptp-edits-ccioph-v323r0-f1.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f2 (474,962 records: 24116/0213T -- 36400/C8950)",
+      "filename": "medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f2.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f2.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f3 (475,041 records: 36405/0213T -- 61564/G0471)",
+      "filename": "medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f3.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f3.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f4 (443,837 records: 61566/0213T -- U0003/U0004)",
+      "filename": "medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f4.zip",
+      "relative_path": "datasets/ptp/hospital/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f4.zip",
+      "status": "pending_manual_ama_license",
+      "note": "Requires manual click-through acceptance of the AMA CPT End User License Agreement.",
+      "checked_utc": "2026-12-22T19:40:42.239420+00:00"
+    },
+    "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip": {
+      "dataset": "desynpuf",
+      "category": "carrier_claims",
+      "version": "DE1.0 Sample 1 (2008-2010) Part 1A",
+      "type": "claims_csv",
+      "filename": "DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+      "relative_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+      "source_url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+      "status": "downloaded",
+      "http_status": 200,
+      "size_bytes": 113217928,
+      "sha256": "4b4038b5f6cd9c524fa3a655a3f467aef01af56c3cae0f08902a35a9945bed97",
+      "downloaded_utc": "2026-12-22T19:42:05.547615+00:00",
+      "extracted_files": [
+        "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.csv"
+      ]
+    },
+    "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip": {
+      "dataset": "desynpuf",
+      "category": "carrier_claims",
+      "version": "DE1.0 Sample 1 (2008-2010) Part 1B",
+      "type": "claims_csv",
+      "filename": "DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip",
+      "relative_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip",
+      "source_url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip",
+      "status": "downloaded",
+      "http_status": 200,
+      "size_bytes": 113267827,
+      "sha256": "99149d9d40e3a1556264be87a26909f829f283366293798aab81b88e2a0f3acd",
+      "downloaded_utc": "2026-12-22T19:43:22.371992+00:00",
+      "extracted_files": [
+        "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.csv"
+      ]
+    },
+    "datasets/desynpuf/inpatient_claims/de1_0_2008_to_2010_inpatient_claims_sample_1.zip": {
+      "dataset": "desynpuf",
+      "category": "inpatient_claims",
+      "version": "DE1.0 Sample 1 (2008-2010)",
+      "type": "claims_csv",
+      "filename": "de1_0_2008_to_2010_inpatient_claims_sample_1.zip",
+      "relative_path": "datasets/desynpuf/inpatient_claims/de1_0_2008_to_2010_inpatient_claims_sample_1.zip",
+      "source_url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_inpatient_claims_sample_1.zip",
+      "status": "downloaded",
+      "http_status": 200,
+      "size_bytes": 4162147,
+      "sha256": "ac25124184d22863aff538607097d2d0c880d19f7d58f882f9d31129c492d893",
+      "downloaded_utc": "2026-12-22T19:43:25.607285+00:00",
+      "extracted_files": [
+        "datasets/desynpuf/inpatient_claims/DE1_0_2008_to_2010_Inpatient_Claims_Sample_1.csv"
+      ]
+    },
+    "datasets/desynpuf/outpatient_claims/de1_0_2008_to_2010_outpatient_claims_sample_1.zip": {
+      "dataset": "desynpuf",
+      "category": "outpatient_claims",
+      "version": "DE1.0 Sample 1 (2008-2010)",
+      "type": "claims_csv",
+      "filename": "de1_0_2008_to_2010_outpatient_claims_sample_1.zip",
+      "relative_path": "datasets/desynpuf/outpatient_claims/de1_0_2008_to_2010_outpatient_claims_sample_1.zip",
+      "source_url": "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_outpatient_claims_sample_1.zip",
+      "status": "downloaded",
+      "http_status": 200,
+      "size_bytes": 34456300,
+      "sha256": "7c94a94c8c676511d0bbea2dae3e6511980bdb8e44003285a0619a7ef38f9495",
+      "downloaded_utc": "2026-12-22T19:43:46.844424+00:00",
+      "extracted_files": [
+        "datasets/desynpuf/outpatient_claims/DE1_0_2008_to_2010_Outpatient_Claims_Sample_1.csv"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v330r0-f1_0.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f1 (675,047 records: 0001A/0591T -- 25393/G0471)",
+      "filename": "ccipra-v330r0-f1_0.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v330r0-f1_0.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+      "status": "present_manual_download",
+      "size_bytes": 20203826,
+      "sha256": "87e0e6af5deff55cd7b6eb54d4c1e8e0c9a21d381d0d2eb66bfcb6813e41ffe3",
+      "checked_utc": "2026-12-22T20:25:25.499440+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v330r0-f1_0/ccipra-v330r0-f1.TXT",
+        "datasets/ptp/practitioner/ccipra-v330r0-f1_0/ccipra-v330r0-f1.xlsx"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v330r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f2 (674,880 records: 25394/01810 -- 37236/J2001)",
+      "filename": "ccipra-v330r0-f2.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v330r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+      "status": "present_manual_download",
+      "size_bytes": 19183815,
+      "sha256": "a1f660174121ac659b0418f572fd14034f5f656e4e2451dec011bf970a688566",
+      "checked_utc": "2026-12-22T20:25:26.080344+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v330r0-f2/ccipra-v330r0-f2.TXT",
+        "datasets/ptp/practitioner/ccipra-v330r0-f2/ccipra-v330r0-f2.xlsx"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v330r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f3 (675,176 records: 37237/0075T -- 62287/G0471)",
+      "filename": "ccipra-v330r0-f3.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v330r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+      "status": "present_manual_download",
+      "size_bytes": 19222531,
+      "sha256": "e0710c82170c28d363987216a8716fafef008b262b741b4df8fb4bfe005d538e",
+      "checked_utc": "2026-12-22T20:25:26.670868+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v330r0-f3/ccipra-v330r0-f3.txt",
+        "datasets/ptp/practitioner/ccipra-v330r0-f3/ccipra-v330r0-f3.xlsx"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v330r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f4 (616,753 records: 62288/61020 -- U0003/U0004)",
+      "filename": "ccipra-v330r0-f4.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v330r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip",
+      "status": "present_manual_download",
+      "size_bytes": 17907618,
+      "sha256": "5d4740595fb731b26c1aea3ff921ee940396c8a4858df04e40faf44110454e62",
+      "checked_utc": "2026-12-22T20:25:27.188828+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v330r0-f4/ccipra-v330r0-f4.xlsx",
+        "datasets/ptp/practitioner/ccipra-v330r0-f4/ccipra-v330r0-f4.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v330r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f1 (475,118 records: 0001A/0591T -- 24105/G0471)",
+      "filename": "ccioph-v330r0-f1.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v330r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13915677,
+      "sha256": "fe917b48b47d8b1254e132fc7cd9cafc9c32fe7fe7ada9a0c51e0f09698f2473",
+      "checked_utc": "2026-12-22T20:25:27.567848+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v330r0-f1/ccioph-v330r0-f1.xlsx",
+        "datasets/ptp/hospital/ccioph-v330r0-f1/ccioph-v330r0-f1.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v330r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f2 (474,975 records: 24110/0216T -- 36260/G0471)",
+      "filename": "ccioph-v330r0-f2.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v330r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13786095,
+      "sha256": "ee5292c2f4bafec0e170f09529b678ef656e5b4eec6652adf2f9fb735033abca",
+      "checked_utc": "2026-12-22T20:25:27.946662+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v330r0-f2/ccioph-v330r0-f2.xlsx",
+        "datasets/ptp/hospital/ccioph-v330r0-f2/ccioph-v330r0-f2.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v330r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f3 (474,870 records: 36261/0213T -- 61558/G0471)",
+      "filename": "ccioph-v330r0-f3.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v330r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13810172,
+      "sha256": "1b824e24925787ca8c477da850b9d4ba839bb21c66a803ad4aa5119f7260b3ff",
+      "checked_utc": "2026-12-22T20:25:28.295824+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v330r0-f3/ccioph-v330r0-f3.xlsx",
+        "datasets/ptp/hospital/ccioph-v330r0-f3/ccioph-v330r0-f3.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v330r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q1 2027 v330r0 (Effective 2027-01-01)",
+      "type": "full_table",
+      "part": "f4 (446,972 records: 61559/0213T -- U0003/U0004)",
+      "filename": "ccioph-v330r0-f4.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v330r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13092940,
+      "sha256": "7e563fe2d7ce2c702d6103daafd77daa4f71a73f52e1598cf34d81b977e36039",
+      "checked_utc": "2026-12-22T20:25:28.629545+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v330r0-f4/ccioph-v330r0-f4.xlsx",
+        "datasets/ptp/hospital/ccioph-v330r0-f4/ccioph-v330r0-f4.txt"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v323r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f1 (675,157 records: 0001A/0591T -- 25400/G0471)",
+      "filename": "ccipra-v323r0-f1.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v323r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f1.zip",
+      "status": "present_manual_download",
+      "size_bytes": 20238121,
+      "sha256": "40adc15de0b5cf9470f874b4a0183a2edb285783f2c1c3db35ab27e1a0b032e2",
+      "checked_utc": "2026-12-22T20:25:29.148772+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v323r0-f1/ccipra-v323r0-f1.xlsx",
+        "datasets/ptp/practitioner/ccipra-v323r0-f1/ccipra-v323r0-f1.TXT"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v323r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f2 (674,914 records: 25405/01810 -- 37238/J2001)",
+      "filename": "ccipra-v323r0-f2.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v323r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip",
+      "status": "present_manual_download",
+      "size_bytes": 19186336,
+      "sha256": "e0c916cc5b0bf1b7d1dea454a02f024fa1f8b8c819da0f86f144ab1d6ff5343d",
+      "checked_utc": "2026-12-22T20:25:29.627020+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v323r0-f2/ccipra-v323r0-f2.xlsx",
+        "datasets/ptp/practitioner/ccipra-v323r0-f2/ccipra-v323r0-f2.TXT"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v323r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f3 (675,035 records: 37239/0075T -- 62291/G0471)",
+      "filename": "ccipra-v323r0-f3.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v323r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f3.zip",
+      "status": "present_manual_download",
+      "size_bytes": 19812296,
+      "sha256": "79024324e5f2ac9666a5183c9b256a79cd217f1c495d0f69d53c2a1b9d98b208",
+      "checked_utc": "2026-12-22T20:25:30.120307+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v323r0-f3/ccipra-v323r0-f3.xlsx",
+        "datasets/ptp/practitioner/ccipra-v323r0-f3/ccipra-v323r0-f3.txt"
+      ]
+    },
+    "datasets/ptp/practitioner/ccipra-v323r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "practitioner",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f4 (612,539 records: 62292/01912 -- U0003/U0004)",
+      "filename": "ccipra-v323r0-f4.zip",
+      "relative_path": "datasets/ptp/practitioner/ccipra-v323r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip",
+      "status": "present_manual_download",
+      "size_bytes": 17884951,
+      "sha256": "028a6d91e27ab177a70f125db22f3f3e898f66345852e7f5470e2065796ef545",
+      "checked_utc": "2026-12-22T20:25:30.579421+00:00",
+      "extracted_files": [
+        "datasets/ptp/practitioner/ccipra-v323r0-f4/ccipra-v323r0-f4.xlsx",
+        "datasets/ptp/practitioner/ccipra-v323r0-f4/ccipra-v323r0-f4.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v323r0-f1.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f1 (475,042 records: 0001A/0591T -- 24115/G0471)",
+      "filename": "ccioph-v323r0-f1.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v323r0-f1.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026-q4-hospital-ptp-edits-ccioph-v323r0-f1.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13905034,
+      "sha256": "fdf7651190e17f601e9a7112ea9a3107d078469c3bb49a42a79785afc4e83fe6",
+      "checked_utc": "2026-12-22T20:25:30.929997+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v323r0-f1/ccioph-v323r0-f1.xlsx",
+        "datasets/ptp/hospital/ccioph-v323r0-f1/ccioph-v323r0-f1.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v323r0-f2.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f2 (474,962 records: 24116/0213T -- 36400/C8950)",
+      "filename": "ccioph-v323r0-f2.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v323r0-f2.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f2.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13785334,
+      "sha256": "5f39fb6295824ad7199a10eb97c91d478def1ad1a06052dda4879c25efd7004f",
+      "checked_utc": "2026-12-22T20:25:31.268557+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v323r0-f2/ccioph-v323r0-f2.xlsx",
+        "datasets/ptp/hospital/ccioph-v323r0-f2/ccioph-v323r0-f2.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v323r0-f3.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f3 (475,041 records: 36405/0213T -- 61564/G0471)",
+      "filename": "ccioph-v323r0-f3.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v323r0-f3.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f3.zip",
+      "status": "present_manual_download",
+      "size_bytes": 13776497,
+      "sha256": "e323c7c723c9a8ba67e01e6c82f695e2e605877f1404b4d9a02e133c16b685a9",
+      "checked_utc": "2026-12-22T20:25:31.612752+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v323r0-f3/ccioph-v323r0-f3.xlsx",
+        "datasets/ptp/hospital/ccioph-v323r0-f3/ccioph-v323r0-f3.txt"
+      ]
+    },
+    "datasets/ptp/hospital/ccioph-v323r0-f4.zip": {
+      "dataset": "ptp",
+      "category": "hospital",
+      "version": "Q4 2026 v323r0 (Effective 2026-10-01)",
+      "type": "full_table",
+      "part": "f4 (443,837 records: 61566/0213T -- U0003/U0004)",
+      "filename": "ccioph-v323r0-f4.zip",
+      "relative_path": "datasets/ptp/hospital/ccioph-v323r0-f4.zip",
+      "source_url": "https://www.cms.gov/license/ama?file=/files/zip/medicare-ncci-2026q4-hospital-ptp-edits-ccioph-v323r0-f4.zip",
+      "status": "present_manual_download",
+      "size_bytes": 12964356,
+      "sha256": "0e731c4c0f5a2150d1c7d9fced946f2ac06421a538b7a78fc093bf17eb64912b",
+      "checked_utc": "2026-12-22T20:25:31.951408+00:00",
+      "extracted_files": [
+        "datasets/ptp/hospital/ccioph-v323r0-f4/ccioph-v323r0-f4.xlsx",
+        "datasets/ptp/hospital/ccioph-v323r0-f4/ccioph-v323r0-f4.txt"
+      ]
+    }
+  },
+  "last_updated_utc": "2026-12-22T20:25:31.985937+00:00"
+}

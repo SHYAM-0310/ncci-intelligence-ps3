@@ -1,0 +1,215 @@
+import { useCallback, useEffect, useState } from "react";
+import { SkeletonKpiGrid } from "../components/Skeleton";
+import { StatusBadge } from "../components/StatusBadge";
+import { apiClient, ApiError } from "../services/apiClient";
+import type { ActiveRuleBundleResponse, RuleVersionsResponse } from "../types/api";
+
+export function CmsReferencePage() {
+  const [versions, setVersions] = useState<RuleVersionsResponse | null>(null);
+  const [active, setActive] = useState<ActiveRuleBundleResponse | null>(null);
+  const [quarterFilter, setQuarterFilter] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [vRes, aRes] = await Promise.all([
+        apiClient.getCmsVersions(),
+        apiClient.getCmsActive(),
+      ]);
+      setVersions(vRes);
+      setActive(aRes);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.detail : "Failed to load CMS rule metadata.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const matchRow = (quarter: string, category: string) =>
+    (!quarterFilter || quarter === quarterFilter) &&
+    (!categoryFilter || category === categoryFilter);
+
+  const ptpFiltered = versions?.ptp_tables.filter((t) => matchRow(t.quarter, t.category)) ?? [];
+  const mueFiltered = versions?.mue_tables.filter((t) => matchRow(t.quarter, t.category)) ?? [];
+
+  return (
+    <div>
+      <div className="page-header">
+        <div>
+          <h2>CMS Reference</h2>
+          <p>Authoritative read-only CMS NCCI PTP and MUE baseline tables loaded in memory. Editing is disabled by design.</p>
+        </div>
+        <button type="button" className="btn" onClick={() => void load()} disabled={loading}>
+          Refresh
+        </button>
+      </div>
+
+      {error && <div className="alert alert-error">{error}</div>}
+
+      {loading && !active ? (
+        <SkeletonKpiGrid count={3} />
+      ) : (
+        active && (
+          <div className="grid-3-inline">
+            <div className="metric-cell">
+              <div className="metric-label">Total PTP Rows</div>
+              <div className="metric-value">{active.total_ptp_rows.toLocaleString()}</div>
+              <div className="metric-sub">Practitioner &amp; Hospital · 4 full tables</div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-label">Total MUE Rows</div>
+              <div className="metric-value">{active.total_mue_rows.toLocaleString()}</div>
+              <div className="metric-sub">Practitioner, Hospital &amp; DME · 6 full tables</div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-label">Loaded Release Quarters</div>
+              <div className="metric-value">{active.loaded_quarters.length}</div>
+              <div className="metric-sub mono">
+                {active.loaded_quarters.join(", ")} · {active.snapshot_id}
+              </div>
+            </div>
+          </div>
+        )
+      )}
+
+      {versions && (
+        <>
+          <section className="sheet" style={{ padding: "14px 20px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+              <span className="section-overline" style={{ margin: 0 }}>Filter Tables</span>
+              <select
+                aria-label="Filter by quarter"
+                value={quarterFilter}
+                onChange={(e) => setQuarterFilter(e.target.value)}
+                style={{ minWidth: 150 }}
+              >
+                <option value="">All quarters</option>
+                {(active?.loaded_quarters ?? []).map((q) => (
+                  <option key={q} value={q}>{q}</option>
+                ))}
+              </select>
+              <select
+                aria-label="Filter by category"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                style={{ minWidth: 150 }}
+              >
+                <option value="">All categories</option>
+                <option value="practitioner">practitioner</option>
+                <option value="hospital">hospital</option>
+                <option value="dme">dme</option>
+              </select>
+              {(quarterFilter || categoryFilter) && (
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    setQuarterFilter("");
+                    setCategoryFilter("");
+                  }}
+                >
+                  Clear Filters
+                </button>
+              )}
+              <span className="badge badge-muted" style={{ marginLeft: "auto" }}>Authoritative Read-Only</span>
+            </div>
+          </section>
+
+          <section className="sheet">
+            <div className="sheet-header">
+              <div>
+                <h3>Official CMS PTP Tables</h3>
+                <div className="muted">Procedure-to-Procedure quarterly edit tables</div>
+              </div>
+              <span className="badge badge-muted mono">{ptpFiltered.length} of {versions.ptp_tables.length} tables</span>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Quarter</th>
+                    <th>Category</th>
+                    <th>Version</th>
+                    <th>Total Rows</th>
+                    <th>Active</th>
+                    <th>Deleted</th>
+                    <th>Exact Dups</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ptpFiltered.map((t) => (
+                    <tr key={`${t.quarter}-${t.category}`}>
+                      <td className="mono">{t.quarter}</td>
+                      <td>{t.category}</td>
+                      <td className="mono">{t.version ?? "—"}</td>
+                      <td className="mono">{t.row_count.toLocaleString()}</td>
+                      <td className="mono">{t.active_row_count.toLocaleString()}</td>
+                      <td className="mono">{t.deleted_row_count.toLocaleString()}</td>
+                      <td className="mono">{t.duplicate_exact_row_count}</td>
+                      <td><StatusBadge value={t.completeness_status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="sheet">
+            <div className="sheet-header">
+              <div>
+                <h3>Official CMS MUE Tables</h3>
+                <div className="muted">Medically Unlikely Edits quarterly tables</div>
+              </div>
+              <span className="badge badge-muted mono">{mueFiltered.length} of {versions.mue_tables.length} tables</span>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Quarter</th>
+                    <th>Category</th>
+                    <th>Total Rows</th>
+                    <th>Source File</th>
+                    <th>SHA-256</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mueFiltered.map((t) => (
+                    <tr key={`${t.quarter}-${t.category}`}>
+                      <td className="mono">{t.quarter}</td>
+                      <td>{t.category}</td>
+                      <td className="mono">{t.row_count.toLocaleString()}</td>
+                      <td className="mono">{t.table_file}</td>
+                      <td className="mono" title={t.parquet_sha256}>{t.parquet_sha256.slice(0, 16)}…</td>
+                      <td><StatusBadge value={t.completeness_status} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {versions.unavailable_historical_eras.length > 0 && (
+            <div className="alert alert-warning">
+              <strong>Historical Coverage Limitations:</strong> {versions.unavailable_historical_eras.join("; ")}
+            </div>
+          )}
+        </>
+      )}
+
+      {!versions && !loading && !error && (
+        <div className="empty-state">No CMS metadata available.</div>
+      )}
+    </div>
+  );
+}

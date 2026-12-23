@@ -1,0 +1,13 @@
+# Known Limitations & Disclosures — **NCCI INTELLIGENCE**
+
+1. **Historical CMS NCCI Rules (`2008–2010`) Unavailable:** Official CMS quarterly PTP and MUE archives for `2008_Q1–2010_Q4` are not publicly downloadable from CMS archive pages. Strict DOS mode explicitly rejects `2008–2010` claims rather than silently applying modern `2026_Q4`/`2027_Q1` rules.
+2. **DE-SynPUF Source Limitations:** Raw DE-SynPUF Sample 1 (`2008–2010`) lacks modifiers, billed units, line-level DOS, and inpatient HCPCS codes. `SEGMENT=2` records can have missing dates and orphan segments.
+3. **Synthetic Benchmark Enrichment:** Throughput benchmarks use DE-SynPUF Sample 1 for beneficiary/provider/procedure code pools only. `2026_Q4`/`2027_Q1` DOS values, units, modifiers, and injected CMS conflict scenarios are explicitly synthetic and labeled as such.
+4. **No Authentication / RBAC Middleware:** All API endpoints (including `POST /api/v1/rules/reload` and custom-rule approval/publish/rollback) are unauthenticated. The application is intended strictly for localhost (`127.0.0.1`) single-user demonstration; OAuth2/JWT + RBAC + TLS + rate limiting are required before any multi-user deployment.
+5. **1M Benchmark Scope (CMS-Only Sparse Mode):** The verified `40.0963s` and `40.4136s` 1,000,000-claim-line benchmarks measure **CMS-only opt-in sparse batch processing** (`include_non_violating=False`). They do **not** include custom-rule overlays.
+6. **Full JSON Serialization & Cold Load Excluded:** Rule cold load (`~15.5s`), adjacency pre-warm (`~2.0s`), dataset generation (`~12.5s`), and full JSON serialization of all `270,251` claims are timed separately and excluded from the `40.10s` processing metric.
+7. **Verbose Mode 1M Result Is Projected:** Default API verbose mode (`include_non_violating=True`) was measured at `100K` lines (`7.01s`, `14,255.63 lines/sec`), which projects to `~70.15s` at `1M`; it has **not** been measured at `1M` lines.
+8. **Deterministic Template Parser (No LLM):** `NLRuleParser` uses deterministic regex/templates for safety and zero external dependency. Novel phrasing outside supported templates returns `NEEDS_CLARIFICATION` or `UNSUPPORTED`.
+9. **Single-Host SQLite Persistence:** Custom rules use local SQLite in WAL mode; multi-node horizontal scaling would require migrating to PostgreSQL.
+10. **No Automated Frontend Unit Test Suite:** Backend has `137` passing pytest tests; frontend relies on `tsc --noEmit`, `vite build`, and live browser E2E checks (no Vitest/Playwright CI runner).
+11. **Modifier Indicator `1` Clinical Documentation:** When an NCCI-associated modifier accompanies a modifier-`1` PTP edit, the engine flags `NEEDS_MODIFIER_VALIDATION` rather than assuming clinical documentation justifies bypass.

@@ -1,0 +1,67 @@
+# Raw and extracted official CMS datasets (large / AMA-licensed files)
+datasets/**/*.zip
+datasets/**/*.csv
+datasets/**/*.txt
+datasets/**/*.TXT
+datasets/**/*.xlsx
+datasets/**/*.xls
+datasets/**/*.XLSX
+datasets/**/*.XLS
+datasets/**/*.pdf
+datasets/**/*.part
+
+# Keep folder structure tracked if empty
+!datasets/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases & WAL/SHM sidecar files (local custom-rule state)
+*.duckdb
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3*
+*.db
+*.db-wal
+*.db-shm
+datasets/processed/custom_rules/*.db*
+
+# Generated bulk claim / temporary Parquets
+*.parquet
+tmp/
+
+# Fixture under separate licensing review (kept locally; excluded from public distribution)
+datasets/processed/test_fixtures/expected_edit_scenarios.json
+
+# Note: processed CMS/AMA-derived PTP & MUE Parquets remain ignored above by `*.parquet`
+# so they are excluded from public distribution while local working copies stay intact.

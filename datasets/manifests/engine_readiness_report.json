@@ -1,0 +1,135 @@
+{
+  "generated_utc": "2026-12-22T20:28:27.632161+00:00",
+  "overall_readiness_status": "READY_WITH_DOCUMENTED_LIMITATIONS",
+  "exit_code": 0,
+  "strict_ptp_mode": true,
+  "hard_failures": [],
+  "documented_limitations": [
+    "Historical 2008-2010 CMS NCCI PTP and MUE raw tables are NOT AVAILABLE publicly on official CMS archive pages.",
+    "DE-SynPUF Sample 1 lacks modifiers, billed units, line-level DOS, and POS; Inpatient HCPCS_CD_1..45 are 100% null; Outpatient has 278 orphan SEGMENT=2 rows and 7,655 cross-segment PRVDR_NUM mismatches."
+  ],
+  "checks": {
+    "mue_standardized": {
+      "count": 6,
+      "expected": 6,
+      "passed": true,
+      "files": [
+        {
+          "path": "datasets/processed/rules/mue/2026_Q4/practitioner.parquet",
+          "rows": 15212,
+          "ok": true
+        },
+        {
+          "path": "datasets/processed/rules/mue/2026_Q4/hospital.parquet",
+          "rows": 15162,
+          "ok": true
+        },
+        {
+          "path": "datasets/processed/rules/mue/2026_Q4/dme.parquet",
+          "rows": 3109,
+          "ok": true
+        },
+        {
+          "path": "datasets/processed/rules/mue/2027_Q1/practitioner.parquet",
+          "rows": 15275,
+          "ok": true
+        },
+        {
+          "path": "datasets/processed/rules/mue/2027_Q1/hospital.parquet",
+          "rows": 15225,
+          "ok": true
+        },
+        {
+          "path": "datasets/processed/rules/mue/2027_Q1/dme.parquet",
+          "rows": 3154,
+          "ok": true
+        }
+      ]
+    },
+    "ptp_readiness": {
+      "full_tables_count": 4,
+      "full_tables_expected": 4,
+      "full_tables_validated": true,
+      "full_tables": [
+        {
+          "quarter": "2026_Q4",
+          "category": "practitioner",
+          "rows": 2637645,
+          "ok": true
+        },
+        {
+          "quarter": "2026_Q4",
+          "category": "hospital",
+          "rows": 1868882,
+          "ok": true
+        },
+        {
+          "quarter": "2027_Q1",
+          "category": "practitioner",
+          "rows": 2641856,
+          "ok": true
+        },
+        {
+          "quarter": "2027_Q1",
+          "category": "hospital",
+          "rows": 1871935,
+          "ok": true
+        }
+      ],
+      "delta_parquets_validated": true,
+      "full_archives_present": 16,
+      "full_archives_expected": 16,
+      "reconciliation_status": "RECONCILED",
+      "q4_2026_honest_status_marker": true,
+      "no_false_completeness": true
+    },
+    "strict_historical_guard": {
+      "passed": true,
+      "cases": {
+        "2008-06-15": true,
+        "2009-12-31": true,
+        "2010-01-01": true,
+        "2026-09-30": true,
+        "2026-10-01": true,
+        "2026-12-31": true,
+        "2027-01-01": true,
+        "2027-03-31": true,
+        "2027-04-01": true
+      }
+    },
+    "canonical_and_synthetic_isolation": {
+      "passed": true,
+      "raw_carrier_rows": 93781,
+      "raw_outpatient_rows": 238364,
+      "raw_inpatient_rows": 10000,
+      "synthetic_carrier_rows": 93781,
+      "synthetic_outpatient_rows": 238364
+    },
+    "test_fixtures_vs_standardized_rules": {
+      "passed": true,
+      "checks": {
+        "TC01_02_ptp_49592_49591_mod0": true,
+        "TC03_04_ptp_0008U_0531U_mod1": true,
+        "TC05_06_mue_99486_mai1_val4": true,
+        "TC07_mue_0001U_mai2_val1": true,
+        "TC08_mue_0002M_mai3_val1": true,
+        "TC09_dme_L6034_boundary": true,
+        "TC10_pra_0007M_deleted": true,
+        "TC10_oph_0054T_69990_deleted": true,
+        "FULL_TC01_49592_49591_active_q1_mod0": true,
+        "FULL_TC02_49592_49591_not_active_q4": true,
+        "FULL_TC03_04_0008U_0531U_active_q1_mod1": true,
+        "FULL_TC10_pra_0007M_96523_inactive_q1": true,
+        "FULL_TC10_oph_0054T_69990_inactive_q1": true,
+        "FULL_CCMI_33274_33227_transition_0_to_1": true
+      }
+    },
+    "provenance_manifest": {
+      "passed": true
+    },
+    "historical_coverage_documented": {
+      "status": "NOT_AVAILABLE_2008_2010",
+      "documented": true
+    }
+  }
+}

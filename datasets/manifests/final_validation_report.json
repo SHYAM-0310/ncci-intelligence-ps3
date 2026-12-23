@@ -1,0 +1,713 @@
+{
+  "generated_utc": "2026-12-22T20:28:21.275646+00:00",
+  "overall_status": "COMPLETE",
+  "completion_pct": 100.0,
+  "completion_units_done": 27,
+  "completion_units_total": 27,
+  "completion_formula": "27/27 required core artifacts = (full PTP valid/16) + (full MUE valid/6) + (DE-SynPUF valid/4) + (processed & fixture suite valid/1)",
+  "ready_for_phase3": "YES (with explicit Simulation Mode required for 2008-2010 DE-SynPUF)",
+  "historical_rules_2008_2010_status": "NOT AVAILABLE",
+  "mue": {
+    "tables_validated": 6,
+    "expected_tables": 6,
+    "status": "COMPLETE",
+    "settings": [
+      {
+        "setting": "practitioner",
+        "label": "Practitioner Services",
+        "q4_2026": {
+          "path": "datasets/mue/practitioner/medicare-ncci-2026-q4-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_10-01-2026.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "Practitioner Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 15212,
+          "unique_codes": 15212,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 9678,
+            "2 Date of Service Edit: Policy": 5493,
+            "1 Line Edit": 41
+          },
+          "passed": true
+        },
+        "q1_2027": {
+          "path": "datasets/mue/practitioner/medicare-ncci-q1-2027-practitioner-services-mue-table/MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "Practitioner Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 15275,
+          "unique_codes": 15275,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 9701,
+            "2 Date of Service Edit: Policy": 5533,
+            "1 Line Edit": 41
+          },
+          "passed": true
+        },
+        "reconciliation": {
+          "expected_adds": 143,
+          "actual_adds": 143,
+          "adds_exact_set_match": true,
+          "expected_dels": 80,
+          "actual_dels": 80,
+          "dels_exact_set_match": true,
+          "expected_revs": 19,
+          "actual_val_changed": 9,
+          "actual_mai_changed": 10,
+          "actual_any_changed": 19,
+          "revs_exact_set_match": true,
+          "revs_diff_only_in_cms_file": [],
+          "revs_diff_only_in_computed": []
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "hospital",
+        "label": "Outpatient Hospital Services",
+        "q4_2026": {
+          "path": "datasets/mue/hospital/medicare-ncci-2026-q4-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_10-01-2026.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "Outpatient Hospital Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 15162,
+          "unique_codes": 15162,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 8972,
+            "2 Date of Service Edit: Policy": 6148,
+            "1 Line Edit": 42
+          },
+          "passed": true
+        },
+        "q1_2027": {
+          "path": "datasets/mue/hospital/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table/MCR_MUE_OutpatientHospitalServices_Eff_01-01-2027_R1.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "Outpatient Hospital Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 15225,
+          "unique_codes": 15225,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 8995,
+            "2 Date of Service Edit: Policy": 6188,
+            "1 Line Edit": 42
+          },
+          "passed": true
+        },
+        "reconciliation": {
+          "expected_adds": 143,
+          "actual_adds": 143,
+          "adds_exact_set_match": true,
+          "expected_dels": 80,
+          "actual_dels": 80,
+          "dels_exact_set_match": true,
+          "expected_revs": 19,
+          "actual_val_changed": 9,
+          "actual_mai_changed": 10,
+          "actual_any_changed": 19,
+          "revs_exact_set_match": true,
+          "revs_diff_only_in_cms_file": [],
+          "revs_diff_only_in_computed": []
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "dme",
+        "label": "DME Supplier Services",
+        "q4_2026": {
+          "path": "datasets/mue/dme/medicare-ncci-2026-q4-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_10-01-2026.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "DME Supplier Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 3109,
+          "unique_codes": 3109,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 1772,
+            "2 Date of Service Edit: Policy": 1314,
+            "1 Line Edit": 23
+          },
+          "passed": true
+        },
+        "q1_2027": {
+          "path": "datasets/mue/dme/medicare-ncci-q1-2027-dme-supplier-services-mue-table/MCR_MUE_DMESupplierServices_Eff_01-01-2027.csv",
+          "header": [
+            "HCPCS/ CPT Code",
+            "DME Supplier Services MUE Values",
+            "MUE Adjudication Indicator",
+            "MUE Rationale"
+          ],
+          "preamble_blocks_skipped": 1,
+          "row_count": 3154,
+          "unique_codes": 3154,
+          "duplicate_codes": 0,
+          "bad_hcpcs": 0,
+          "bad_mue_values": 0,
+          "bad_mai_values": 0,
+          "empty_rationale": 0,
+          "malformed_rows": 0,
+          "mai_distribution": {
+            "3 Date of Service Edit: Clinical": 1810,
+            "2 Date of Service Edit: Policy": 1321,
+            "1 Line Edit": 23
+          },
+          "passed": true
+        },
+        "reconciliation": {
+          "expected_adds": 54,
+          "actual_adds": 54,
+          "adds_exact_set_match": true,
+          "expected_dels": 9,
+          "actual_dels": 9,
+          "dels_exact_set_match": true,
+          "expected_revs": 6,
+          "actual_val_changed": 6,
+          "actual_mai_changed": 1,
+          "actual_any_changed": 6,
+          "revs_exact_set_match": true,
+          "revs_diff_only_in_cms_file": [],
+          "revs_diff_only_in_computed": []
+        },
+        "status": "VALIDATED"
+      }
+    ]
+  },
+  "ptp": {
+    "full_archives_downloaded": 16,
+    "full_archives_valid": 16,
+    "full_archives_expected": 16,
+    "quarterly_changes_status": "VALIDATED",
+    "quarterly_changes": [
+      {
+        "setting": "practitioner",
+        "kind": "additions",
+        "path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_Additions_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 4192,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 4188,
+          "0": 4
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "practitioner",
+        "kind": "deletions",
+        "path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_Deletions_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 9066,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 6703,
+          "0": 2363
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "practitioner",
+        "kind": "ccmi_changes",
+        "path": "datasets/ptp/practitioner/medicare-ncci-q1-2027-practitioner-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_CCMIChgs_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 19,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 19
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "hospital_outpatient",
+        "kind": "additions",
+        "path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_Additions_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 3034,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 3030,
+          "0": 4
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "hospital_outpatient",
+        "kind": "deletions",
+        "path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_Deletions_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 8500,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 7772,
+          "0": 728
+        },
+        "status": "VALIDATED"
+      },
+      {
+        "setting": "hospital_outpatient",
+        "kind": "ccmi_changes",
+        "path": "datasets/ptp/hospital/medicare-ncci-q1-2027-hospital-outpatient-ptp-quarterly-additions-deletions-revisions/MCR_NCCI_OCE_CCMIChgs_Eff_01-01-2027.txt",
+        "header": [
+          "Column 1",
+          "Column 2",
+          "Modifier Indicator 0=not allowed 1= allowed 9= not applicable"
+        ],
+        "rows": 19,
+        "duplicate_pairs": 0,
+        "bad_modifier_indicators": 0,
+        "malformed_rows": 0,
+        "modifier_distribution": {
+          "1": 19
+        },
+        "status": "VALIDATED"
+      }
+    ],
+    "full_archives": [
+      {
+        "quarter": "2027_Q1",
+        "setting": "practitioner",
+        "version": "v330r0",
+        "part": "f1",
+        "local_path": "datasets/ptp/practitioner/ccipra-v330r0-f1_0.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "87e0e6af5deff55cd7b6eb54d4c1e8e0c9a21d381d0d2eb66bfcb6813e41ffe3",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "practitioner",
+        "version": "v330r0",
+        "part": "f2",
+        "local_path": "datasets/ptp/practitioner/ccipra-v330r0-f2.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "a1f660174121ac659b0418f572fd14034f5f656e4e2451dec011bf970a688566",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "practitioner",
+        "version": "v330r0",
+        "part": "f3",
+        "local_path": "datasets/ptp/practitioner/ccipra-v330r0-f3.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "e0710c82170c28d363987216a8716fafef008b262b741b4df8fb4bfe005d538e",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "practitioner",
+        "version": "v330r0",
+        "part": "f4",
+        "local_path": "datasets/ptp/practitioner/ccipra-v330r0-f4.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "5d4740595fb731b26c1aea3ff921ee940396c8a4858df04e40faf44110454e62",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "hospital_outpatient",
+        "version": "v330r0",
+        "part": "f1",
+        "local_path": "datasets/ptp/hospital/ccioph-v330r0-f1.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "fe917b48b47d8b1254e132fc7cd9cafc9c32fe7fe7ada9a0c51e0f09698f2473",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "hospital_outpatient",
+        "version": "v330r0",
+        "part": "f2",
+        "local_path": "datasets/ptp/hospital/ccioph-v330r0-f2.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "ee5292c2f4bafec0e170f09529b678ef656e5b4eec6652adf2f9fb735033abca",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "hospital_outpatient",
+        "version": "v330r0",
+        "part": "f3",
+        "local_path": "datasets/ptp/hospital/ccioph-v330r0-f3.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "1b824e24925787ca8c477da850b9d4ba839bb21c66a803ad4aa5119f7260b3ff",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2027_Q1",
+        "setting": "hospital_outpatient",
+        "version": "v330r0",
+        "part": "f4",
+        "local_path": "datasets/ptp/hospital/ccioph-v330r0-f4.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "7e563fe2d7ce2c702d6103daafd77daa4f71a73f52e1598cf34d81b977e36039",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "practitioner",
+        "version": "v323r0",
+        "part": "f1",
+        "local_path": "datasets/ptp/practitioner/ccipra-v323r0-f1.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "40adc15de0b5cf9470f874b4a0183a2edb285783f2c1c3db35ab27e1a0b032e2",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "practitioner",
+        "version": "v323r0",
+        "part": "f2",
+        "local_path": "datasets/ptp/practitioner/ccipra-v323r0-f2.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "e0c916cc5b0bf1b7d1dea454a02f024fa1f8b8c819da0f86f144ab1d6ff5343d",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "practitioner",
+        "version": "v323r0",
+        "part": "f3",
+        "local_path": "datasets/ptp/practitioner/ccipra-v323r0-f3.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "79024324e5f2ac9666a5183c9b256a79cd217f1c495d0f69d53c2a1b9d98b208",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "practitioner",
+        "version": "v323r0",
+        "part": "f4",
+        "local_path": "datasets/ptp/practitioner/ccipra-v323r0-f4.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "028a6d91e27ab177a70f125db22f3f3e898f66345852e7f5470e2065796ef545",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "hospital_outpatient",
+        "version": "v323r0",
+        "part": "f1",
+        "local_path": "datasets/ptp/hospital/ccioph-v323r0-f1.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "fdf7651190e17f601e9a7112ea9a3107d078469c3bb49a42a79785afc4e83fe6",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "hospital_outpatient",
+        "version": "v323r0",
+        "part": "f2",
+        "local_path": "datasets/ptp/hospital/ccioph-v323r0-f2.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "5f39fb6295824ad7199a10eb97c91d478def1ad1a06052dda4879c25efd7004f",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "hospital_outpatient",
+        "version": "v323r0",
+        "part": "f3",
+        "local_path": "datasets/ptp/hospital/ccioph-v323r0-f3.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "e323c7c723c9a8ba67e01e6c82f695e2e605877f1404b4d9a02e133c16b685a9",
+        "status": "VALIDATED"
+      },
+      {
+        "quarter": "2026_Q4",
+        "setting": "hospital_outpatient",
+        "version": "v323r0",
+        "part": "f4",
+        "local_path": "datasets/ptp/hospital/ccioph-v323r0-f4.zip",
+        "present": true,
+        "archive_ok": true,
+        "members": 2,
+        "sha256": "0e731c4c0f5a2150d1c7d9fced946f2ac06421a538b7a78fc093bf17eb64912b",
+        "status": "VALIDATED"
+      }
+    ],
+    "reconciliation_status": "RECONCILED",
+    "status": "COMPLETE"
+  },
+  "desynpuf": {
+    "files_validated": 4,
+    "files_expected": 4,
+    "status": "COMPLETE",
+    "files": [
+      {
+        "key": "carrier_1a",
+        "claim_type": "carrier",
+        "zip_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+        "csv_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.csv",
+        "zip_integrity_ok": true,
+        "sha256_matches_manifest": true,
+        "csv_exists": true,
+        "columns_expected": 142,
+        "columns_actual": 142,
+        "columns_ok": true,
+        "row_count": 2370667,
+        "segment_audit": null,
+        "known_missing_fields": [
+          "modifier_1..4",
+          "units",
+          "line_level_dos",
+          "place_of_service",
+          "HCPCS_CD_45 (100% null)"
+        ],
+        "status": "VALIDATED"
+      },
+      {
+        "key": "carrier_1b",
+        "claim_type": "carrier",
+        "zip_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip",
+        "csv_path": "datasets/desynpuf/carrier_claims/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.csv",
+        "zip_integrity_ok": true,
+        "sha256_matches_manifest": true,
+        "csv_exists": true,
+        "columns_expected": 142,
+        "columns_actual": 142,
+        "columns_ok": true,
+        "row_count": 2370668,
+        "segment_audit": null,
+        "known_missing_fields": [
+          "modifier_1..4",
+          "units",
+          "line_level_dos",
+          "place_of_service",
+          "HCPCS_CD_45 (100% null)"
+        ],
+        "status": "VALIDATED"
+      },
+      {
+        "key": "inpatient_1",
+        "claim_type": "inpatient",
+        "zip_path": "datasets/desynpuf/inpatient_claims/de1_0_2008_to_2010_inpatient_claims_sample_1.zip",
+        "csv_path": "datasets/desynpuf/inpatient_claims/DE1_0_2008_to_2010_Inpatient_Claims_Sample_1.csv",
+        "zip_integrity_ok": true,
+        "sha256_matches_manifest": true,
+        "csv_exists": true,
+        "columns_expected": 81,
+        "columns_actual": 81,
+        "columns_ok": true,
+        "row_count": 66773,
+        "segment_audit": {
+          "rows": 66773,
+          "unique_claim_ids": 66705,
+          "segment_1_rows": 66705,
+          "segment_2_rows": 68,
+          "seg1_null_from_dt": 0,
+          "seg2_null_from_dt": 68,
+          "orphan_segment_2_claims": 0,
+          "cross_segment_provider_mismatches": 48
+        },
+        "known_missing_fields": [
+          "modifier_1..4",
+          "units",
+          "line_level_dos",
+          "place_of_service",
+          "HCPCS_CD_1..45 (100% null)"
+        ],
+        "status": "VALIDATED"
+      },
+      {
+        "key": "outpatient_1",
+        "claim_type": "outpatient",
+        "zip_path": "datasets/desynpuf/outpatient_claims/de1_0_2008_to_2010_outpatient_claims_sample_1.zip",
+        "csv_path": "datasets/desynpuf/outpatient_claims/DE1_0_2008_to_2010_Outpatient_Claims_Sample_1.csv",
+        "zip_integrity_ok": true,
+        "sha256_matches_manifest": true,
+        "csv_exists": true,
+        "columns_expected": 76,
+        "columns_actual": 76,
+        "columns_ok": true,
+        "row_count": 790790,
+        "segment_audit": {
+          "rows": 790790,
+          "unique_claim_ids": 779815,
+          "segment_1_rows": 779537,
+          "segment_2_rows": 11253,
+          "seg1_null_from_dt": 0,
+          "seg2_null_from_dt": 11253,
+          "orphan_segment_2_claims": 278,
+          "cross_segment_provider_mismatches": 7655
+        },
+        "known_missing_fields": [
+          "modifier_1..4",
+          "units",
+          "line_level_dos",
+          "place_of_service",
+          "HCPCS_CD_45 (100% null)"
+        ],
+        "status": "VALIDATED"
+      }
+    ]
+  },
+  "processed": {
+    "datasets": [
+      {
+        "label": "normalized_carrier",
+        "path": "datasets/processed/normalized_claims/carrier_1a_sample_normalized.parquet",
+        "rows": 93781,
+        "bytes": 3286875,
+        "duplicate_claim_line_ids": 0,
+        "synthetic_flag_invariant_ok": true,
+        "raw_no_fabrication_invariant_ok": true,
+        "sample_schema_errors": 0,
+        "status": "VALIDATED"
+      },
+      {
+        "label": "normalized_outpatient",
+        "path": "datasets/processed/normalized_claims/outpatient_1_sample_normalized.parquet",
+        "rows": 238364,
+        "bytes": 4640374,
+        "duplicate_claim_line_ids": 0,
+        "synthetic_flag_invariant_ok": true,
+        "raw_no_fabrication_invariant_ok": true,
+        "sample_schema_errors": 0,
+        "status": "VALIDATED"
+      },
+      {
+        "label": "normalized_inpatient",
+        "path": "datasets/processed/normalized_claims/inpatient_1_sample_normalized.parquet",
+        "rows": 10000,
+        "bytes": 606897,
+        "duplicate_claim_line_ids": 0,
+        "synthetic_flag_invariant_ok": true,
+        "raw_no_fabrication_invariant_ok": true,
+        "sample_schema_errors": 0,
+        "status": "VALIDATED"
+      },
+      {
+        "label": "synthetic_carrier",
+        "path": "datasets/processed/synthetic_enrichment/carrier_1a_sample_synthetic_enriched.parquet",
+        "rows": 93781,
+        "bytes": 3362698,
+        "duplicate_claim_line_ids": 0,
+        "synthetic_flag_invariant_ok": true,
+        "raw_no_fabrication_invariant_ok": true,
+        "sample_schema_errors": 0,
+        "status": "VALIDATED"
+      },
+      {
+        "label": "synthetic_outpatient",
+        "path": "datasets/processed/synthetic_enrichment/outpatient_1_sample_synthetic_enriched.parquet",
+        "rows": 238364,
+        "bytes": 4831169,
+        "duplicate_claim_line_ids": 0,
+        "synthetic_flag_invariant_ok": true,
+        "raw_no_fabrication_invariant_ok": true,
+        "sample_schema_errors": 0,
+        "status": "VALIDATED"
+      }
+    ],
+    "determinism_check_passed": true,
+    "expected_edit_fixtures_count": 10,
+    "expected_edit_fixtures_ok": true,
+    "status": "VALIDATED"
+  }
+}
