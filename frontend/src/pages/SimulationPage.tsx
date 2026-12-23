@@ -211,6 +211,17 @@ export function SimulationPage({
 
   return (
     <div>
+      <div className="page-header">
+        <div>
+          <div className="page-eyebrow">04 · Threshold &amp; Delta Briefing</div>
+          <h2>Impact Analysis</h2>
+          <p>Read-only before/after simulation comparing the unmodified CMS baseline against your proposed custom rule overlay.</p>
+        </div>
+        <button type="button" className="btn btn-ghost" onClick={() => onNavigate("published")}>
+          Release Management →
+        </button>
+      </div>
+
       <div className="lineage-stepper-bar">
         <LineageStepper steps={lifecycleSteps} ariaLabel="Rule lifecycle progression" />
       </div>
@@ -227,7 +238,7 @@ export function SimulationPage({
               <div className="muted">Synthetic sample (≤ 500 claims)</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              {simResult && <span className="badge badge-muted mono">{simResult.duration_ms.toFixed(1)} ms</span>}
+              {simResult && <span className="badge badge-stone mono">{simResult.duration_ms.toFixed(1)} ms</span>}
               <button type="button" className="btn btn-ghost" onClick={() => void refreshRules()} disabled={listLoading || busy}>
                 Refresh
               </button>
@@ -315,7 +326,7 @@ export function SimulationPage({
             <section className="sheet">
               <div className="sheet-header">
                 <h3>Before / After Outcome Preview</h3>
-                <span className="badge badge-muted">Awaiting Run</span>
+                <span className="badge badge-stone">Awaiting Run</span>
               </div>
               <p className="muted" style={{ marginTop: 0 }}>
                 Impact Analysis executes the same claim sample twice against the pinned CMS snapshot: once on the unmodified CMS baseline, and once with your proposed custom rule overlaid temporarily.
@@ -359,12 +370,12 @@ export function SimulationPage({
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">New Custom Edit</div>
-                  <div className="metric-value teal">+{simResult.newly_detected_edits}</div>
+                  <div className="metric-value forest">+{simResult.newly_detected_edits}</div>
                   <div className="metric-sub">Removed: {simResult.removed_edits}</div>
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">New Unresolved</div>
-                  <div className={`metric-value${simResult.newly_unresolved_evaluations > 0 ? " amber" : ""}`}>
+                  <div className={`metric-value${simResult.newly_unresolved_evaluations > 0 ? " copper" : ""}`}>
                     {simResult.newly_unresolved_evaluations}
                   </div>
                   <div className="metric-sub">CMS unchanged: {simResult.unchanged_edits}</div>
@@ -419,7 +430,7 @@ export function SimulationPage({
                             </span>
                           </td>
                           <td className="mono">{s.unchanged_cms_edits}</td>
-                          <td className="mono" style={{ color: s.custom_new_edits > 0 ? "var(--teal)" : undefined, fontWeight: s.custom_new_edits > 0 ? 700 : 400 }}>
+                          <td className="mono" style={{ color: s.custom_new_edits > 0 ? "var(--forest)" : undefined, fontWeight: s.custom_new_edits > 0 ? 700 : 400 }}>
                             {s.custom_new_edits > 0 ? `+${s.custom_new_edits}` : "0"}
                           </td>
                           <td className="mono">{s.custom_new_unresolved}</td>

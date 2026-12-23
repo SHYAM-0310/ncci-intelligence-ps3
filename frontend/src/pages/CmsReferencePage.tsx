@@ -39,11 +39,14 @@ export function CmsReferencePage() {
 
   const ptpFiltered = versions?.ptp_tables.filter((t) => matchRow(t.quarter, t.category)) ?? [];
   const mueFiltered = versions?.mue_tables.filter((t) => matchRow(t.quarter, t.category)) ?? [];
+  const maxPtpRows = Math.max(1, ...ptpFiltered.map((t) => t.row_count));
+  const maxMueRows = Math.max(1, ...mueFiltered.map((t) => t.row_count));
 
   return (
     <div>
       <div className="page-header">
         <div>
+          <div className="page-eyebrow">08 · Institutional Data &amp; Provenance Dossier</div>
           <h2>CMS Reference</h2>
           <p>Authoritative read-only CMS NCCI PTP and MUE baseline tables loaded in memory. Editing is disabled by design.</p>
         </div>
@@ -58,18 +61,18 @@ export function CmsReferencePage() {
         <SkeletonKpiGrid count={3} />
       ) : (
         active && (
-          <div className="grid-3-inline">
-            <div className="metric-cell">
-              <div className="metric-label">Total PTP Rows</div>
-              <div className="metric-value">{active.total_ptp_rows.toLocaleString()}</div>
+          <div className="grid-3-editorial">
+            <div className="editorial-kpi-cell">
+              <div className="metric-label">Total PTP Source Rows</div>
+              <div className="metric-value forest">{active.total_ptp_rows.toLocaleString()}</div>
               <div className="metric-sub">Practitioner &amp; Hospital · 4 full tables</div>
             </div>
-            <div className="metric-cell">
-              <div className="metric-label">Total MUE Rows</div>
-              <div className="metric-value">{active.total_mue_rows.toLocaleString()}</div>
+            <div className="editorial-kpi-cell">
+              <div className="metric-label">Total MUE Source Rows</div>
+              <div className="metric-value forest">{active.total_mue_rows.toLocaleString()}</div>
               <div className="metric-sub">Practitioner, Hospital &amp; DME · 6 full tables</div>
             </div>
-            <div className="metric-cell">
+            <div className="editorial-kpi-cell">
               <div className="metric-label">Loaded Release Quarters</div>
               <div className="metric-value">{active.loaded_quarters.length}</div>
               <div className="metric-sub mono">
@@ -82,7 +85,7 @@ export function CmsReferencePage() {
 
       {versions && (
         <>
-          <section className="sheet" style={{ padding: "14px 20px" }}>
+          <section className="sheet-open" style={{ padding: "14px 0" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
               <span className="section-overline" style={{ margin: 0 }}>Filter Tables</span>
               <select
@@ -119,7 +122,7 @@ export function CmsReferencePage() {
                   Clear Filters
                 </button>
               )}
-              <span className="badge badge-muted" style={{ marginLeft: "auto" }}>Authoritative Read-Only</span>
+              <span className="badge badge-stone" style={{ marginLeft: "auto" }}>Authoritative Read-Only</span>
             </div>
           </section>
 
@@ -129,7 +132,7 @@ export function CmsReferencePage() {
                 <h3>Official CMS PTP Tables</h3>
                 <div className="muted">Procedure-to-Procedure quarterly edit tables</div>
               </div>
-              <span className="badge badge-muted mono">{ptpFiltered.length} of {versions.ptp_tables.length} tables</span>
+              <span className="badge badge-stone mono">{ptpFiltered.length} of {versions.ptp_tables.length} tables</span>
             </div>
             <div className="table-wrap">
               <table>
@@ -138,10 +141,10 @@ export function CmsReferencePage() {
                     <th>Quarter</th>
                     <th>Category</th>
                     <th>Version</th>
-                    <th>Total Rows</th>
-                    <th>Active</th>
-                    <th>Deleted</th>
-                    <th>Exact Dups</th>
+                    <th className="num">Total Rows</th>
+                    <th className="num">Active</th>
+                    <th className="num">Deleted</th>
+                    <th className="num">Exact Dups</th>
                     <th>Status</th>
                   </tr>
                 </thead>
@@ -151,10 +154,17 @@ export function CmsReferencePage() {
                       <td className="mono">{t.quarter}</td>
                       <td>{t.category}</td>
                       <td className="mono">{t.version ?? "—"}</td>
-                      <td className="mono">{t.row_count.toLocaleString()}</td>
-                      <td className="mono">{t.active_row_count.toLocaleString()}</td>
-                      <td className="mono">{t.deleted_row_count.toLocaleString()}</td>
-                      <td className="mono">{t.duplicate_exact_row_count}</td>
+                      <td className="mono num">
+                        <div className="coverage-bar-wrap num-wrap">
+                          <div className="coverage-track" aria-hidden="true">
+                            <div className="coverage-fill" style={{ width: `${Math.round((t.row_count / maxPtpRows) * 100)}%` }} />
+                          </div>
+                          <span>{t.row_count.toLocaleString()}</span>
+                        </div>
+                      </td>
+                      <td className="mono num">{t.active_row_count.toLocaleString()}</td>
+                      <td className="mono num">{t.deleted_row_count.toLocaleString()}</td>
+                      <td className="mono num">{t.duplicate_exact_row_count}</td>
                       <td><StatusBadge value={t.completeness_status} /></td>
                     </tr>
                   ))}
@@ -169,7 +179,7 @@ export function CmsReferencePage() {
                 <h3>Official CMS MUE Tables</h3>
                 <div className="muted">Medically Unlikely Edits quarterly tables</div>
               </div>
-              <span className="badge badge-muted mono">{mueFiltered.length} of {versions.mue_tables.length} tables</span>
+              <span className="badge badge-stone mono">{mueFiltered.length} of {versions.mue_tables.length} tables</span>
             </div>
             <div className="table-wrap">
               <table>
@@ -177,7 +187,7 @@ export function CmsReferencePage() {
                   <tr>
                     <th>Quarter</th>
                     <th>Category</th>
-                    <th>Total Rows</th>
+                    <th className="num">Total Rows</th>
                     <th>Source File</th>
                     <th>SHA-256</th>
                     <th>Status</th>
@@ -188,7 +198,14 @@ export function CmsReferencePage() {
                     <tr key={`${t.quarter}-${t.category}`}>
                       <td className="mono">{t.quarter}</td>
                       <td>{t.category}</td>
-                      <td className="mono">{t.row_count.toLocaleString()}</td>
+                      <td className="mono num">
+                        <div className="coverage-bar-wrap num-wrap">
+                          <div className="coverage-track" aria-hidden="true">
+                            <div className="coverage-fill sage" style={{ width: `${Math.round((t.row_count / maxMueRows) * 100)}%` }} />
+                          </div>
+                          <span>{t.row_count.toLocaleString()}</span>
+                        </div>
+                      </td>
                       <td className="mono">{t.table_file}</td>
                       <td className="mono" title={t.parquet_sha256}>{t.parquet_sha256.slice(0, 16)}…</td>
                       <td><StatusBadge value={t.completeness_status} /></td>

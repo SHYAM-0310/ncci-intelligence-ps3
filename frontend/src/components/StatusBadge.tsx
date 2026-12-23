@@ -3,32 +3,33 @@ interface StatusBadgeProps {
 }
 
 const BADGE_CLASS: Record<string, string> = {
-  APPROVED: "badge badge-success",
-  PUBLISHED: "badge badge-success",
-  VALID: "badge badge-success",
-  VALIDATED: "badge badge-info",
-  PARSED: "badge badge-success",
-  CLEAN: "badge badge-success",
-  COMPLETE: "badge badge-success",
-  PASS: "badge badge-success",
-  ACTIVE: "badge badge-success",
-  SIMULATED: "badge badge-info",
-  DRAFT: "badge badge-muted",
-  INITIAL_EMPTY: "badge badge-muted",
-  PROJECTED: "badge badge-warning",
-  NEEDS_CLARIFICATION: "badge badge-warning",
-  WARNING: "badge badge-warning",
-  PTP_CONFLICT: "badge badge-warning",
-  MUE_VIOLATION: "badge badge-warning",
-  ROLLED_BACK: "badge badge-warning",
-  BLOCKING: "badge badge-danger",
-  REJECTED: "badge badge-danger",
-  INVALID: "badge badge-danger",
-  UNSUPPORTED: "badge badge-danger",
-  ERROR: "badge badge-danger",
+  APPROVED: "badge badge-forest",
+  PUBLISHED: "badge badge-forest",
+  VALID: "badge badge-forest",
+  VALIDATED: "badge badge-sage",
+  PARSED: "badge badge-forest",
+  CLEAN: "badge badge-forest",
+  COMPLETE: "badge badge-forest",
+  PASS: "badge badge-forest",
+  ACTIVE: "badge badge-forest",
+  SIMULATED: "badge badge-sage",
+  DRAFT: "badge badge-stone",
+  INITIAL_EMPTY: "badge badge-stone",
+  PROJECTED: "badge badge-copper",
+  NEEDS_CLARIFICATION: "badge badge-copper",
+  NEEDS_MODIFIER_VALIDATION: "badge badge-copper",
+  WARNING: "badge badge-copper",
+  PTP_CONFLICT: "badge badge-copper",
+  MUE_VIOLATION: "badge badge-copper",
+  ROLLED_BACK: "badge badge-copper",
+  BLOCKING: "badge badge-oxblood",
+  REJECTED: "badge badge-oxblood",
+  INVALID: "badge badge-oxblood",
+  UNSUPPORTED: "badge badge-oxblood",
+  ERROR: "badge badge-oxblood",
 };
 
 export function StatusBadge({ value }: StatusBadgeProps) {
-  const cls = BADGE_CLASS[value.toUpperCase()] ?? "badge badge-muted";
+  const cls = BADGE_CLASS[value.toUpperCase()] ?? "badge badge-stone";
   return <span className={cls}>{value}</span>;
 }

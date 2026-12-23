@@ -52,6 +52,10 @@ export default function App() {
     void refreshStatus();
   }, [refreshStatus]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page]);
+
   return (
     <Layout
       activePage={page}

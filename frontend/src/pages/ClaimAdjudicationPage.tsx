@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CopyableMono } from "../components/CopyableMono";
 import type { NavPage } from "../components/Layout";
 import { StatusBadge } from "../components/StatusBadge";
 import { apiClient, ApiError } from "../services/apiClient";
@@ -209,6 +210,7 @@ export function ClaimAdjudicationPage({
     <div>
       <div className="page-header">
         <div>
+          <div className="page-eyebrow">02 · Claims Investigation Workspace</div>
           <h2>Live Adjudication</h2>
           <p>
             Submit a claim directly to <span className="mono">POST /api/v1/claims/process</span>. Official CMS rules run by default; published custom overlays require explicit opt-in.
@@ -234,7 +236,7 @@ export function ClaimAdjudicationPage({
               <h3>Claim Input</h3>
               <div className="muted">Demonstration inputs only — never real PHI</div>
             </div>
-            <span className="badge badge-muted mono">
+            <span className="badge badge-stone mono">
               Overlay: {activeOverlay ? `v${activeOverlay.version} (${activeOverlay.rule_count} rules)` : "—"}
             </span>
           </div>
@@ -286,46 +288,46 @@ export function ClaimAdjudicationPage({
               <tbody>
                 {lines.map((ln, idx) => (
                   <tr key={idx}>
-                    <td>
+                    <td style={{ width: "20%" }}>
                       <input
                         aria-label={`Line ${idx + 1} ID`}
                         className="mono"
-                        style={{ width: 64, padding: "5px 7px" }}
+                        style={{ width: "100%", minWidth: 46, padding: "5px 6px" }}
                         value={ln.claim_line_id}
                         onChange={(e) => updateLine(idx, "claim_line_id", e.target.value)}
                       />
                     </td>
-                    <td>
+                    <td style={{ width: "32%" }}>
                       <input
                         aria-label={`Line ${idx + 1} procedure code`}
                         className="mono"
-                        style={{ width: 88, padding: "5px 7px" }}
+                        style={{ width: "100%", minWidth: 68, padding: "5px 6px" }}
                         value={ln.procedure_code}
                         onChange={(e) => updateLine(idx, "procedure_code", e.target.value)}
                         placeholder="Z1001"
                       />
                     </td>
-                    <td>
+                    <td style={{ width: "20%" }}>
                       <input
                         aria-label={`Line ${idx + 1} units`}
                         className="mono"
-                        style={{ width: 58, padding: "5px 7px" }}
+                        style={{ width: "100%", minWidth: 44, padding: "5px 6px" }}
                         value={ln.units}
                         onChange={(e) => updateLine(idx, "units", e.target.value)}
                         placeholder="1"
                       />
                     </td>
-                    <td>
+                    <td style={{ width: "18%" }}>
                       <input
                         aria-label={`Line ${idx + 1} modifier`}
                         className="mono"
-                        style={{ width: 58, padding: "5px 7px" }}
+                        style={{ width: "100%", minWidth: 42, padding: "5px 6px" }}
                         value={ln.modifier_1}
                         onChange={(e) => updateLine(idx, "modifier_1", e.target.value)}
-                        placeholder="59"
+                        placeholder="—"
                       />
                     </td>
-                    <td>
+                    <td style={{ width: "10%", textAlign: "right" }}>
                       <button
                         type="button"
                         className="btn btn-ghost"
@@ -344,8 +346,8 @@ export function ClaimAdjudicationPage({
           </div>
 
           <div className="section-overline">Evaluation Mode</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
-            <label style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: "pointer", fontSize: 12.5 }}>
+          <div className="mode-options">
+            <label className={`mode-option${mode === "cms_only" ? " selected" : ""}`}>
               <input
                 type="radio"
                 name="eval-mode"
@@ -353,10 +355,11 @@ export function ClaimAdjudicationPage({
                 onChange={() => setMode("cms_only")}
               />
               <span>
-                <strong>Mode A — CMS Only</strong> <span className="muted">(default · apply_custom_overlay: false)</span>
+                <strong>Mode A — CMS Only</strong><br />
+                <span className="muted mono" style={{ fontSize: 10.5 }}>default · apply_custom_overlay: false</span>
               </span>
             </label>
-            <label style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: "pointer", fontSize: 12.5 }}>
+            <label className={`mode-option${mode === "cms_plus_custom" ? " selected" : ""}`}>
               <input
                 type="radio"
                 name="eval-mode"
@@ -364,7 +367,8 @@ export function ClaimAdjudicationPage({
                 onChange={() => setMode("cms_plus_custom")}
               />
               <span>
-                <strong>Mode B — CMS + Published Custom Rules</strong> <span className="muted">(apply_custom_overlay: true)</span>
+                <strong>Mode B — CMS + Published Custom Rules</strong><br />
+                <span className="muted mono" style={{ fontSize: 10.5 }}>opt-in · apply_custom_overlay: true</span>
               </span>
             </label>
           </div>
@@ -385,7 +389,7 @@ export function ClaimAdjudicationPage({
             <section className="sheet">
               <div className="sheet-header">
                 <h3>Adjudication Output</h3>
-                <span className="badge badge-muted">Awaiting Request</span>
+                <span className="badge badge-stone">Awaiting Request</span>
               </div>
               <div className="empty-state" style={{ padding: "48px 24px" }}>
                 <strong>Ready for live claim adjudication</strong>
@@ -396,11 +400,11 @@ export function ClaimAdjudicationPage({
 
           {result && (
             <>
-              <div className="metric-strip-4">
+              <div className="metric-strip-4 metric-strip-adjudicate">
                 <div className="metric-cell">
                   <div className="metric-label">Status</div>
                   <div style={{ marginTop: 8 }}><StatusBadge value={result.processing_status} /></div>
-                  <div className="metric-sub mono">{result.selected_quarter ?? "—"} · {result.elapsed_ms.toFixed(1)} ms</div>
+                  <div className="metric-sub mono">{result.selected_quarter ?? "—"} · <span style={{ whiteSpace: "nowrap" }}>{result.elapsed_ms.toFixed(1)} ms</span></div>
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">CMS Conflicts</div>
@@ -409,7 +413,7 @@ export function ClaimAdjudicationPage({
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">Custom Findings</div>
-                  <div className={`metric-value${result.custom_findings.length > 0 ? " teal" : ""}`}>
+                  <div className={`metric-value${result.custom_findings.length > 0 ? " forest" : ""}`}>
                     {result.custom_overlay_applied ? result.custom_findings.length : "Off"}
                   </div>
                   <div className="metric-sub">
@@ -420,8 +424,10 @@ export function ClaimAdjudicationPage({
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">CMS Snapshot</div>
-                  <div className="mono" style={{ fontSize: 12, fontWeight: 600, marginTop: 8 }}>{result.snapshot_id}</div>
-                  <div className="metric-sub mono">
+                  <div style={{ marginTop: 8 }}>
+                    <CopyableMono value={result.snapshot_id} label="Copy CMS snapshot ID" />
+                  </div>
+                  <div className="metric-sub mono" style={{ overflowWrap: "anywhere" }}>
                     Overlay: {result.custom_overlay_snapshot_id ?? "Not applied"}
                   </div>
                 </div>
@@ -436,7 +442,7 @@ export function ClaimAdjudicationPage({
                     </div>
                   </div>
                   <div className="grid-2" style={{ marginBottom: 0 }}>
-                    <div className="rule-preview-diagram" style={{ marginBottom: 0 }}>
+                    <div className="relation-plate" style={{ marginBottom: 0 }}>
                       <div className="section-overline">CMS Only (apply_custom_overlay: false)</div>
                       <div className="kv-rows">
                         <div className="kv-row">
@@ -457,8 +463,8 @@ export function ClaimAdjudicationPage({
                         </div>
                       </div>
                     </div>
-                    <div className="rule-preview-diagram" style={{ marginBottom: 0, borderColor: "var(--teal-border)", background: "var(--teal-soft)" }}>
-                      <div className="section-overline" style={{ color: "var(--teal)" }}>CMS + Published Custom Rules (true)</div>
+                    <div className="relation-plate" style={{ marginBottom: 0, borderColor: "var(--forest-line)", background: "var(--forest-tint)" }}>
+                      <div className="section-overline" style={{ color: "var(--forest)" }}>CMS + Published Custom Rules (true)</div>
                       <div className="kv-rows">
                         <div className="kv-row">
                           <span className="muted">Status</span>
@@ -470,7 +476,7 @@ export function ClaimAdjudicationPage({
                         </div>
                         <div className="kv-row">
                           <span className="muted">Custom Findings (additive)</span>
-                          <span className="mono" style={{ fontWeight: 700, color: "var(--teal)" }}>+{compareCustom.custom_findings.length}</span>
+                          <span className="mono" style={{ fontWeight: 700, color: "var(--forest)" }}>+{compareCustom.custom_findings.length}</span>
                         </div>
                         <div className="kv-row">
                           <span className="muted">Overlay Snapshot</span>
@@ -489,7 +495,7 @@ export function ClaimAdjudicationPage({
                     <h3>Official CMS Findings</h3>
                     <div className="muted mono">Snapshot: {result.snapshot_id} · Quarter: {result.selected_quarter ?? "—"} · Mode: {result.resolution_mode ?? "—"}</div>
                   </div>
-                  <span className="badge badge-info">official_cms</span>
+                  <span className="badge badge-sage">official_cms</span>
                 </div>
                 {activeCmsExplanations.length === 0 ? (
                   <div className="empty-state" style={{ padding: "16px 14px" }}>
@@ -534,7 +540,7 @@ export function ClaimAdjudicationPage({
                         : "Custom overlay evaluation was disabled for this request"}
                     </div>
                   </div>
-                  <span className="badge badge-success">custom_user_authored</span>
+                  <span className="badge badge-forest">custom_user_authored</span>
                 </div>
 
                 {!result.custom_overlay_applied ? (
@@ -573,7 +579,7 @@ export function ClaimAdjudicationPage({
                             </td>
                             <td><StatusBadge value={cf.outcome} /></td>
                             <td>
-                              <span className="badge badge-success">{cf.provenance}</span>
+                              <span className="badge badge-forest">{cf.provenance}</span>
                               <div className="mono muted" style={{ fontSize: 10.5, marginTop: 4 }} title={cf.payload_sha256}>
                                 {cf.payload_sha256.slice(0, 14)}…
                               </div>

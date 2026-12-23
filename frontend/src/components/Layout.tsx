@@ -23,26 +23,32 @@ export type NavPage =
   | "published"
   | "cms";
 
-const NAV_ITEMS: Array<{ id: NavPage; label: string; group: "CORE" | "GOVERNANCE"; icon: ReactNode }> = [
-  { id: "dashboard", label: "Intelligence Overview", group: "CORE", icon: <IconDashboard /> },
-  { id: "adjudicate", label: "Live Adjudication", group: "CORE", icon: <IconAdjudicate /> },
-  { id: "editor", label: "Rule Studio", group: "CORE", icon: <IconEditor /> },
-  { id: "simulation", label: "Impact Analysis", group: "CORE", icon: <IconSimulate /> },
-  { id: "library", label: "Rule Library", group: "GOVERNANCE", icon: <IconLibrary /> },
-  { id: "validation", label: "Validation Center", group: "GOVERNANCE", icon: <IconValidate /> },
-  { id: "published", label: "Release Management", group: "GOVERNANCE", icon: <IconPublished /> },
-  { id: "cms", label: "CMS Reference", group: "GOVERNANCE", icon: <IconDatabase /> },
+const NAV_ITEMS: Array<{
+  id: NavPage;
+  index: string;
+  label: string;
+  group: "CORE" | "GOVERNANCE";
+  icon: ReactNode;
+}> = [
+  { id: "dashboard", index: "01", label: "Intelligence Overview", group: "CORE", icon: <IconDashboard /> },
+  { id: "adjudicate", index: "02", label: "Live Adjudication", group: "CORE", icon: <IconAdjudicate /> },
+  { id: "editor", index: "03", label: "Rule Studio", group: "CORE", icon: <IconEditor /> },
+  { id: "simulation", index: "04", label: "Impact Analysis", group: "CORE", icon: <IconSimulate /> },
+  { id: "library", index: "05", label: "Rule Library", group: "GOVERNANCE", icon: <IconLibrary /> },
+  { id: "validation", index: "06", label: "Validation Center", group: "GOVERNANCE", icon: <IconValidate /> },
+  { id: "published", index: "07", label: "Release Management", group: "GOVERNANCE", icon: <IconPublished /> },
+  { id: "cms", index: "08", label: "CMS Reference", group: "GOVERNANCE", icon: <IconDatabase /> },
 ];
 
-const PAGE_LABELS: Record<NavPage, string> = {
-  dashboard: "Intelligence Overview",
-  adjudicate: "Live Adjudication",
-  editor: "Rule Studio",
-  simulation: "Impact Analysis",
-  library: "Rule Library",
-  validation: "Validation Center",
-  published: "Release Management",
-  cms: "CMS Reference",
+const PAGE_LABELS: Record<NavPage, { section: string; title: string }> = {
+  dashboard: { section: "Briefing", title: "Intelligence Overview" },
+  adjudicate: { section: "Workspace", title: "Live Adjudication" },
+  editor: { section: "Authoring", title: "Rule Studio" },
+  simulation: { section: "Analysis", title: "Impact Analysis" },
+  library: { section: "Catalog", title: "Rule Library" },
+  validation: { section: "Verification", title: "Validation Center" },
+  published: { section: "Registry", title: "Release Management" },
+  cms: { section: "Provenance", title: "CMS Reference" },
 };
 
 interface LayoutProps {
@@ -63,7 +69,13 @@ export function Layout({
   children,
 }: LayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const apiOk = health?.status === "ok" && health.active_bundle_available;
+
+  const handleNav = (id: NavPage) => {
+    onNavigate(id);
+    setMobileOpen(false);
+  };
 
   const renderGroup = (group: "CORE" | "GOVERNANCE", heading: string) => (
     <div className="nav-group">
@@ -74,12 +86,13 @@ export function Layout({
             <button
               type="button"
               className={`nav-btn${activePage === item.id ? " active" : ""}`}
-              onClick={() => onNavigate(item.id)}
+              onClick={() => handleNav(item.id)}
               title={collapsed ? item.label : undefined}
               aria-current={activePage === item.id ? "page" : undefined}
             >
+              {!collapsed && <span className="nav-idx">{item.index}</span>}
               {item.icon}
-              {!collapsed && <span>{item.label}</span>}
+              {!collapsed && <span className="nav-text">{item.label}</span>}
             </button>
           </li>
         ))}
@@ -88,21 +101,29 @@ export function Layout({
   );
 
   return (
-    <div className={`app-shell${collapsed ? " collapsed" : ""}`}>
-      <aside className="sidebar" aria-label="Sidebar">
+    <div className={`app-shell${collapsed ? " collapsed" : ""}${mobileOpen ? " mobile-nav-open" : ""}`}>
+      {mobileOpen && (
+        <div
+          className="mobile-backdrop"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className="sidebar" aria-label="Primary navigation rail">
         <div className="brand">
-          <BrandMark size={28} variant="rail" />
+          <BrandMark size={30} variant="forest" />
           {!collapsed && (
             <div className="brand-copy">
               <div className="brand-name">NCCI INTELLIGENCE</div>
-              <div className="brand-tag">EXL × IIT Madras Shaastra 2027</div>
+              <div className="brand-tag">Payment Integrity · PS3</div>
             </div>
           )}
         </div>
 
-        <nav aria-label="Main navigation">
-          {renderGroup("CORE", "Workspace")}
-          {renderGroup("GOVERNANCE", "Catalog & Governance")}
+        <nav aria-label="Main navigation" className="rail-nav">
+          {renderGroup("CORE", "01–04  Workspace")}
+          {renderGroup("GOVERNANCE", "05–08  Governance")}
         </nav>
 
         <div className="rail-bottom">
@@ -113,12 +134,18 @@ export function Layout({
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <IconCollapse flipped={collapsed} />
-            {!collapsed && <span>Collapse rail</span>}
+            {!collapsed && <span>Compact rail</span>}
           </button>
           {!collapsed && (
             <div className="rail-meta">
-              <div><strong>CMS Baseline</strong> · Read-Only</div>
-              <div><strong>Overlay Store</strong> · 127.0.0.1:8000</div>
+              <div className="rail-meta-row">
+                <span className="rail-meta-key">CMS BASELINE</span>
+                <span className="rail-meta-val">Read-Only</span>
+              </div>
+              <div className="rail-meta-row">
+                <span className="rail-meta-key">ENDPOINT</span>
+                <span className="rail-meta-val mono">127.0.0.1:8000</span>
+              </div>
             </div>
           )}
         </div>
@@ -126,24 +153,39 @@ export function Layout({
 
       <div className="main-area">
         <header className="topbar">
-          <div className="breadcrumb" aria-label="Breadcrumb">
-            <span className="breadcrumb-root">NCCI Intelligence</span>
-            <span className="breadcrumb-sep">/</span>
-            <span className="breadcrumb-cur">{PAGE_LABELS[activePage]}</span>
+          <div className="topbar-left">
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                <path d="M3 5.5H17M3 10H17M3 14.5H17" />
+              </svg>
+            </button>
+            <div className="breadcrumb" aria-label="Breadcrumb">
+              <span className="breadcrumb-root">{PAGE_LABELS[activePage].section}</span>
+              <span className="breadcrumb-sep" aria-hidden="true">/</span>
+              <span className="breadcrumb-cur">{PAGE_LABELS[activePage].title}</span>
+            </div>
           </div>
+
           <div className="topbar-telemetry">
             <span className="telemetry-item" title={healthError ?? undefined}>
               <span className={`status-dot ${apiOk ? "ok" : "err"}`} />
               API {apiOk ? "Online" : "Offline"}
             </span>
             <span className="telemetry-sep" aria-hidden="true" />
-            <span className="telemetry-item">
-              <span className="status-dot neutral" />
-              CMS <span className="mono">{health?.active_snapshot_id ?? "Unavailable"}</span>
+            <span className="telemetry-item telemetry-hide-sm">
+              <span className="telemetry-lbl">CMS</span>
+              <span className="mono">{health?.active_snapshot_id ?? "Unavailable"}</span>
             </span>
-            <span className="telemetry-sep" aria-hidden="true" />
+            <span className="telemetry-sep telemetry-hide-sm" aria-hidden="true" />
             <span className="telemetry-item">
-              Overlay <span className="mono">{activeOverlay ? `v${activeOverlay.version}` : "—"}</span>
+              <span className="telemetry-lbl">Overlay</span>
+              <span className="mono">{activeOverlay ? `v${activeOverlay.version}` : "—"}</span>
             </span>
           </div>
         </header>

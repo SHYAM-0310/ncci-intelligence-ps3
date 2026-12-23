@@ -12,24 +12,27 @@ interface LineageStepperProps {
 }
 
 /**
- * Connected Rule Lineage horizontal node-and-path progression strip.
+ * Swiss Editorial horizontal numbered progression index.
  */
 export function LineageStepper({ steps, ariaLabel = "Rule lineage progress" }: LineageStepperProps) {
   return (
     <div className="lineage-stepper" role="list" aria-label={ariaLabel}>
       {steps.map((step, idx) => {
         const isLast = idx === steps.length - 1;
+        const num = String(idx + 1).padStart(2, "0");
         return (
           <div key={step.id} className="lineage-step-wrap" role="listitem">
             <div className={`lineage-step ${step.state}`}>
               <span className="lineage-node" aria-hidden="true">
-                {step.state === "done" && (
+                {step.state === "done" ? (
                   <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                    <path d="M2.5 6.3L5 8.8L9.5 3.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M2.2 6.4L4.8 9L9.8 3.2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
+                ) : (
+                  num
                 )}
               </span>
-              <span className="lineage-label">{step.label}</span>
+              <span className="lineage-label">{step.label.replace(/^\d+\.\s*/, "")}</span>
             </div>
             {!isLast && (
               <span

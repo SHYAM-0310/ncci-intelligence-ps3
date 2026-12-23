@@ -103,6 +103,7 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
     <div>
       <div className="page-header">
         <div>
+          <div className="page-eyebrow">06 · Conflict Verification Desk</div>
           <h2>Validation Center</h2>
           <p>Deterministic conflict detection against authoritative CMS NCCI tables and custom-rule versions.</p>
         </div>
@@ -118,7 +119,7 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
         <section className="sheet">
           <div className="sheet-header">
             <h3>Target Rule</h3>
-            <span className="badge badge-muted">Read-Only</span>
+            <span className="badge badge-stone">Read-Only</span>
           </div>
 
           {listLoading ? (
@@ -167,9 +168,9 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
           <div style={{ marginTop: 18 }}>
             <div className="section-overline">Deterministic Check Suite</div>
             <div className="check-list" style={{ marginTop: 0 }}>
-              {CHECK_SUITE.map((c) => (
+              {CHECK_SUITE.map((c, idx) => (
                 <div key={c.title} className="check-item">
-                  <span className="check-icon" aria-hidden="true">✓</span>
+                  <span className="check-icon" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
                     <div className="check-title">{c.title}</div>
                     <div className="check-desc">{c.desc}</div>
@@ -186,7 +187,7 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
             <section className="sheet">
               <div className="sheet-header">
                 <h3>Validation Verdict</h3>
-                <span className="badge badge-muted">Pending Run</span>
+                <span className="badge badge-stone">Pending Run</span>
               </div>
               <div className="empty-state" style={{ padding: "48px 24px" }}>
                 <strong>Select a rule draft and run validation</strong>
@@ -203,21 +204,21 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">Exact Duplicates</div>
-                  <div className={`metric-value${result.exact_duplicates.length > 0 ? " amber" : ""}`}>
+                  <div className={`metric-value${result.exact_duplicates.length > 0 ? " copper" : ""}`}>
                     {result.exact_duplicates.length}
                   </div>
                   <div className="metric-sub">CMS &amp; custom store</div>
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">Blocking Conflicts</div>
-                  <div className={`metric-value${result.conflicts.length > 0 ? " rose" : " teal"}`}>
+                  <div className={`metric-value${result.conflicts.length > 0 ? " oxblood" : " forest"}`}>
                     {result.conflicts.length}
                   </div>
                   <div className="metric-sub">Must resolve before publish</div>
                 </div>
                 <div className="metric-cell">
                   <div className="metric-label">Warnings</div>
-                  <div className={`metric-value${result.warnings.length > 0 ? " amber" : ""}`}>
+                  <div className={`metric-value${result.warnings.length > 0 ? " copper" : ""}`}>
                     {result.warnings.length}
                   </div>
                   <div className="metric-sub">Reversed pairs / overlaps</div>
@@ -231,7 +232,7 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
                     <div className="muted mono">Checked CMS Snapshot: {result.checked_cms_snapshot_id ?? "UNAVAILABLE"}</div>
                   </div>
                   {result.is_valid && (
-                    <button type="button" className="btn btn-teal" onClick={() => onNavigate("simulation")}>
+                    <button type="button" className="btn btn-forest" onClick={() => onNavigate("simulation")}>
                       Proceed to Impact Analysis →
                     </button>
                   )}

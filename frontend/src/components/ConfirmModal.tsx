@@ -48,7 +48,7 @@ export function ConfirmModal({
     confirmVariant === "danger"
       ? "btn btn-danger"
       : confirmVariant === "success"
-      ? "btn btn-teal"
+      ? "btn btn-forest"
       : "btn btn-primary";
 
   return (

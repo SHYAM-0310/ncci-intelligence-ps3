@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { BenchmarkChart, type BenchmarkSeriesItem } from "../components/BenchmarkChart";
+import { CopyableMono } from "../components/CopyableMono";
 import type { NavPage } from "../components/Layout";
 import { StatusBadge } from "../components/StatusBadge";
 import { apiClient, ApiError } from "../services/apiClient";
@@ -87,22 +88,27 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
 
   return (
     <div>
-      {/* Open Asymmetric Hero Band */}
-      <section className="hero-band">
-        <div className="hero-copy">
-          <h1>Clarity in every claim. Precision in every rule.</h1>
-          <p>
+      {/* Executive Briefing Hero — Asymmetric Swiss Composition */}
+      <section className="hero-editorial">
+        <div>
+          <div className="hero-eyebrow">01 · Executive Intelligence Briefing</div>
+          <h1>
+            Clarity in every claim.<br />
+            <em>Precision</em> in every rule.
+          </h1>
+          <p className="hero-lead">
             Official CMS NCCI PTP &amp; MUE adjudication paired with isolated, versioned rule governance.
             <span className="hero-disclosure">
-              {" "}Custom overlays are simulated and governed separately from live <span className="mono">/api/v1/claims/process</span>.
+              Custom overlays are simulated and governed separately from live{" "}
+              <span className="mono">/api/v1/claims/process</span> unless explicitly opted in.
             </span>
           </p>
           <div className="btn-row" style={{ marginTop: 0 }}>
             <button type="button" className="btn btn-primary" onClick={() => onNavigate("editor")}>
               Open Rule Studio
             </button>
-            <button type="button" className="btn" onClick={() => onNavigate("cms")}>
-              CMS Reference
+            <button type="button" className="btn" onClick={() => onNavigate("adjudicate")}>
+              Live Adjudication
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => void load()} disabled={loading}>
               Refresh
@@ -110,13 +116,14 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
           </div>
         </div>
 
-        <div className="hero-achievement" aria-label="1 million claim-line sparse benchmark highlight">
+        <div className="hero-monolith" aria-label="1 million claim-line sparse benchmark highlight">
           <div>
+            <div className="hero-fig-label">Measured 1M Sparse Run 1</div>
             <div className="hero-fig-primary">40.10s</div>
-            <div className="hero-fig-sub">1,000,000 claim lines · Sparse Run 1</div>
-            <span className="delta-pill">−19.90s under 60s target</span>
+            <div className="hero-fig-sub">1,000,000 synthetic claim lines · CMS-only engine</div>
+            <span className="delta-tag">−19.90s under 60.0s SLA</span>
           </div>
-          <div className="hero-fig-stack">
+          <div className="hero-mini-row">
             <div>
               <div className="hero-stat-num">24,940</div>
               <div className="hero-stat-lbl">lines / second</div>
@@ -135,9 +142,10 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
       <section className="sheet">
         <div className="sheet-header">
           <div>
+            <div className="section-overline" style={{ marginBottom: 4 }}>Performance Verification</div>
             <h3>1,000,000 Claim-Line Throughput Benchmark</h3>
-            <div className="muted">
-              Verified artifacts: <span className="mono">docs/benchmarks/phase_d_1m_sparse_run&#123;1,2&#125;.json</span> · Cold load, pre-warm &amp; full serialization excluded
+            <div className="muted" style={{ marginTop: 4 }}>
+              Verified artifacts: <span className="mono">docs/benchmarks/phase_d_1m_sparse_run&#123;1,2&#125;.json</span> · Cold load, pre-warm &amp; full JSON serialization excluded
             </div>
           </div>
           <StatusBadge value="PASS" />
@@ -145,32 +153,31 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
         <BenchmarkChart items={BENCHMARK_SERIES} targetSeconds={60} maxSeconds={80} />
       </section>
 
-      {/* Connected Rule Lineage Pipeline Ribbon */}
-      <section className="sheet" style={{ padding: "16px 20px" }}>
-        <div className="section-overline">Rule Lineage Pipeline</div>
-        <div className="pipeline-ribbon">
-          {pipelineNodes.map((n) => (
-            <div key={n.label} className="pipeline-node-box">
+      {/* Open Ruled 5-Stage Lineage Index (No Boxed Cards) */}
+      <div className="section-overline">Rule Lineage Index</div>
+      <section className="pipeline-index" aria-label="Rule lineage pipeline counts">
+        {pipelineNodes.map((n, idx) => (
+          <div key={n.label} className="pipeline-cell">
+            <div className="pipeline-cell-top">
+              <span className="pipeline-cell-idx">{String(idx + 1).padStart(2, "0")}</span>
               <span
                 className={`pipeline-dot${n.value > 0 ? (n.overlay ? " overlay" : " nonzero") : ""}`}
                 aria-hidden="true"
               />
-              <div>
-                <div className="pipeline-num">{loading ? "—" : n.value}</div>
-                <div className="pipeline-lbl">{n.label}</div>
-              </div>
             </div>
-          ))}
-        </div>
+            <div className="pipeline-num">{loading ? "—" : n.value}</div>
+            <div className="pipeline-lbl">{n.label}</div>
+          </div>
+        ))}
       </section>
 
       {/* Balanced Operational Split */}
       <div className="grid-2">
         <section className="sheet">
           <div className="sheet-header">
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <h3>Official CMS Baseline</h3>
-              <span className="badge badge-muted">Read-Only</span>
+              <span className="badge badge-stone">Read-Only</span>
             </div>
             <button type="button" className="btn" onClick={() => onNavigate("cms")}>
               Inspect Tables
@@ -191,7 +198,7 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
                 <span className="muted">Active CMS Release Quarters</span>
               </div>
               <div className="kv-row">
-                <span className="mono">{cmsActive.snapshot_id}</span>
+                <CopyableMono value={cmsActive.snapshot_id} label="Copy CMS snapshot ID" />
                 <span className="muted">Immutable Snapshot ID</span>
               </div>
             </div>
@@ -216,11 +223,15 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
                 <span className="mono" style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink-primary)" }}>
                   {activeOverlay.snapshot_id}
                 </span>
-                <span className="badge badge-muted">v{activeOverlay.version}</span>
+                <span className="badge badge-stone">v{activeOverlay.version}</span>
                 <span className="muted">{activeOverlay.rule_count} {activeOverlay.rule_count === 1 ? "rule" : "rules"}</span>
               </div>
-              <div className="mono muted" style={{ fontSize: 11, wordBreak: "break-all", marginBottom: 14 }}>
-                sha256: {activeOverlay.content_sha256}
+              <div className="muted" style={{ fontSize: 11, marginBottom: 14 }}>
+                <CopyableMono
+                  value={activeOverlay.content_sha256}
+                  display={`sha256: ${activeOverlay.content_sha256.slice(0, 24)}…${activeOverlay.content_sha256.slice(-8)}`}
+                  label="Copy overlay content SHA-256"
+                />
               </div>
               {activeOverlay.rule_count === 0 ? (
                 <div className="empty-state" style={{ padding: "18px 14px" }}>
@@ -307,7 +318,7 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
                     <th>Snapshot ID</th>
                     <th>Ver</th>
                     <th>Event</th>
-                    <th>Rules</th>
+                    <th className="num">Rules</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -316,7 +327,7 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
                       <td className="mono">{p.snapshot_id}</td>
                       <td className="mono">v{p.version}</td>
                       <td><StatusBadge value={p.event_type} /></td>
-                      <td className="mono">{p.rule_count}</td>
+                      <td className="mono num">{p.rule_count}</td>
                     </tr>
                   ))}
                 </tbody>

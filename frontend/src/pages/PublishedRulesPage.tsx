@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ConfirmModal } from "../components/ConfirmModal";
+import { CopyableMono } from "../components/CopyableMono";
 import { SkeletonKpiGrid } from "../components/Skeleton";
 import { StatusBadge } from "../components/StatusBadge";
 import { apiClient, ApiError } from "../services/apiClient";
@@ -78,6 +79,7 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
     <div>
       <div className="page-header">
         <div>
+          <div className="page-eyebrow">07 · Chronological Audit &amp; Snapshot Registry</div>
           <h2>Release Management</h2>
           <p>Active immutable custom-rule overlay snapshot and append-only publication &amp; rollback lineage.</p>
         </div>
@@ -109,7 +111,9 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
               <div className="kv-grid">
                 <div>
                   <div className="kv-label">Snapshot ID</div>
-                  <div className="kv-value mono">{active.snapshot_id}</div>
+                  <div className="kv-value">
+                    <CopyableMono value={active.snapshot_id} label="Copy active snapshot ID" />
+                  </div>
                 </div>
                 <div>
                   <div className="kv-label">Overlay Version</div>
@@ -133,7 +137,9 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
                 </div>
                 <div style={{ gridColumn: "1 / -1", borderTop: "1px solid var(--border-hairline)", paddingTop: 12 }}>
                   <div className="kv-label">Content SHA-256</div>
-                  <div className="kv-value mono">{active.content_sha256}</div>
+                  <div className="kv-value">
+                    <CopyableMono value={active.content_sha256} label="Copy content SHA-256" />
+                  </div>
                 </div>
               </div>
               {active.rule_count === 0 && (
@@ -149,13 +155,52 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
         </section>
       )}
 
+      {history.length > 0 && (
+        <section className="sheet">
+          <div className="sheet-header">
+            <div>
+              <h3>Chronological Audit Timeline</h3>
+              <div className="muted">Newest snapshot first · Immutable forest-spine lineage</div>
+            </div>
+            <span className="badge badge-stone mono">{history.length} {history.length === 1 ? "event" : "events"}</span>
+          </div>
+          <div className="timeline">
+            {[...history].reverse().slice(0, 8).map((s) => {
+              const isCurrent = active?.snapshot_id === s.snapshot_id;
+              const isRollback = s.event_type === "ROLLED_BACK";
+              return (
+                <div
+                  key={`tl-${s.snapshot_id}`}
+                  className={`timeline-item${isCurrent ? " active" : ""}${isRollback ? " rollback" : ""}`}
+                >
+                  <span className="timeline-dot" aria-hidden="true" />
+                  <div className="timeline-head">
+                    <span className="mono" style={{ fontWeight: 600, color: "var(--ink)" }}>v{s.version}</span>
+                    <span className="mono" style={{ fontSize: 12 }}>{s.snapshot_id}</span>
+                    <StatusBadge value={s.event_type} />
+                    {isCurrent && <span className="badge badge-forest">ACTIVE</span>}
+                  </div>
+                  <div className="timeline-meta">
+                    {s.rule_count} {s.rule_count === 1 ? "rule" : "rules"} · Actor: <strong>{s.published_by}</strong> ·{" "}
+                    <span className="mono">{s.published_at_utc.slice(0, 19)}Z</span>
+                    {s.restored_from_snapshot_id && (
+                      <> · Restored from <span className="mono">{s.restored_from_snapshot_id}</span></>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <section className="sheet">
         <div className="sheet-header">
           <div>
-            <h3>Publication &amp; Rollback History</h3>
+            <h3>Publication &amp; Rollback Registry</h3>
             <div className="muted">Complete immutable audit trail</div>
           </div>
-          <span className="badge badge-muted mono">
+          <span className="badge badge-stone mono">
             {history.length} {history.length === 1 ? "event" : "events"}
           </span>
         </div>
@@ -169,7 +214,7 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
                   <th>Ver</th>
                   <th>Snapshot ID</th>
                   <th>Event</th>
-                  <th>Rules</th>
+                  <th className="num">Rules</th>
                   <th>Parent</th>
                   <th>Restored From</th>
                   <th>Actor</th>
@@ -185,14 +230,14 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
                       <td className="mono">v{s.version}</td>
                       <td className="mono">{s.snapshot_id}</td>
                       <td><StatusBadge value={s.event_type} /></td>
-                      <td className="mono">{s.rule_count}</td>
+                      <td className="mono num">{s.rule_count}</td>
                       <td className="mono">{s.parent_snapshot_id ?? "—"}</td>
                       <td className="mono">{s.restored_from_snapshot_id ?? "—"}</td>
                       <td>{s.published_by}</td>
                       <td className="mono">{s.published_at_utc.slice(0, 19)}Z</td>
                       <td>
                         {isCurrent ? (
-                          <span className="badge badge-success">ACTIVE</span>
+                          <span className="badge badge-forest">ACTIVE</span>
                         ) : (
                           <button type="button" className="btn" onClick={() => setRollbackTarget(s)}>
                             Rollback Here

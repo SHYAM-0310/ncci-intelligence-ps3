@@ -85,6 +85,7 @@ export function RuleLibraryPage({ selectedRuleId, onSelectRule, onNavigate }: Ru
     <div>
       <div className="page-header">
         <div>
+          <div className="page-eyebrow">05 · Indexed Rule Catalog</div>
           <h2>Rule Library</h2>
           <p>Search custom-authored rules and inspect immutable append-only version lineage.</p>
         </div>
@@ -100,7 +101,7 @@ export function RuleLibraryPage({ selectedRuleId, onSelectRule, onNavigate }: Ru
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      <section className="sheet">
+      <section className="sheet-open" style={{ paddingTop: 14, paddingBottom: 18 }}>
         <div className="form-grid-4">
           <div className="field">
             <label htmlFor="f-type">Rule Type</label>
@@ -140,7 +141,7 @@ export function RuleLibraryPage({ selectedRuleId, onSelectRule, onNavigate }: Ru
             <h3>Custom Rules</h3>
             <div className="muted">Isolated user-authored rules · Official CMS baseline is in CMS Reference</div>
           </div>
-          <span className="badge badge-muted mono">{total} {total === 1 ? "rule" : "rules"}</span>
+          <span className="badge badge-stone mono">{total} {total === 1 ? "rule" : "rules"}</span>
         </div>
 
         {loading ? (

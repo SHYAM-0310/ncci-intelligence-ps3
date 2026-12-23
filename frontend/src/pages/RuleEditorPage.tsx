@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { NavPage } from "../components/Layout";
 import { LineageStepper, type LineageStep } from "../components/LineageStepper";
+import { MueThresholdDiagram, PtpRelationDiagram } from "../components/RuleRelationGraphic";
 import { StatusBadge } from "../components/StatusBadge";
 import { apiClient, ApiError } from "../services/apiClient";
 import type {
@@ -170,10 +171,18 @@ export function RuleEditorPage({ onRuleCreated, onNotify, onNavigate }: RuleEdit
   ];
 
   const confidencePct = parseResult ? Math.round(parseResult.confidence * 100) : 0;
-  const modLabel = modInd === "0" ? "No Bypass" : modInd === "1" ? "Modifier Bypass" : "Not Applicable";
 
   return (
     <div>
+      <div className="page-header">
+        <div>
+          <div className="page-eyebrow">03 · Technical Authoring Environment</div>
+          <h2>Rule Studio</h2>
+          <p>Deterministic natural-language parsing into structured, immutable draft specifications. Zero runtime LLM calls and zero auto-publication.</p>
+        </div>
+        <span className="badge badge-stone">Deterministic Parser</span>
+      </div>
+
       <div className="lineage-stepper-bar">
         <LineageStepper steps={steps} ariaLabel="Rule Studio authoring steps" />
       </div>
@@ -200,7 +209,7 @@ export function RuleEditorPage({ onRuleCreated, onNotify, onNavigate }: RuleEdit
         <div className="studio-pane studio-pane-left">
           <div className="studio-pane-header">
             <span className="studio-pane-title">Instruction</span>
-            <span className="badge badge-muted">Deterministic Parser · No Auto-Save</span>
+            <span className="badge badge-stone">Deterministic Parser · No Auto-Save</span>
           </div>
 
           <div className="section-overline">Scenario Presets</div>
@@ -248,7 +257,7 @@ export function RuleEditorPage({ onRuleCreated, onNotify, onNavigate }: RuleEdit
           {parseResult && (
             <div className="confidence-block">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: parseResult.status === "PARSED" ? "var(--teal)" : "var(--amber)" }}>
+                <span style={{ fontSize: 12, fontWeight: 600, color: parseResult.status === "PARSED" ? "var(--forest)" : "var(--copper-deep)" }}>
                   {confidencePct}% Match · {parseResult.status}
                   {parseResult.rule_type ? ` as ${parseResult.rule_type}` : ""}
                 </span>
@@ -290,36 +299,27 @@ export function RuleEditorPage({ onRuleCreated, onNotify, onNavigate }: RuleEdit
         <form className="studio-pane studio-pane-right" onSubmit={(e) => void handleCreateDraft(e)}>
           <div className="studio-pane-header">
             <span className="studio-pane-title">Structured Rule Inspector</span>
-            <span className="badge badge-info">{ruleType}</span>
+            <span className="badge badge-sage">{ruleType}</span>
           </div>
 
-          {/* Signature Rule Lineage Visual Diagram */}
-          <div className="rule-preview-diagram" aria-label="Rule lineage visual preview">
-            <div className="rule-preview-nodes">
-              {ruleType === "PTP_CUSTOM" ? (
-                <>
-                  <span className="code-node">{column1.trim().toUpperCase() || "COL 1"}</span>
-                  <span className="code-arrow" aria-hidden="true">→</span>
-                  <span className="code-node">{column2.trim().toUpperCase() || "COL 2"}</span>
-                </>
-              ) : (
-                <>
-                  <span className="code-node">{procCode.trim().toUpperCase() || "HCPCS"}</span>
-                  <span className="code-arrow" aria-hidden="true">≤</span>
-                  <span className="code-node">{mueValue || "0"} units</span>
-                </>
-              )}
-            </div>
-            <div className="rule-preview-meta">
-              {ruleType === "PTP_CUSTOM" ? (
-                <span className="meta-chip">Mod Ind: {modInd} ({modLabel})</span>
-              ) : (
-                <span className="meta-chip">MAI {maiCode}</span>
-              )}
-              <span className="meta-chip">{category}</span>
-              <span className="meta-chip mono">{quarter || "Quarter"}</span>
-            </div>
-          </div>
+          {/* Bespoke Directed PTP / MUE Threshold SVG Plate */}
+          {ruleType === "PTP_CUSTOM" ? (
+            <PtpRelationDiagram
+              col1={column1}
+              col2={column2}
+              modifierIndicator={modInd}
+              category={category}
+              quarter={quarter}
+            />
+          ) : (
+            <MueThresholdDiagram
+              procedureCode={procCode}
+              mueValue={Number(mueValue)}
+              maiCode={maiCode}
+              category={category}
+              quarter={quarter}
+            />
+          )}
 
           <div className="form-section">
             <div className="section-overline">Identity &amp; Scope</div>
