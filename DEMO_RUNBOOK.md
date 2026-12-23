@@ -84,14 +84,14 @@ Expected `/health` output: `status: "ok"`, `active_bundle_available: true`, `act
 9. **Post-Rollback Verification:** Return to **Live Adjudication**, run **Mode B** on `DEMO-LIVE-001`, and confirm the rolled-back rule no longer fires (`0` custom findings).
 10. **CMS Reference:** Open **CMS Reference** to show all `4` PTP and `6` MUE tables are strictly read-only with no edit/delete controls.
 
-See [docs/submission/DEMO_SCRIPT.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/submission/DEMO_SCRIPT.md) for the exact timed 5-minute script.
+See [docs/submission/DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) for the exact timed 5-minute script.
 
 ---
 
 ## 8. Benchmark Methodology & Verified Results
 Source JSON reports (do not rerun unnecessarily during a live demo):
-- [docs/benchmarks/phase_d_1m_sparse_run1.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/benchmarks/phase_d_1m_sparse_run1.json)
-- [docs/benchmarks/phase_d_1m_sparse_run2.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/benchmarks/phase_d_1m_sparse_run2.json)
+- [docs/benchmarks/phase_d_1m_sparse_run1.json](docs/benchmarks/phase_d_1m_sparse_run1.json)
+- [docs/benchmarks/phase_d_1m_sparse_run2.json](docs/benchmarks/phase_d_1m_sparse_run2.json)
 
 | Metric | Run 1 | Run 2 |
 |---|---|---|

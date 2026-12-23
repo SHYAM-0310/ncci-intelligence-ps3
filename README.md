@@ -1,85 +1,143 @@
-# **NCCI INTELLIGENCE** — EXL × IIT Madras Shaastra 2027 (PS3)
+# **NCCI INTELLIGENCE**
 
 *Clarity in every claim. Precision in every rule.*
 
-## 1. Project Overview
+**EXL × IIT Madras Shaastra 2027 — Data & AI Hackathon · Problem Statement 3 (PS3): High-Throughput Rules Engine**
 
-Complete local implementation for **Problem Statement 3 (PS3): High-Throughput Rules Engine** in the **EXL × IIT Madras Shaastra 2027 Data & AI Hackathon**.
+NCCI INTELLIGENCE is a local enterprise healthcare claims-integrity platform combining a **high-throughput CMS NCCI PTP & MUE adjudication engine** (**1,000,000 claim lines in `40.0963s` / `40.4136s` sparse mode**) with a **governed Smart Rule Editor** and an **8-page light-first React + TypeScript interface**.
 
-The system combines:
-1. A **High-Throughput CMS NCCI PTP & MUE Rules Engine** processing **1,000,000 claim lines in ~40.1s** (`24,940 lines/sec`) in sparse batch mode on a single laptop against **9.02M real CMS PTP rows** and **67.1K real CMS MUE rows**.
-2. A **Smart Rule Editor & Live Adjudication Platform** with deterministic plain-language parsing, read-only CMS/custom duplicate & conflict validation, isolated impact simulation, SQLite append-only versioning, atomic overlay publication/rollback, explicit opt-in live overlay adjudication (`apply_custom_overlay: true`), FastAPI endpoints, and a light-first 8-page React + TypeScript + Vite dashboard.
-
-> **Important scope note:** Official CMS PTP/MUE rule tables are strictly read-only. Live claim endpoints (`POST /api/v1/claims/process` and `/batch`) evaluate **CMS rules only by default** (`apply_custom_overlay: false`). Passing `apply_custom_overlay: true` evaluates the active published custom overlay snapshot as a separate additive pass with locked `custom_user_authored` provenance.
+- Official CMS rules (**`9,020,318` PTP rows** + **`67,137` MUE rows** across `2026_Q4` and `2027_Q1`) remain **strictly read-only**.
+- Live claim endpoints (`POST /api/v1/claims/process` and `/batch`) evaluate **CMS rules only by default** (`apply_custom_overlay: false`). Passing `apply_custom_overlay: true` evaluates the active published custom overlay snapshot as a separate additive pass with locked `custom_user_authored` provenance.
 
 ---
 
-## 2. Architecture
+## Submission Guide (Quick Links)
+
+| Document | Contents |
+|---|---|
+| [PROJECT_OVERVIEW.md](docs/submission/PROJECT_OVERVIEW.md) | Problem statement, proposed solution, capabilities, stack |
+| [SYSTEM_ARCHITECTURE.md](docs/submission/SYSTEM_ARCHITECTURE.md) | Detailed component & provenance architecture |
+| [PERFORMANCE_REPORT.md](docs/submission/PERFORMANCE_REPORT.md) | 1M sparse benchmarks, Phase 16 overlay benchmark, exclusions |
+| [DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) | Timed 5-minute judge demonstration script |
+| [FINAL_PRESENTATION_NOTES.md](docs/submission/FINAL_PRESENTATION_NOTES.md) | 30s pitch, 2-min walkthrough, closing statement |
+| [DEMO_RECOVERY_PLAN.md](docs/submission/DEMO_RECOVERY_PLAN.md) | Safe recovery steps for live demo issues |
+| [KNOWN_LIMITATIONS.md](docs/submission/KNOWN_LIMITATIONS.md) | Honest data, security, and benchmark disclosures |
+| [JUDGE_QA.md](docs/submission/JUDGE_QA.md) | 26 technical judge Q&As |
+| [SUBMISSION_MANIFEST.md](docs/submission/SUBMISSION_MANIFEST.md) | Complete artifact inventory & verification summary |
+| [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) | Local startup, API health check, troubleshooting |
+
+---
+
+## Live Application Screenshots
+
+All screenshots below are captured directly from the running application using **synthetic demonstration data only** (`DEMO-LIVE-001`, `Z1001`, `Z1002`, `Z9001`).
+
+### Intelligence Overview
+![Intelligence Overview](docs/assets/overview.png)
+
+### Live Adjudication
+![Live Adjudication](docs/assets/live_adjudication.png)
+
+### Rule Studio (Split-Screen Authoring)
+![Rule Studio](docs/assets/rule_studio.png)
+
+### Rule Library (Immutable Version Lineage)
+![Rule Library](docs/assets/rule_library.png)
+
+---
+
+## 1. Problem Statement & Motivation
+
+Healthcare payers process high volumes of claims against quarterly **CMS National Correct Coding Initiative (NCCI)** edit tables:
+- **Procedure-to-Procedure (PTP)** edits prevent unbundling of directed `(Column 1, Column 2)` code pairs under modifier indicators `0`, `1`, and `9`.
+- **Medically Unlikely Edits (MUE)** enforce maximum units per line (`MAI 1`) or per date of service (`MAI 2` policy / `MAI 3` clinical).
+
+Teams need **fast, deterministic, quarter-isolated adjudication** with traceable explanations, **zero-downtime rule updates**, and a **governed way to author custom rules** without corrupting official CMS data.
+
+---
+
+## 2. Key Capabilities
+
+- **Quarter-Aware CMS Rules Engine:**
+  - Compact NumPy-backed PTP storage with collision-free 40-bit packed keys (`176.73 MB` across 4 full tables), lazy `PTPRule` materialization, and pre-warmed integer-keyed adjacency (`8.05M` edges).
+  - Strict **Date-of-Service (DOS)** quarter resolution (`2026_Q4`: `2026-10-01`..`2026-12-31`, `2027_Q1`: `2027-01-01`..`2027-03-31`); rejects historical `2008–2010` DOS unless explicit `simulation_quarter` is supplied.
+  - Ordered `(Column 1, Column 2)` PTP evaluation honoring modifier indicators `0` / `1` / `9` and `NEEDS_MODIFIER_VALIDATION`.
+  - Category-isolated (`practitioner` / `hospital` / `dme`) MUE evaluation honoring `MAI 1`, `MAI 2`, and `MAI 3`, plus explicit unresolved outcomes for missing units or grouping identifiers.
+  - Unified traceable explanations with source filenames and SHA-256 provenance, plus opt-in sparse batch mode (`include_non_violating=False`).
+  - Zero-downtime atomic hot reload (`RuleHotReloadManager`) with pinned batch snapshots and `409 Conflict` guard for concurrent reloads.
+- **FastAPI Layer:** `/health`, `/api/v1/claims/process`, `/api/v1/claims/batch`, `/api/v1/rules/*`, and 14 `/api/v1/custom-rules/*` endpoints with Pydantic v2 (`extra="forbid"`), path redaction, and conservative CORS.
+- **Smart Rule Editor & Governance:**
+  - Deterministic stdlib NL parser (`PARSED` / `NEEDS_CLARIFICATION` / `UNSUPPORTED`; no LLM, `eval`, `exec`, or arbitrary SQL).
+  - Read-only duplicate & conflict validator against CMS and custom rules.
+  - Bounded (`≤ 500` claims) before/after impact simulator, append-only SQLite WAL store with immutability triggers, atomic overlay publication, and non-destructive rollback.
+- **Opt-In Live Custom-Rule Adjudication:** `apply_custom_overlay: false` by default; when `true`, pins one CMS snapshot and one published custom overlay snapshot together and returns custom findings separately with `custom_user_authored` provenance.
+- **8-Page Light-First Platform:** `Intelligence Overview`, `Live Adjudication`, `Rule Studio`, `Impact Analysis`, `Rule Library`, `Validation Center`, `Release Management`, `CMS Reference`.
+
+---
+
+## 3. Architecture Diagram
 
 ```mermaid
 flowchart LR
-    UI["Smart Rule Editor UI (React + Vite :3000)"] --> API["FastAPI Backend (:8000)"]
-    API --> Claims["ClaimProcessingPipeline (Stages 1-7)"]
-    API --> Parser["NLRuleParser (Deterministic)"]
-    API --> Store["CustomRuleStore (SQLite WAL, Append-Only)"]
-    API --> Val["CustomRuleValidator (Read-Only)"]
-    API --> Sim["CustomRuleSimulator (Temp Overlay)"]
-    API --> Overlay["CustomRuleOverlayManager (Atomic Swap)"]
+  subgraph UI["React + TypeScript Frontend (8 Pages · :3000)"]
+    Nav["Overview · Live Adjudication · Rule Studio · Impact Analysis · Rule Library · Validation · Releases · CMS Reference"]
+    Client["Typed apiClient.ts"]
+  end
 
-    Repo["Compact CMS RuleRepository (9.02M PTP + 67.1K MUE)"] --> Claims
-    Repo --> Val
-    Repo --> Sim
-    Store --> Val
-    Store --> Overlay
+  subgraph API["FastAPI Backend (127.0.0.1:8000)"]
+    Claims["POST /api/v1/claims/process & /batch"]
+    Rules["GET /api/v1/rules/* · POST /reload"]
+    Custom["/api/v1/custom-rules/* (14 endpoints)"]
+  end
+
+  subgraph CMS["Official CMS Engine (Read-Only)"]
+    HR["RuleHotReloadManager (Atomic Bundle Swap)"]
+    Pipe["ClaimProcessingPipeline (QuarterResolver → PTP → MUE → Explanations)"]
+    Repo["RuleRepository (9.02M PTP · 67.1K MUE)"]
+  end
+
+  subgraph Cust["Isolated Custom Rule Overlay Stack"]
+    Store["CustomRuleStore (SQLite WAL + Triggers)"]
+    Parser["NLRuleParser (Deterministic Templates)"]
+    Val["CustomRuleValidator (Read-Only)"]
+    Sim["CustomRuleSimulator (Temp Overlay Diff)"]
+    OM["CustomRuleOverlayManager (Atomic Immutable Snapshot)"]
+  end
+
+  Nav --> Client
+  Client --> Claims
+  Client --> Rules
+  Client --> Custom
+
+  Claims -->|"pin_bundle()"| HR --> Pipe --> Repo
+  Claims -->|"if apply_custom_overlay=true: pin_snapshot()"| OM
+  Rules --> HR
+  Custom --> Parser
+  Custom --> Store
+  Custom --> Val
+  Custom --> Sim
+  Custom --> OM
+  Val --> Repo
+  Sim --> Pipe
+  Sim --> Repo
 ```
 
 ---
 
-## 3. Major Capabilities
+## 4. Technology Stack
 
-- **Quarter-Aware CMS Rules Engine (Stages 1–7):**
-  - Compact NumPy-backed PTP storage with collision-free 40-bit packed keys (`176.73 MB` total across all 4 full PTP tables), lazy `PTPRule` materialization, and pre-warmed integer-keyed adjacency (`8.05M` edges).
-  - Strict DOS-based quarter resolution (`2026_Q4`: `2026-10-01`..`2026-12-31`, `2027_Q1`: `2027-01-01`..`2027-03-31`); rejects historical `2008–2010` DOS unless explicit `simulation_quarter` is supplied.
-  - Ordered `(Column 1, Column 2)` PTP evaluation honoring modifier indicators `0` / `1` / `9`, `NEEDS_MODIFIER_VALIDATION`, and `BYPASSED_CONFLICT`.
-  - Category-isolated (`practitioner` / `hospital` / `dme`) MUE evaluation honoring MAI `1` (line), MAI `2` (DOS policy), and MAI `3` (DOS clinical).
-  - Unified traceable explanations with provenance SHA-256 checksums, plus opt-in sparse batch mode (`include_non_violating=False`).
-  - Zero-downtime atomic hot reload (`RuleHotReloadManager`) with pinned batch snapshots and concurrent-reload protection.
-- **FastAPI Layer (Stages 8 & 10E):** `/health`, `/api/v1/claims/*`, `/api/v1/rules/*`, and 14 `/api/v1/custom-rules/*` endpoints with Pydantic v2 (`extra="forbid"`), path redaction, and conservative CORS.
-- **Smart Rule Editor (Stages 10B–10F):**
-  - Deterministic stdlib NL parser (`PARSED` / `NEEDS_CLARIFICATION` / `UNSUPPORTED`; no LLM, `eval`, or SQL).
-  - Read-only duplicate & conflict validator against CMS and custom rules (reversed PTP pairs reported as warnings; missing historical quarters reported as blockers).
-  - Bounded (`≤ 500` claims) before/after impact simulator and immutable SQLite-persisted custom overlay publication & rollback.
-  - 8-page light-first **NCCI INTELLIGENCE** React + TypeScript + Vite platform (`Intelligence Overview`, `Live Adjudication`, `Rule Studio`, `Impact Analysis`, `Rule Library`, `Validation Center`, `Release Management`, `CMS Reference`).
+- **Backend (`Python 3.11.1`):** `pandas==3.0.5`, `pyarrow==23.0.1`, `numpy==1.26.4`, `fastapi==0.115.12`, `uvicorn==0.34.2`, `pydantic==2.11.3`, `pytest==8.3.5`, `httpx==0.28.1`, `openpyxl==3.1.5`, `requests==2.32.5`, `beautifulsoup4==4.13.4`, stdlib `sqlite3` (WAL mode).
+- **Frontend:** Node.js `v22.18.0`, npm `10.9.3`, React `18.3.1`, TypeScript `5.6.3`, Vite `5.4.21`.
 
 ---
 
-## 4. Technology Stack (Exact Verified Versions)
+## 5. Verified Benchmark Results
 
-- **Python `3.11.1`:** `pandas==3.0.5`, `pyarrow==23.0.1`, `numpy==1.26.4`, `fastapi==0.115.12`, `uvicorn==0.34.2`, `pydantic==2.11.3`, `pytest==8.3.5`, `httpx==0.28.1`, `openpyxl==3.1.5`, `requests==2.32.5`, `beautifulsoup4==4.13.4`, stdlib `sqlite3` (`3.39.4`, WAL mode).
-- **Frontend (`frontend/`):** Node.js `v22.18.0`, npm `10.9.3`, React `18.3.1`, TypeScript `5.6.3`, Vite `5.4.21`.
-
----
-
-## 5. Dataset Summary
-
-| Dataset | Status | Details |
-|---|---|---|
-| **CMS NCCI PTP** (`2026_Q4 v323r0` & `2027_Q1 v330r0`) | **COMPLETE** | `16` full archives (+ `2` Q1 2027 quarterly change archives); **`9,020,318` rows** across 4 full Parquets + 2 audit delta Parquets (`RECONCILED`) |
-| **CMS NCCI MUE** (`2026_Q4` & `2027_Q1`) | **COMPLETE** | `6` full tables (`67,137` rows) across `practitioner`, `hospital`, and `dme` |
-| **CMS DE-SynPUF Sample 1** (`2008–2010`) | **COMPLETE** | `4` archives (Carrier `1A`/`1B`, Outpatient, Inpatient) used as seed pools for benchmark claims |
-| **Historical NCCI (`2008–2010`)** | **NOT AVAILABLE** | Not publicly published by CMS; strict mode rejects `2008–2010` DOS |
-
-See full provenance and validation reports in [docs/](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/) and [datasets/manifests/](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/).
-
----
-
-## 6. Verified 1,000,000 Claim-Line Benchmark Evidence
-
-Source reports: [phase_d_1m_sparse_run1.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/benchmarks/phase_d_1m_sparse_run1.json) and [phase_d_1m_sparse_run2.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/benchmarks/phase_d_1m_sparse_run2.json).  
-Hardware: Intel Core i7-12650H (10C/16T), 15.65 GB RAM, Windows 11, Python `3.11.1`, seed `20270101` (`270,251` claims / `1,000,000` lines across `practitioner`/`hospital` and `2026_Q4`/`2027_Q1`).
+Source reports: [phase_d_1m_sparse_run1.json](docs/benchmarks/phase_d_1m_sparse_run1.json) and [phase_d_1m_sparse_run2.json](docs/benchmarks/phase_d_1m_sparse_run2.json).
+Hardware: Intel Core i7-12650H (10C/16T), `15.65 GB` RAM, Windows 11, Python `3.11.1`, seed `20270101` (`270,251` claims / `1,000,000` lines across `practitioner`/`hospital` and `2026_Q4`/`2027_Q1`).
 
 | Metric | Run 1 (`PASS`) | Run 2 (`PASS`) |
-|---|---|---|
+|---|---:|---:|
 | Mode | Sparse (`include_non_violating=False`) | Sparse (`include_non_violating=False`) |
 | **Processing time (1M lines)** | **`40.0963s`** | **`40.4136s`** |
 | **Throughput** | **`24,939.99 lines/sec`** | **`24,744.14 lines/sec`** |
@@ -88,50 +146,77 @@ Hardware: Intel Core i7-12650H (10C/16T), 15.65 GB RAM, Windows 11, Python `3.11
 | Peak RSS | `3,089.50 MB` | `3,078.48 MB` |
 | Emitted / Skipped explanations | `214,951` / `905,107` | `214,951` / `905,107` |
 | Claim-ID SHA-256 parity | Exact match (`0` failed) | Exact match (`0` failed) |
-| Fired edits (`PTP`, `MAI1/2/3`, `unres`) | `144,849` / `7,441` / `7,994` / `35,268` / `19,399` | Identical |
 
-> **Measured vs. projected distinction:** The `< 60s` target is **measured and passed in opt-in sparse batch mode**. Default **verbose** mode (`include_non_violating=True`) was **not** benchmarked at 1M lines; its 100K measurement (`7.01s`, `14,255.63 lines/sec`) projects to `~70.15s` at 1M. Cold rule load, adjacency warm-up, dataset generation, and full JSON serialization of all `270,251` claims are reported separately and excluded from the `40.10s` processing timer.
+**Focused Custom-Overlay HTTP Benchmark (Phase 16)** — `500` claims / `1,500` lines × `3` runs via `TestClient`:
+- CMS-only (`apply_custom_overlay=False`): **`2.0184s`** avg (`247.7` claims/s, `743.2` lines/s, `0` failed)
+- Empty overlay (`apply_custom_overlay=True`, 0 rules): **`2.1937s`** avg (`0` failed)
+- Published PTP+MUE overlay (`1` PTP + `1` MUE): **`2.1520s`** avg (`525` custom findings, `0` failed)
+
+> **Measured vs. projected:** The `< 60s` target is **measured and passed in opt-in sparse CMS-only engine mode**. Default **verbose** mode (`include_non_violating=True`) was **not** benchmarked at 1M lines; its 100K measurement (`7.01s`) projects to `~70.15s` at 1M. Cold rule load, adjacency warm-up, dataset generation, custom-overlay evaluation, and full JSON serialization of all `270,251` claims are excluded from the `40.10s` timer.
 
 ---
 
-## 7. Quickstart & Verification
+## 6. Installation & Setup
 
 ```powershell
-# Install exact Python dependencies
+# 1. Install exact Python dependencies
 python -m pip install -r requirements.txt
 
-# Install frontend dependencies
-Set-Location frontend; npm install; Set-Location ..
+# 2. Install frontend dependencies
+Set-Location frontend; npm ci; Set-Location ..
 
-# Start FastAPI backend (bound strictly to 127.0.0.1; ~15s initial load)
+# 3. Start FastAPI backend (isolated demo DB; ~15s CMS preload once local Parquets are present)
+$env:EXL_CUSTOM_RULES_DB = "$PWD\tmp\demo_custom_rules.db"
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 
-# Start React + Vite frontend (http://127.0.0.1:3000)
+# 4. Start React + Vite frontend (http://127.0.0.1:3000)
 Set-Location frontend; npm run dev -- --host 127.0.0.1
 ```
 
-See [DEMO_RUNBOOK.md](file:///d:/Workspace/Projects/EXL_HACKATHON/DEMO_RUNBOOK.md) and [docs/submission/](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/submission/) for the complete submission package, five-minute demo script, architecture, performance report, judge Q&A, and manifest.
-
-Verified status:
-- `python -m pytest tests/ -q` → **`137 passed`** across `15` test modules (including live custom-overlay integration tests)
-- Frontend `npx tsc --noEmit && npm run build` → exit `0` (`849ms`)
-- Phase 18 live 5-part browser E2E demonstration → **5/5 passed** (`0` console/page/HTTP ≥ 400 errors; `1920×1080` & `1366×768`)
-
-Focused Phase 16 custom-overlay HTTP benchmark (`500` claims / `1,500` lines × `3` runs via `TestClient`): CMS-only `2.0184s` · Empty overlay `2.1937s` · Published PTP+MUE overlay `2.1520s` (`525` custom findings, `0` failed claims).
+See [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) and [docs/submission/DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) for the complete 5-minute demonstration guide.
 
 ---
 
-## 8. Known Limitations
+## 7. Dataset Summary & Acquisition Prerequisites
 
-1. **Opt-in custom overlay integration:** Live `/api/v1/claims/process` and `/batch` run CMS rules only by default (`apply_custom_overlay: false`). Custom rules fire only when `apply_custom_overlay: true` and published inside the active overlay snapshot; they never modify official CMS findings.
-2. **Localhost-only, no authentication/RBAC:** All API endpoints (including `POST /api/v1/rules/reload` and custom-rule approval/publish/rollback) are unauthenticated; keep bound to `127.0.0.1`.
-3. **Historical CMS data gap:** Official `2008–2010` CMS NCCI tables are not publicly available. DE-SynPUF benchmarks use documented synthetic overrides for `DOS`, `units`, and `modifiers`.
-4. **Verbose 1M unmeasured:** Only sparse batch mode was measured at `1,000,000` lines; verbose mode is projected at `~70.15s`.
+| Dataset | Status | Details |
+|---|---|---|
+| **CMS NCCI PTP** (`2026_Q4 v323r0` & `2027_Q1 v330r0`) | Local only | `16` full archives (+ `2` Q1 2027 change archives); **`9,020,318` rows** across 4 full Parquets + 2 audit deltas |
+| **CMS NCCI MUE** (`2026_Q4` & `2027_Q1`) | Local only | `6` full tables (`67,137` rows) across `practitioner`, `hospital`, and `dme` |
+| **CMS DE-SynPUF Sample 1** (`2008–2010`) | Local only | `4` archives (Carrier `1A`/`1B`, Outpatient, Inpatient) used as benchmark seed pools |
+| **Historical NCCI (`2008–2010`)** | **Not available** | Not publicly published by CMS; strict mode rejects `2008–2010` DOS |
+
+See [docs/](docs/) and [datasets/manifests/](datasets/manifests/) for provenance metadata and SHA-256 verification records.
+
+---
+
+## 8. Testing & Reproducibility
+
+```powershell
+# Backend regression suite
+python -m pytest tests/ -q
+
+# Frontend TypeScript check & production build
+Set-Location frontend; npx tsc --noEmit; npm run build; Set-Location ..
+```
+
+- **With local CMS Parquets (Phase 22):** **`137 passed`** across `15` test modules (`exit 0`).
+- **Isolated submission ZIP without external CMS Parquets (Phase 25.2):** **`103 passed, 34 dataset-dependent setup errors`** (`FileNotFoundError` for excluded CMS/AMA PTP Parquets, `0` assertion failures); frontend `npm ci`, `npx tsc --noEmit`, and `vite build` all passed (`789ms`).
+- **Live 5-part browser E2E (Phase 18):** **5/5 passed** (`0` console/page/HTTP ≥ 400 errors; `1920×1080` & `1366×768`).
+
+---
+
+## 9. Known Limitations
+
+1. **Opt-in custom overlay integration:** Live `/api/v1/claims/process` and `/batch` run CMS rules only by default (`apply_custom_overlay: false`). Custom rules fire only when `apply_custom_overlay: true` and published inside the active overlay snapshot.
+2. **Localhost-only, no authentication/RBAC:** All API endpoints are unauthenticated; keep bound to `127.0.0.1`.
+3. **Historical CMS data gap:** Official `2008–2010` CMS NCCI tables are unavailable; DE-SynPUF benchmarks use documented synthetic overrides for `DOS`, `units`, and `modifiers`.
+4. **Verbose 1M unmeasured:** Only sparse CMS-only mode was measured at `1,000,000` lines; verbose mode is projected at `~70.15s`.
 5. **SQLite & frontend tests:** Single-host SQLite is used for custom rules; frontend has TypeScript + Vite build + live E2E verification (no Vitest unit suite).
 
 ---
 
-## 9. AI-Tool Use Disclosure
+## 10. AI-Tool Use Disclosure
 
 AI-assisted development tools (**ChatGPT**, **Claude Code**, and **Antigravity**) were used collectively for development assistance during this project.
 
@@ -140,13 +225,11 @@ AI-assisted development tools (**ChatGPT**, **Claude Code**, and **Antigravity**
 - `PTPEvaluator`, `MUEEvaluator`, and `QuarterResolver` implement **deterministic application logic**.
 - **No generative AI or LLM runs at runtime** or makes authoritative CMS adjudication decisions.
 
-*(Verified backend test baselines: **`137 passed`** across `15` test modules with local CMS Parquets present in Phase 22; **`103 passed, 34 dataset-dependent setup errors`** (`FileNotFoundError` for excluded CMS/AMA PTP Parquets, `0` assertion failures) when run solely from the isolated submission ZIP in Phase 25.2.)*
-
 ---
 
-## 10. Licensing & Dataset Acquisition
+## 11. License & Third-Party Data Notice
 
-- **Code License:** Original project source code and documentation are licensed under the **MIT License** — see [LICENSE](file:///d:/Workspace/Projects/EXL_HACKATHON/LICENSE) (`Copyright (c) 2026 HORIZON`).
+- **Code License:** Original project source code and documentation are licensed under the **MIT License** — see [LICENSE](LICENSE) (`Copyright (c) 2026 HORIZON`).
 - **Third-Party Data Exclusion:** The MIT License does **not** apply to CMS NCCI PTP/MUE datasets, AMA CPT® content, or CMS DE-SynPUF data. Local copies of processed PTP/MUE Parquets and raw archives are excluded from public distribution.
 - **Fixture Review Hold:** `datasets/processed/test_fixtures/expected_edit_scenarios.json` is kept locally for review and excluded from public distribution pending a separate licensing decision.
 - **Manual Acquisition from Official CMS Sources:**
