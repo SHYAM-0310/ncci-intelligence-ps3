@@ -24,7 +24,7 @@ Downloaded automatically by `python scripts/download_ptp.py`:
 
 ### B. Full PTP Quarterly Edit Tables — COMPLETE (Manually Downloaded Under AMA CPT® License)
 
-All **16** full Medicare NCCI PTP edit files were manually downloaded by the user after accepting the **AMA CPT® End User Point and Click License Agreement** (`https://www.cms.gov/license/ama?file=...`), copied from `D:\Workspace\Downloads` (originals retained), extracted without modifying source ZIPs, and reconciled (`RECONCILED`). See exact filenames, SHA-256 checksums, and row counts in [ptp_completeness_report.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/ptp_completeness_report.md).
+All **16** full Medicare NCCI PTP edit files were manually downloaded by the user after accepting the **AMA CPT® End User Point and Click License Agreement** (`https://www.cms.gov/license/ama?file=...`), copied from `D:\Workspace\Downloads` (originals retained), extracted without modifying source ZIPs, and reconciled (`RECONCILED`). See exact filenames, SHA-256 checksums, and row counts in [ptp_completeness_report.md](ptp_completeness_report.md).
 
 #### Manual Download Steps
 
@@ -135,8 +135,8 @@ Downloaded automatically (Sample 1 only) by `python scripts/download_desynpuf.py
 
 ## 4. Machine-Readable Metadata & Audit Reports
 
-- Central Phase 2.5 provenance manifest: [master_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/master_manifest.json)
-- Final automated audit output: [final_validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/final_validation_report.json)
-- Download provenance & SHA-256 checksums: [download_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/download_manifest.json)
-- Phase 1 raw inspection report: [validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/validation_report.json)
-- Historical 2008–2010 rule availability search log: [historical_rule_availability.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/historical_rule_availability.md)
+- Central Phase 2.5 provenance manifest: [master_manifest.json](../datasets/manifests/master_manifest.json)
+- Final automated audit output: [final_validation_report.json](../datasets/manifests/final_validation_report.json)
+- Download provenance & SHA-256 checksums: [download_manifest.json](download_manifest.json)
+- Phase 1 raw inspection report: [validation_report.json](validation_report.json)
+- Historical 2008–2010 rule availability search log: [historical_rule_availability.md](historical_rule_availability.md)

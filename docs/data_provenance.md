@@ -2,12 +2,12 @@
 
 All dataset lineage, URLs, download timestamps, SHA-256 checksums, sizes, archive validation statuses, extraction statuses, record counts, schema statuses, completeness statuses, and license notes are tracked centrally in:
 
-- **[master_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/master_manifest.json)** (28 entries: all 16 validated full PTP archives, 2 PTP delta archives, 6 full MUE tables, and 4 DE-SynPUF Sample 1 archives)
-- **[download_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/download_manifest.json)** (download-time provenance log)
-- **[final_validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/final_validation_report.json)** (`COMPLETE`, `100.0%`, `27/27`)
-- **[engine_readiness_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/engine_readiness_report.json)** (`READY_WITH_DOCUMENTED_LIMITATIONS`, exit `0` normal & `--strict-ptp`)
-- **[rules_metadata.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/rules/rules_metadata.json)** (standardized rule Parquets index, schema v2.0.0)
-- **[ptp_reconciliation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/rules/ptp_reconciliation_report.json)** (`RECONCILED`)
+- **[master_manifest.json](../datasets/manifests/master_manifest.json)** (28 entries: all 16 validated full PTP archives, 2 PTP delta archives, 6 full MUE tables, and 4 DE-SynPUF Sample 1 archives)
+- **[download_manifest.json](download_manifest.json)** (download-time provenance log)
+- **[final_validation_report.json](../datasets/manifests/final_validation_report.json)** (`COMPLETE`, `100.0%`, `27/27`)
+- **[engine_readiness_report.json](../datasets/manifests/engine_readiness_report.json)** (`READY_WITH_DOCUMENTED_LIMITATIONS`, exit `0` normal & `--strict-ptp`)
+- **`rules_metadata.json` *(local artifact `datasets/processed/rules/rules_metadata.json`, excluded from public repository)*** (standardized rule Parquets index, schema v2.0.0)
+- **`ptp_reconciliation_report.json` *(local artifact `datasets/processed/rules/ptp_reconciliation_report.json`, excluded from public repository)*** (`RECONCILED`)
 
 ---
 

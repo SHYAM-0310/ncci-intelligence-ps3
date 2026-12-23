@@ -1,6 +1,6 @@
 # PTP Quarterly Reconciliation Report (Q4 2026 → Q1 2027)
 
-Machine-readable report: [ptp_reconciliation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/rules/ptp_reconciliation_report.json)
+Machine-readable report: `ptp_reconciliation_report.json` *(local artifact `datasets/processed/rules/ptp_reconciliation_report.json`, excluded from public repository)*
 
 **Reconciliation Status:** **`RECONCILED`** (`16 / 16` full PTP archives present; zero unexplained discrepancies across `9,020,318` total edit rows).
 
@@ -23,7 +23,7 @@ Machine-readable report: [ptp_reconciliation_report.json](file:///d:/Workspace/P
 | `33274` | `33228` | `0` | `1` | `1` | `True` |
 | `33274` | `33229` | `0` | `1` | `1` | `True` |
 
-*(All 19 Practitioner and 19 Hospital Outpatient CCMI transitions are recorded individually in [ptp_reconciliation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/rules/ptp_reconciliation_report.json).)*
+*(All 19 Practitioner and 19 Hospital Outpatient CCMI transitions are recorded individually in `ptp_reconciliation_report.json` *(local artifact `datasets/processed/rules/ptp_reconciliation_report.json`, excluded from public repository)*.)*
 
 ---
 

@@ -33,7 +33,7 @@ The **16 full quarterly PTP edit archives** are **NOT present** locally because 
 - **Q1 2027 `v330r0`** (Effective `2027-01-01`): Practitioner `f1..f4` (4 files) + Hospital Outpatient `f1..f4` (4 files)
 - **Q4 2026 `v323r0`** (Effective `2026-10-01`): Practitioner `f1..f4` (4 files) + Hospital Outpatient `f1..f4` (4 files)
 
-We explicitly do **not** attempt to reconstruct full PTP tables from the quarterly delta files. Exact manual download steps are in [data_sources.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/data_sources.md).
+We explicitly do **not** attempt to reconstruct full PTP tables from the quarterly delta files. Exact manual download steps are in [data_sources.md](data_sources.md).
 
 ---
 

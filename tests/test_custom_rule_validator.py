@@ -83,6 +83,7 @@ def test_date_span_overlap_inclusive_bounds() -> None:
     assert date_spans_overlap("2027-01-01", "2027-03-31", "2027-04-01", None) is False
 
 
+@pytest.mark.licensed_data
 def test_cms_duplicates_conflicts_and_reversed_pair_warning(real_repo: RuleRepository) -> None:
     validator = CustomRuleValidator(repository=real_repo)
 
@@ -107,6 +108,7 @@ def test_cms_duplicates_conflicts_and_reversed_pair_warning(real_repo: RuleRepos
     assert r_clean.is_valid is True and r_clean.validation_status == "VALID"
 
 
+@pytest.mark.licensed_data
 def test_cms_mue_duplicate_and_conflict(real_repo: RuleRepository) -> None:
     validator = CustomRuleValidator(repository=real_repo)
 
@@ -121,6 +123,7 @@ def test_cms_mue_duplicate_and_conflict(real_repo: RuleRepository) -> None:
     assert any(f.conflict_type == "CONTRADICTORY_MUE_RULE_CMS" for f in r_conf.conflicts)
 
 
+@pytest.mark.licensed_data
 def test_missing_historical_quarter_rejected_as_blocker(real_repo: RuleRepository) -> None:
     validator = CustomRuleValidator(repository=real_repo)
     r_hist = validator.validate(_mue("99486", 4, 1, quarter="2009_Q2", eff="2009-04-01", dele="2009-06-30"))
@@ -129,6 +132,7 @@ def test_missing_historical_quarter_rejected_as_blocker(real_repo: RuleRepositor
     assert any(f.conflict_type == "MISSING_CMS_QUARTER_DATA" for f in r_hist.conflicts)
 
 
+@pytest.mark.licensed_data
 def test_custom_store_duplicates_conflicts_and_non_overlapping_dates(
     real_repo: RuleRepository, tmp_path: Path
 ) -> None:

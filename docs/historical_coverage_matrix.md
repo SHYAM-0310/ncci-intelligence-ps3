@@ -34,4 +34,4 @@ Records official public CMS rule availability verified directly on `cms.gov` (**
 | **`2026_Q4`** | Available (direct download) | `v323r0` (AMA CPT® license gate) | **MUE COMPLETE** / **PTP BLOCKED** |
 | **`2027_Q1`** | Available (direct download) | `v330r0` (AMA CPT® license gate) + direct quarterly deltas | **MUE COMPLETE** / **PTP PARTIAL (deltas)** |
 
-Official CMS contact for historical raw-file inquiries: `NCCIPTPMUE@cms.hhs.gov`. See full search log in [historical_rule_availability.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/historical_rule_availability.md).
+Official CMS contact for historical raw-file inquiries: `NCCIPTPMUE@cms.hhs.gov`. See full search log in [historical_rule_availability.md](historical_rule_availability.md).

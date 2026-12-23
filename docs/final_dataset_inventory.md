@@ -2,9 +2,9 @@
 
 Authoritative status snapshot of every dataset required for **EXL × IIT Madras Shaastra 2027 — PS3: High-Throughput Rules Engine**. Updated **2026-12-23** after integrating all 16 manually downloaded AMA-CPT-licensed full PTP archives.
 
-- Machine-readable manifest: [master_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/master_manifest.json)
-- Final audit output: [final_validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/final_validation_report.json)
-- Engine readiness report: [engine_readiness_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/manifests/engine_readiness_report.json)
+- Machine-readable manifest: [master_manifest.json](../datasets/manifests/master_manifest.json)
+- Final audit output: [final_validation_report.json](../datasets/manifests/final_validation_report.json)
+- Engine readiness report: [engine_readiness_report.json](../datasets/manifests/engine_readiness_report.json)
 
 ---
 

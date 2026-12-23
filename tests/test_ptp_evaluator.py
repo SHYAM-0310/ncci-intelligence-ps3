@@ -300,6 +300,7 @@ def real_evaluator() -> tuple[PTPEvaluator, QuarterResolver]:
     return PTPEvaluator(repo), QuarterResolver(repo)
 
 
+@pytest.mark.licensed_data
 def test_real_cms_tc01_tc02_tc03_tc04_tc10_and_ccmi(real_evaluator: tuple[PTPEvaluator, QuarterResolver]) -> None:
     ev, resolver = real_evaluator
 
@@ -386,6 +387,7 @@ def test_real_cms_tc01_tc02_tc03_tc04_tc10_and_ccmi(real_evaluator: tuple[PTPEva
     assert ccmi_q1.results[0].outcome == "NEEDS_MODIFIER_VALIDATION" and ccmi_q1.results[0].modifier_indicator == "1"
 
 
+@pytest.mark.licensed_data
 def test_integer_adjacency_prewarm_memory_and_no_rule_alloc_for_non_matching(
     real_evaluator: tuple[PTPEvaluator, QuarterResolver],
     monkeypatch: pytest.MonkeyPatch,
@@ -461,6 +463,7 @@ def test_integer_adjacency_prewarm_memory_and_no_rule_alloc_for_non_matching(
     assert build_calls == 1
 
 
+@pytest.mark.licensed_data
 def test_integer_adjacency_snapshot_invalidation(real_evaluator: tuple[PTPEvaluator, QuarterResolver]) -> None:
     ev, _resolver = real_evaluator
     ev.warm_adjacency("2027_Q1", "practitioner")

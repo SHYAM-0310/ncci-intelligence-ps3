@@ -1,6 +1,6 @@
 # Dataset Inventory — EXL × IIT Madras Shaastra 2027 (PS3)
 
-Generated from verified local files on **2026-12-23** via `python scripts/validate_datasets.py`. Full machine-readable output is stored in [validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/validation_report.json) and download provenance/checksums in [download_manifest.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/download_manifest.json).
+Generated from verified local files on **2026-12-23** via `python scripts/validate_datasets.py`. Full machine-readable output is stored in [validation_report.json](validation_report.json) and download provenance/checksums in [download_manifest.json](download_manifest.json).
 
 No original source files were modified, and no invalid/null records were silently removed.
 
@@ -14,8 +14,8 @@ No original source files were modified, and no invalid/null records were silentl
 | Valid ZIP archives (CRC + SHA-256 verified) | **31 / 31 (100%)** |
 | Corrupt ZIP archives | **0** |
 | Full PTP archives (`v323r0` Q4 2026 & `v330r0` Q1 2027) | **16 / 16 COMPLETE & RECONCILED** (`9,020,318` total rows) |
-| Historical 2008–2010 NCCI rules | **NOT AVAILABLE** (see [historical_coverage_matrix.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/historical_coverage_matrix.md)) |
-| Authoritative final inventory & audit | [final_dataset_inventory.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/final_dataset_inventory.md) · [final_dataset_validation_report.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/final_dataset_validation_report.md) |
+| Historical 2008–2010 NCCI rules | **NOT AVAILABLE** (see [historical_coverage_matrix.md](historical_coverage_matrix.md)) |
+| Authoritative final inventory & audit | [final_dataset_inventory.md](final_dataset_inventory.md) · [final_dataset_validation_report.md](final_dataset_validation_report.md) |
 
 ---
 
@@ -72,7 +72,7 @@ Source pages:
 | `MCR_MUE_DME_Deletions_Eff_01-01-2027.txt` | 776 B | 9 |
 | `MCR_MUE_DME_Revisions_Eff_01-01-2027.txt` | 738 B | 6 |
 
-*(Each MUE table and quarterly change archive also includes a matching `.xlsx` workbook with identical row/column counts — see [validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/validation_report.json).)*
+*(Each MUE table and quarterly change archive also includes a matching `.xlsx` workbook with identical row/column counts — see [validation_report.json](validation_report.json).)*
 
 ---
 
@@ -107,7 +107,7 @@ Source page: `https://www.cms.gov/medicare/coding-billing/national-correct-codin
 
 ### B. Full PTP Quarterly Edit Tables — PENDING Manual Download
 
-All **16** full PTP edit archives (8 for Q1 2027 `v330r0` effective `2027-01-01` + 8 for Q4 2026 `v323r0` effective `2026-10-01`) are **PENDING** because CMS places them behind the **AMA CPT® End User Point and Click License Agreement** (`https://www.cms.gov/license/ama?...`). Exact URLs and steps are documented in [data_sources.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/data_sources.md).
+All **16** full PTP edit archives (8 for Q1 2027 `v330r0` effective `2027-01-01` + 8 for Q4 2026 `v323r0` effective `2026-10-01`) are **PENDING** because CMS places them behind the **AMA CPT® End User Point and Click License Agreement** (`https://www.cms.gov/license/ama?...`). Exact URLs and steps are documented in [data_sources.md](data_sources.md).
 
 ---
 

@@ -35,6 +35,6 @@ Generated UTC: `2026-12-22T20:28:21.275646+00:00`
 ## Remaining Limitations
 
 - **Full PTP archive blocker resolved:** **16 / 16** archives present, extracted, validated, and **`RECONCILED`**.
-- **Historical 2008–2010 NCCI PTP & MUE tables** are **NOT AVAILABLE** on public CMS archive pages (see [historical_coverage_matrix.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/historical_coverage_matrix.md)).
+- **Historical 2008–2010 NCCI PTP & MUE tables** are **NOT AVAILABLE** on public CMS archive pages (see [historical_coverage_matrix.md](historical_coverage_matrix.md)).
 
 *(Exit code `0` = COMPLETE; exit code `2` = available datasets validated, required AMA-licensed PTP archives pending.)*

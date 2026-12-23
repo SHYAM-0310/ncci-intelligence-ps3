@@ -247,6 +247,7 @@ def real_pipeline() -> ClaimProcessingPipeline:
     )
 
 
+@pytest.mark.licensed_data
 def test_real_cms_end_to_end_tc01_to_tc10(real_pipeline: ClaimProcessingPipeline) -> None:
     # TC-01: PTP 49592/49591 mod 0
     r1 = real_pipeline.process_claim(
@@ -294,6 +295,7 @@ def test_real_cms_end_to_end_tc01_to_tc10(real_pipeline: ClaimProcessingPipeline
     assert r10b.summary_counts["ptp_conflicts"] == 0
 
 
+@pytest.mark.licensed_data
 def test_sparse_mode_parity_and_early_skip_in_pipeline(real_pipeline: ClaimProcessingPipeline) -> None:
     claims = [
         [_line("SP-1", "L1", "49592", dos="2027-01-15"), _line("SP-1", "L2", "49591", dos="2027-01-15"), _line("SP-1", "L3", "99486", units=2, dos="2027-01-15")],

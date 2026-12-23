@@ -47,4 +47,4 @@ Every table's total row count matches CMS's published part totals **to the exact
 - **Practitioner (`v323r0` → `v330r0`):** Additions `4,192 / 4,192` (`extra=0`, `missing=0`), Deletions `9,066 / 9,066` (`still_active=0`), CCMI Transitions **`19 / 19` verified**.
 - **Hospital Outpatient (`v323r0` → `v330r0`):** Additions `3,034 / 3,034` (`extra=0`, `missing=0`), Deletions `8,500 / 8,500` (`still_active=0`), CCMI Transitions **`19 / 19` verified**.
 
-Full machine-readable report: [ptp_reconciliation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/rules/ptp_reconciliation_report.json).
+Full machine-readable report: `ptp_reconciliation_report.json` *(local artifact `datasets/processed/rules/ptp_reconciliation_report.json`, excluded from public repository)*.

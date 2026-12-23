@@ -87,6 +87,7 @@ def _mue(code: str, val: int, mai: int = 1) -> CustomRuleDraft:
     )
 
 
+@pytest.mark.licensed_data
 def test_ptp_mue_no_impact_and_cms_unchanged(real_env: tuple[RuleRepository, ClaimProcessingPipeline]) -> None:
     repo, pipeline = real_env
     sim = CustomRuleSimulator(pipeline, validator=CustomRuleValidator(repository=repo))
@@ -132,6 +133,7 @@ def test_ptp_mue_no_impact_and_cms_unchanged(real_env: tuple[RuleRepository, Cla
     assert r_mue.failed_claims == 1  # historical DOS isolated cleanly
 
 
+@pytest.mark.licensed_data
 def test_duplicate_rule_rejected_and_store_unchanged(
     real_env: tuple[RuleRepository, ClaimProcessingPipeline], tmp_path: Path
 ) -> None:

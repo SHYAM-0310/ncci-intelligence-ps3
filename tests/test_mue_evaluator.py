@@ -314,6 +314,7 @@ def real_mue_env() -> tuple[MUEEvaluator, QuarterResolver]:
     return MUEEvaluator(repo), QuarterResolver(repo)
 
 
+@pytest.mark.licensed_data
 def test_real_cms_tc05_to_tc10_mue_scenarios(real_mue_env: tuple[MUEEvaluator, QuarterResolver]) -> None:
     ev, resolver = real_mue_env
 
@@ -356,6 +357,7 @@ def test_real_cms_tc05_to_tc10_mue_scenarios(real_mue_env: tuple[MUEEvaluator, Q
     assert r10a.outcome == "MUE_MAI2_EXCEEDED" and r10b.outcome == "NO_APPLICABLE_MUE_RULE"
 
 
+@pytest.mark.licensed_data
 def test_mue_cache_hits_category_quarter_isolation_and_snapshot_invalidation(
     real_mue_env: tuple[MUEEvaluator, QuarterResolver],
 ) -> None:

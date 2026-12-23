@@ -11,7 +11,7 @@
 5. **Opt-In Live Integration:** `POST /api/v1/claims/process` defaults to CMS-only (`apply_custom_overlay: false`). When `true`, custom findings return separately with locked `custom_user_authored` provenance and SHA-256 lineage.
 
 ## 5-Minute Demo Sequence
-*(See [DEMO_SCRIPT.md](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/submission/DEMO_SCRIPT.md) for second-by-second clicks.)*
+*(See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for second-by-second clicks.)*
 1. **Intelligence Overview:** Highlight `40.10s` centerpiece, SVG `< 60s` target zone, and measured vs. projected labels.
 2. **Live Adjudication (Mode A — CMS Only):** Load `DEMO-LIVE-001` (synthetic), show CMS-only default (`Custom Findings: Off`).
 3. **Rule Studio → Validation Center:** Parse `[PTP]` preset (`95% Match`), inspect `Z1001 → Z1002` node diagram, save draft, validate **`VALID`**.

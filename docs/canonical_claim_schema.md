@@ -1,6 +1,6 @@
 # Canonical Claim-Line Schema — PS3 High-Throughput Rules Engine
 
-Defined in [claim_schema.py](file:///d:/Workspace/Projects/EXL_HACKATHON/backend/models/claim_schema.py) and populated by [data_normalization.py](file:///d:/Workspace/Projects/EXL_HACKATHON/backend/utils/data_normalization.py).
+Defined in [claim_schema.py](../backend/models/claim_schema.py) and populated by [data_normalization.py](../backend/utils/data_normalization.py).
 
 Design principles:
 1. **Claim-line grain** — wide CMS rows (`HCPCS_CD_1..13` in Carrier, `HCPCS_CD_1..45` in Outpatient) are unpivoted to one record per service line.

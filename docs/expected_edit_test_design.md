@@ -1,6 +1,6 @@
 # Expected-Edit Test Dataset Design — CMS-Grounded Fixtures
 
-Machine-readable fixture file: [expected_edit_scenarios.json](file:///d:/Workspace/Projects/EXL_HACKATHON/datasets/processed/test_fixtures/expected_edit_scenarios.json)
+Machine-readable fixture file: `expected_edit_scenarios.json` *(local artifact `datasets/processed/test_fixtures/expected_edit_scenarios.json`, excluded from public repository)*
 
 **Provenance guarantee:** Every single PTP pair, modifier indicator, MUE limit, MAI code, and effective/deletion transition in `TC-01` through `TC-10` is **programmatically asserted** against the actual downloaded CMS files during `python scripts/validate_phase2.py`. No invented CMS rules exist. Claim payloads themselves are explicitly flagged synthetic test fixtures (`is_synthetic_field: true`, `synthetic_generation_method: "handcrafted_cms_grounded_fixture"`).
 

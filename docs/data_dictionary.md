@@ -1,6 +1,6 @@
 # Data Dictionary & PS3 Schema Gap Analysis
 
-Plain-language reference for every dataset collected for **EXL Healthcare Payment Integrity Hackathon – PS3: High-Throughput Rules Engine**. Every column name listed below was verified directly from the downloaded CMS source files (see [validation_report.json](file:///d:/Workspace/Projects/EXL_HACKATHON/docs/validation_report.json)).
+Plain-language reference for every dataset collected for **EXL Healthcare Payment Integrity Hackathon – PS3: High-Throughput Rules Engine**. Every column name listed below was verified directly from the downloaded CMS source files (see [validation_report.json](validation_report.json)).
 
 ---
 

@@ -46,6 +46,7 @@ EXPECTED_MUE_COUNTS = {
 }
 
 
+@pytest.mark.licensed_data
 def test_all_10_tables_loaded_and_snapshot_totals(repo: RuleRepository) -> None:
     snap = repo.snapshot
     assert snap.loaded_quarters == ("2026_Q4", "2027_Q1")
@@ -57,6 +58,7 @@ def test_all_10_tables_loaded_and_snapshot_totals(repo: RuleRepository) -> None:
 
 
 @pytest.mark.parametrize("key,expected", list(EXPECTED_PTP_COUNTS.items()))
+@pytest.mark.licensed_data
 def test_ptp_row_counts_and_unique_active_pairs(
     repo: RuleRepository, key: tuple[str, str], expected: tuple[int, int, int]
 ) -> None:
@@ -72,6 +74,7 @@ def test_ptp_row_counts_and_unique_active_pairs(
 
 
 @pytest.mark.parametrize("key,expected_rows", list(EXPECTED_MUE_COUNTS.items()))
+@pytest.mark.licensed_data
 def test_mue_row_counts_and_no_duplicates(
     repo: RuleRepository, key: tuple[str, str], expected_rows: int
 ) -> None:
@@ -83,6 +86,7 @@ def test_mue_row_counts_and_no_duplicates(
 
 
 @pytest.mark.parametrize("key", list(EXPECTED_PTP_COUNTS.keys()))
+@pytest.mark.licensed_data
 def test_native_exact_duplicate_ptp_row_preserved(repo: RuleRepository, key: tuple[str, str]) -> None:
     quarter, category = key
     hist = repo.get_ptp_history(quarter, category, "88108", "88162")
@@ -96,6 +100,7 @@ def test_native_exact_duplicate_ptp_row_preserved(repo: RuleRepository, key: tup
     assert len(repo.get_applicable_ptp_rules(quarter, category, "88108", "88162", "1996-01-01", exclude_not_applicable=False)) == 2
 
 
+@pytest.mark.licensed_data
 def test_historical_multi_span_ptp_records_retained(repo: RuleRepository) -> None:
     hist = repo.get_ptp_history("2027_Q1", "practitioner", "0007U", "0328U")
     assert len(hist) == 2
@@ -114,6 +119,7 @@ def test_historical_multi_span_ptp_records_retained(repo: RuleRepository) -> Non
     assert pre == ()
 
 
+@pytest.mark.licensed_data
 def test_quarterly_version_isolation_and_ccmi_transition(repo: RuleRepository) -> None:
     # ('49592', '49591'): NOT in Q4 2026 active, ADDED in Q1 2027 with modifier_indicator='0'
     assert repo.get_active_ptp_rule("2026_Q4", "practitioner", "49592", "49591") is None
@@ -137,6 +143,7 @@ def test_quarterly_version_isolation_and_ccmi_transition(repo: RuleRepository) -
         repo.get_mue_rule("2009_Q1", "practitioner", "99486")
 
 
+@pytest.mark.licensed_data
 def test_mue_values_mai_codes_and_quarter_changes(repo: RuleRepository) -> None:
     r_mai1 = repo.get_mue_rule("2027_Q1", "practitioner", "99486")
     assert r_mai1 is not None and r_mai1.mue_value == 4 and r_mai1.mai_code == 1
@@ -161,6 +168,7 @@ def test_mue_values_mai_codes_and_quarter_changes(repo: RuleRepository) -> None:
     assert repo.get_mue_rule("2027_Q1", "practitioner", "0007M") is None
 
 
+@pytest.mark.licensed_data
 def test_provenance_retained_on_rules(repo: RuleRepository) -> None:
     ptp_rule = repo.get_active_ptp_rule("2027_Q1", "hospital", "49592", "49591")
     assert ptp_rule is not None
@@ -260,6 +268,7 @@ def test_integer_date_helpers_and_inclusive_boundaries() -> None:
         parse_date_to_yyyymmdd("2026/01/01", sentinel=-1, field_name="service_date")
 
 
+@pytest.mark.licensed_data
 def test_compact_index_views_reversed_pairs_and_deleted_rules(repo: RuleRepository) -> None:
     tbl = repo._get_ptp_table("2027_Q1", "practitioner")
     # Capacity headroom verified against real global code count
@@ -290,6 +299,7 @@ def test_compact_index_views_reversed_pairs_and_deleted_rules(repo: RuleReposito
     assert mem["total_bytes"] < 150 * 1024 * 1024  # < 150 MB vs ~942 MB raw Arrow
 
 
+@pytest.mark.licensed_data
 def test_lazy_ptp_rule_materialization_skips_excluded_spans(repo: RuleRepository, monkeypatch: pytest.MonkeyPatch) -> None:
     tbl = repo._get_ptp_table("2027_Q1", "practitioner")
     orig_build = tbl.build_rule

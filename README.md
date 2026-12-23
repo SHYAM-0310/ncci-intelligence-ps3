@@ -200,20 +200,26 @@ python -m pytest tests/ -q
 Set-Location frontend; npx tsc --noEmit; npm run build; Set-Location ..
 ```
 
-- **Full licensed-data environment (Phase 22 / Phase 30.1):** **`137 passed`** across `15` test modules (`exit 0`).
-- **Default isolated ZIP run (`python -m pytest tests/ -q`, without licensed CMS/AMA Parquet fixtures):** **`103 passed, 34 setup errors`** (`FileNotFoundError` for excluded CMS/AMA PTP Parquets, `0` assertion failures); frontend `npm ci`, `npx tsc --noEmit`, and `vite build` all passed (`840ms` on drive `D:` in Phase 30.1).
+- **Full licensed-data environment:** **`137 passed`** across `15` test modules (`exit 0`).
+- **Default isolated ZIP run (`python -m pytest tests/ -q`, without licensed CMS/AMA Parquet fixtures):** **`103 passed, 34 setup errors`** (`FileNotFoundError` for excluded CMS/AMA PTP Parquets, `0` assertion failures); frontend `npm ci`, `npx tsc --noEmit`, and `vite build` all passed cleanly.
 - **Recommended evaluator command (below, without licensed CMS/AMA Parquet fixtures):** **`103 passed, 34 deselected`**, **`0` failures, `0` errors** (`exit 0`).
 - **Live 5-part browser E2E (Phase 18):** **5/5 passed** (`0` console/page/HTTP ≥ 400 errors; `1920×1080` & `1366×768`).
 
 **Evaluator test command (public submission ZIP, without licensed CMS/AMA Parquet files):**
 
 ```powershell
-python -m pytest tests/ -k "not (test_all_10_tables_loaded_and_snapshot_totals or test_ptp_row_counts_and_unique_active_pairs or test_mue_row_counts_and_no_duplicates or test_native_exact_duplicate_ptp_row_preserved or test_historical_multi_span_ptp_records_retained or test_quarterly_version_isolation_and_ccmi_transition or test_mue_values_mai_codes_and_quarter_changes or test_provenance_retained_on_rules or test_compact_index_views_reversed_pairs_and_deleted_rules or test_lazy_ptp_rule_materialization_skips_excluded_spans or test_cms_duplicates_conflicts_and_reversed_pair_warning or test_cms_mue_duplicate_and_conflict or test_missing_historical_quarter_rejected_as_blocker or test_custom_store_duplicates_conflicts_and_non_overlapping_dates or test_real_cms_tc01_tc02_tc03_tc04_tc10_and_ccmi or test_integer_adjacency_prewarm_memory_and_no_rule_alloc_for_non_matching or test_integer_adjacency_snapshot_invalidation or test_real_cms_end_to_end_tc01_to_tc10 or test_sparse_mode_parity_and_early_skip_in_pipeline or test_ptp_mue_no_impact_and_cms_unchanged or test_duplicate_rule_rejected_and_store_unchanged or test_real_cms_tc05_to_tc10_mue_scenarios or test_mue_cache_hits_category_quarter_isolation_and_snapshot_invalidation)" -v
+python -m pytest -m "not licensed_data" -q
+```
+
+**Inspect which tests require local licensed CMS/AMA data:**
+
+```powershell
+python -m pytest -m licensed_data --collect-only -q
 ```
 
 **Verified result:** `103 passed, 34 deselected`.
-- The 34 deselected tests require locally available licensed CMS/AMA PTP Parquet files; they are **not** failed tests.
-- The full licensed-data development environment passes all **`137` tests**.
+- Tests marked `@pytest.mark.licensed_data` (registered in `pytest.ini`) genuinely require locally acquired licensed CMS/AMA PTP/MUE Parquet files; they are **not** failed tests and no assertions were weakened.
+- The full licensed-data development environment runs all **`137` tests** via `python -m pytest -q`.
 - Evaluators must obtain any restricted datasets independently under their applicable licensing terms.
 
 ---
