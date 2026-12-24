@@ -6,7 +6,7 @@ interface ComparisonChartProps {
 }
 
 /**
- * Bespoke Swiss Editorial Baseline vs. Proposed comparison bar chart.
+ * Baseline vs. Proposed conflict comparison bar chart.
  */
 export function ComparisonChart({
   baselineCount,
@@ -20,7 +20,7 @@ export function ComparisonChart({
   const padRight = 152;
   const plotW = 350;
   const viewW = padLeft + plotW + padRight;
-  const viewH = 126;
+  const viewH = 124;
 
   const xOf = (v: number) => padLeft + (v / maxVal) * plotW;
   const ticks = maxVal <= 4
@@ -28,8 +28,8 @@ export function ComparisonChart({
     : [0, Math.round(maxVal / 2), maxVal];
 
   const rows = [
-    { label: baselineLabel, value: baselineCount, color: "#7B8A81", isProposed: false },
-    { label: proposedLabel, value: proposedCount, color: "#163A2C", isProposed: true },
+    { label: baselineLabel, value: baselineCount, color: "#94A3B8", isProposed: false },
+    { label: proposedLabel, value: proposedCount, color: "#1B365D", isProposed: true },
   ];
 
   return (
@@ -39,19 +39,19 @@ export function ComparisonChart({
       role="img"
       aria-label={`Baseline ${baselineCount} conflicts vs Proposed ${proposedCount} conflicts`}
     >
-      <line x1={padLeft} y1={14} x2={padLeft + plotW} y2={14} stroke="#DDD9CE" strokeWidth="1" />
-      <line x1={padLeft} y1={90} x2={padLeft + plotW} y2={90} stroke="#C5BFB1" strokeWidth="1" />
+      <line x1={padLeft} y1={14} x2={padLeft + plotW} y2={14} stroke="#E2E8F0" strokeWidth="1" />
+      <line x1={padLeft} y1={88} x2={padLeft + plotW} y2={88} stroke="#CBD5E1" strokeWidth="1" />
 
       {ticks.map((t) => {
         const x = xOf(t);
         return (
           <g key={t}>
-            <line x1={x} y1={14} x2={x} y2={90} stroke="#DDD9CE" strokeWidth="1" />
+            <line x1={x} y1={14} x2={x} y2={88} stroke="#E2E8F0" strokeWidth="1" />
             <text
               x={x}
-              y={110}
+              y={108}
               textAnchor="middle"
-              fill="#69766F"
+              fill="#64748B"
               fontSize="11"
               fontWeight="500"
               fontFamily="JetBrains Mono, Consolas, monospace"
@@ -63,16 +63,16 @@ export function ComparisonChart({
       })}
 
       {rows.map((row, idx) => {
-        const y = 24 + idx * 36;
+        const y = 24 + idx * 35;
         const barH = 22;
-        const w = row.value === 0 ? 3 : Math.max(8, xOf(row.value) - padLeft);
+        const w = row.value === 0 ? 4 : Math.max(8, xOf(row.value) - padLeft);
         return (
           <g key={row.label}>
             <text
               x={padLeft - 14}
               y={y + barH / 2 + 4}
               textAnchor="end"
-              fill={row.isProposed ? "#16201B" : "#404E46"}
+              fill={row.isProposed ? "#0F172A" : "#475569"}
               fontSize="12"
               fontWeight={row.isProposed ? "600" : "500"}
               fontFamily="Inter, Segoe UI, sans-serif"
@@ -84,13 +84,13 @@ export function ComparisonChart({
               y={y}
               width={w}
               height={barH}
-              rx="2"
-              fill={row.value === 0 ? "#C5BFB1" : row.color}
+              rx="4"
+              fill={row.value === 0 ? "#CBD5E1" : row.color}
             />
             <text
               x={padLeft + w + 10}
               y={y + barH / 2 + 4}
-              fill="#16201B"
+              fill="#0F172A"
               fontSize="11.5"
               fontWeight="600"
               fontFamily="JetBrains Mono, Consolas, monospace"
@@ -98,21 +98,21 @@ export function ComparisonChart({
               {row.value} {row.value === 1 ? "conflict" : "conflicts"}
             </text>
             {row.isProposed && delta !== 0 && (
-              <g transform={`translate(${padLeft + w + 88}, ${y + 2})`}>
+              <g transform={`translate(${padLeft + w + 90}, ${y + 2})`}>
                 <rect
                   x="0"
                   y="0"
-                  width="56"
+                  width="58"
                   height="18"
-                  rx="2"
-                  fill={delta > 0 ? "#F7ECE4" : "#E8F0EB"}
-                  stroke={delta > 0 ? "#D9B296" : "#C7D5CC"}
+                  rx="4"
+                  fill={delta > 0 ? "#FFFBEB" : "#F0FDF4"}
+                  stroke={delta > 0 ? "#FCD34D" : "#86EFAC"}
                 />
                 <text
-                  x="28"
+                  x="29"
                   y="12.5"
                   textAnchor="middle"
-                  fill={delta > 0 ? "#A45A2F" : "#163A2C"}
+                  fill={delta > 0 ? "#B45309" : "#15803D"}
                   fontSize="10"
                   fontWeight="600"
                   fontFamily="JetBrains Mono, Consolas, monospace"

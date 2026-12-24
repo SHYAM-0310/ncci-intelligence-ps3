@@ -141,7 +141,7 @@ export function ClaimAdjudicationPage({
       if (err.status === 0) return `Backend unreachable: ${err.detail}`;
       return `HTTP ${err.status}: ${err.detail}`;
     }
-    return "Unexpected error while calling /api/v1/claims/process.";
+    return "Unexpected error while evaluating the claim.";
   };
 
   const handleEvaluate = async () => {
@@ -210,10 +210,10 @@ export function ClaimAdjudicationPage({
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">02 · Claims Investigation Workspace</div>
+          <div className="page-eyebrow">Operations</div>
           <h2>Live Adjudication</h2>
           <p>
-            Submit a claim directly to <span className="mono">POST /api/v1/claims/process</span>. Official CMS rules run by default; published custom overlays require explicit opt-in.
+            Evaluate a single claim interactively against official CMS NCCI rules. Multi-claim batch streams are also supported by the rules engine.
           </p>
         </div>
         <div className="btn-row" style={{ marginTop: 0 }}>
@@ -356,7 +356,7 @@ export function ClaimAdjudicationPage({
               />
               <span>
                 <strong>Mode A — CMS Only</strong><br />
-                <span className="muted mono" style={{ fontSize: 10.5 }}>default · apply_custom_overlay: false</span>
+                <span className="muted" style={{ fontSize: 11 }}>Default · Official CMS rules only</span>
               </span>
             </label>
             <label className={`mode-option${mode === "cms_plus_custom" ? " selected" : ""}`}>
@@ -368,7 +368,7 @@ export function ClaimAdjudicationPage({
               />
               <span>
                 <strong>Mode B — CMS + Published Custom Rules</strong><br />
-                <span className="muted mono" style={{ fontSize: 10.5 }}>opt-in · apply_custom_overlay: true</span>
+                <span className="muted" style={{ fontSize: 11 }}>Opt-in · Adds published custom rules separately</span>
               </span>
             </label>
           </div>
@@ -393,7 +393,7 @@ export function ClaimAdjudicationPage({
               </div>
               <div className="empty-state" style={{ padding: "48px 24px" }}>
                 <strong>Ready for live claim adjudication</strong>
-                Submit a claim in CMS Only mode (default), opt into CMS + Published Custom Rules, or run Compare Both Modes to execute two real API calls side by side.
+                Submit a claim in CMS Only mode, opt in to include published custom rules, or click Compare Both Modes to run both evaluations side by side.
               </div>
             </section>
           )}

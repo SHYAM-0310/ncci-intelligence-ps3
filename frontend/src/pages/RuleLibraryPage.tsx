@@ -85,9 +85,9 @@ export function RuleLibraryPage({ selectedRuleId, onSelectRule, onNavigate }: Ru
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">05 · Indexed Rule Catalog</div>
+          <div className="page-eyebrow">Custom Rules</div>
           <h2>Rule Library</h2>
-          <p>Search custom-authored rules and inspect immutable append-only version lineage.</p>
+          <p>Browse your custom-authored rules and version history. Official read-only CMS rules are under CMS Reference.</p>
         </div>
         <div className="btn-row" style={{ marginTop: 0 }}>
           <button type="button" className="btn btn-primary" onClick={() => onNavigate("editor")}>
@@ -155,16 +155,21 @@ export function RuleLibraryPage({ selectedRuleId, onSelectRule, onNavigate }: Ru
             <strong>{hasFilters ? "No rules match the current filters" : "No custom rules authored yet"}</strong>
             {hasFilters
               ? "Try broadening or clearing your filter criteria to see available drafts."
-              : "Use Rule Studio to parse plain-language instructions and save your first versioned rule draft."}
+              : "This library stores only custom rules you create (official 9.02M PTP and 67.1K MUE CMS rules are already loaded under CMS Reference). Create your first draft in Rule Studio."}
             <div className="btn-row" style={{ justifyContent: "center", marginTop: 12 }}>
               {hasFilters ? (
                 <button type="button" className="btn" onClick={clearFilters}>
                   Clear Filters
                 </button>
               ) : (
-                <button type="button" className="btn btn-primary" onClick={() => onNavigate("editor")}>
-                  Open Rule Studio
-                </button>
+                <>
+                  <button type="button" className="btn btn-primary" onClick={() => onNavigate("editor")}>
+                    Open Rule Studio
+                  </button>
+                  <button type="button" className="btn" onClick={() => onNavigate("cms")}>
+                    View CMS Reference
+                  </button>
+                </>
               )}
             </div>
           </div>

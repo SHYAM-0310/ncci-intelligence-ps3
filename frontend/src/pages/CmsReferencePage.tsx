@@ -46,9 +46,9 @@ export function CmsReferencePage() {
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">08 · Institutional Data &amp; Provenance Dossier</div>
+          <div className="page-eyebrow">Official Data</div>
           <h2>CMS Reference</h2>
-          <p>Authoritative read-only CMS NCCI PTP and MUE baseline tables loaded in memory. Editing is disabled by design.</p>
+          <p>Read-only official CMS NCCI PTP and MUE tables loaded in memory. These baseline tables cannot be edited or deleted.</p>
         </div>
         <button type="button" className="btn" onClick={() => void load()} disabled={loading}>
           Refresh

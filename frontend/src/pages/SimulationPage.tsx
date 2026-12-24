@@ -213,9 +213,9 @@ export function SimulationPage({
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">04 · Threshold &amp; Delta Briefing</div>
+          <div className="page-eyebrow">Custom Rules · Step 3 of 3</div>
           <h2>Impact Analysis</h2>
-          <p>Read-only before/after simulation comparing the unmodified CMS baseline against your proposed custom rule overlay.</p>
+          <p>Preview before/after outcomes on a sample of up to 500 claims comparing official CMS rules against your proposed rule, then approve and publish.</p>
         </div>
         <button type="button" className="btn btn-ghost" onClick={() => onNavigate("published")}>
           Release Management →
@@ -453,7 +453,7 @@ export function SimulationPage({
       {/* Calm Staged Governance Bar */}
       <div className="governance-bar">
         <div className="governance-note">
-          Simulation is read-only and isolated from live <span className="mono">/api/v1/claims/process</span>.
+          Simulation is read-only and never modifies live adjudication or official CMS tables.
         </div>
         <div className="btn-row" style={{ marginTop: 0 }}>
           <button type="button" className="btn" disabled={!canApprove || busy} onClick={() => setApproveOpen(true)}>

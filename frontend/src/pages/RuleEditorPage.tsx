@@ -176,9 +176,9 @@ export function RuleEditorPage({ onRuleCreated, onNotify, onNavigate }: RuleEdit
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">03 · Technical Authoring Environment</div>
+          <div className="page-eyebrow">Custom Rules · Step 1 of 3</div>
           <h2>Rule Studio</h2>
-          <p>Deterministic natural-language parsing into structured, immutable draft specifications. Zero runtime LLM calls and zero auto-publication.</p>
+          <p>Parse plain-English instructions into structured, versioned draft rules. Uses a deterministic parser (no runtime LLM, no auto-publish).</p>
         </div>
         <span className="badge badge-stone">Deterministic Parser</span>
       </div>

@@ -79,9 +79,9 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">07 · Chronological Audit &amp; Snapshot Registry</div>
+          <div className="page-eyebrow">Custom Rules</div>
           <h2>Release Management</h2>
-          <p>Active immutable custom-rule overlay snapshot and append-only publication &amp; rollback lineage.</p>
+          <p>View the active published custom-rule overlay snapshot, full version history, and safely roll back to any prior snapshot.</p>
         </div>
         <button type="button" className="btn" onClick={() => void load()} disabled={loading}>
           Refresh
@@ -102,7 +102,7 @@ export function PublishedRulesPage({ onOverlayChanged, onNotify }: PublishedRule
           <div className="sheet-header">
             <div>
               <h3>Active Custom Overlay Snapshot</h3>
-              <div className="muted">Isolated from live <span className="mono">/api/v1/claims/process</span> and official CMS baseline</div>
+              <div className="muted">Isolated from official CMS rules and applied only when explicitly opted in</div>
             </div>
             {active && <StatusBadge value={active.event_type} />}
           </div>

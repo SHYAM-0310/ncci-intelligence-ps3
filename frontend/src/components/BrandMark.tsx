@@ -4,16 +4,15 @@ interface BrandMarkProps {
 }
 
 /**
- * NCCI INTELLIGENCE — Editorial Botanical Crest / Lineage Fork.
- * Three precision nodes linked by directed rule paths representing
- * PTP pair directionality, quarterly branching, and immutable lineage.
+ * NCCI Intelligence — Clean enterprise mark representing directed
+ * PTP code pairs and versioned rule governance.
  */
 export function BrandMark({ size = 28, variant = "forest" }: BrandMarkProps) {
-  const frameBg = variant === "forest" ? "#163A2C" : "#FDFCFA";
-  const frameStroke = variant === "forest" ? "#163A2C" : "#C7D5CC";
-  const primary = variant === "forest" ? "#F6F4EE" : "#163A2C";
-  const accent = variant === "forest" ? "#D29B74" : "#A45A2F";
-  const nodeBg = variant === "forest" ? "#163A2C" : "#FDFCFA";
+  const frameBg = variant === "forest" ? "#1E3454" : "#FFFFFF";
+  const frameStroke = variant === "forest" ? "#2E4A73" : "#CBD5E1";
+  const primary = variant === "forest" ? "#FFFFFF" : "#132238";
+  const accent = variant === "forest" ? "#F97316" : "#E05A1E";
+  const nodeBg = variant === "forest" ? "#1E3454" : "#FFFFFF";
 
   return (
     <svg
@@ -24,27 +23,25 @@ export function BrandMark({ size = 28, variant = "forest" }: BrandMarkProps) {
       aria-hidden="true"
       style={{ flexShrink: 0, display: "block" }}
     >
-      <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3" fill={frameBg} stroke={frameStroke} strokeWidth="1.5" />
-      {/* Directed rule spine & branch */}
+      <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7" fill={frameBg} stroke={frameStroke} strokeWidth="1.25" />
       <path
-        d="M8.5 22.5L15.5 16M15.5 16L23.5 9.5M15.5 16L23.5 22.5"
+        d="M9 22L15.5 16M15.5 16L23 10M15.5 16L23 22"
         stroke={primary}
-        strokeWidth="1.65"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M8.5 9.5L15.5 16"
+        d="M9 10L15.5 16"
         stroke={accent}
-        strokeWidth="1.65"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
-      {/* Precision nodes */}
-      <circle cx="8.5" cy="9.5" r="2.6" fill={accent} />
-      <circle cx="8.5" cy="22.5" r="2.35" fill={nodeBg} stroke={primary} strokeWidth="1.6" />
-      <circle cx="15.5" cy="16" r="2.6" fill={nodeBg} stroke={primary} strokeWidth="1.65" />
-      <circle cx="23.5" cy="9.5" r="2.35" fill={nodeBg} stroke={primary} strokeWidth="1.6" />
-      <circle cx="23.5" cy="22.5" r="2.4" fill={accent} />
+      <circle cx="9" cy="10" r="2.4" fill={accent} />
+      <circle cx="9" cy="22" r="2.2" fill={nodeBg} stroke={primary} strokeWidth="1.7" />
+      <circle cx="15.5" cy="16" r="2.4" fill={primary} />
+      <circle cx="23" cy="10" r="2.2" fill={nodeBg} stroke={primary} strokeWidth="1.7" />
+      <circle cx="23" cy="22" r="2.3" fill={accent} />
     </svg>
   );
 }

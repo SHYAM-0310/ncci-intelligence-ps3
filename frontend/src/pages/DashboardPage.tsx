@@ -88,50 +88,76 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
 
   return (
     <div>
-      {/* Executive Briefing Hero — Asymmetric Swiss Composition */}
-      <section className="hero-editorial">
+      {/* Compact Enterprise Page Header */}
+      <div className="page-header">
         <div>
-          <div className="hero-eyebrow">01 · Executive Intelligence Briefing</div>
-          <h1>
-            Clarity in every claim.<br />
-            <em>Precision</em> in every rule.
-          </h1>
-          <p className="hero-lead">
-            Official CMS NCCI PTP &amp; MUE adjudication paired with isolated, versioned rule governance.
-            <span className="hero-disclosure">
-              Custom overlays are simulated and governed separately from live{" "}
-              <span className="mono">/api/v1/claims/process</span> unless explicitly opted in.
-            </span>
+          <div className="page-eyebrow">Operations</div>
+          <h1>Overview</h1>
+          <p>
+            Official CMS NCCI PTP &amp; MUE adjudication paired with isolated, versioned custom rule governance.
+            Custom rules remain separate and apply only when explicitly opted in.
           </p>
-          <div className="btn-row" style={{ marginTop: 0 }}>
-            <button type="button" className="btn btn-primary" onClick={() => onNavigate("editor")}>
-              Open Rule Studio
-            </button>
-            <button type="button" className="btn" onClick={() => onNavigate("adjudicate")}>
-              Live Adjudication
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => void load()} disabled={loading}>
-              Refresh
-            </button>
+        </div>
+        <div className="btn-row" style={{ marginTop: 0 }}>
+          <button type="button" className="btn btn-primary" onClick={() => onNavigate("adjudicate")}>
+            Check a Claim
+          </button>
+          <button type="button" className="btn" onClick={() => onNavigate("editor")}>
+            New Custom Rule
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => void load()} disabled={loading}>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* 4 Scannable KPI Summary Cards */}
+      <section className="overview-kpis" aria-label="Key system metrics">
+        <div className="kpi-card">
+          <div className="kpi-card-top">
+            <span className="kpi-card-label">1M Sparse Benchmark</span>
+            <span className="delta-tag">PASS · &lt;60s</span>
+          </div>
+          <div className="kpi-card-value primary">40.10s</div>
+          <div className="kpi-card-sub">24,940 lines/sec · 0 failed claims</div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-card-top">
+            <span className="kpi-card-label">Official CMS PTP Rows</span>
+            <span className="badge badge-stone">Read-Only</span>
+          </div>
+          <div className="kpi-card-value">
+            {cmsActive ? cmsActive.total_ptp_rows.toLocaleString() : loading ? "—" : "N/A"}
+          </div>
+          <div className="kpi-card-sub">
+            {cmsActive ? cmsActive.loaded_quarters.join(", ") : "4 full tables across 2 quarters"}
           </div>
         </div>
 
-        <div className="hero-monolith" aria-label="1 million claim-line sparse benchmark highlight">
-          <div>
-            <div className="hero-fig-label">Measured 1M Sparse Run 1</div>
-            <div className="hero-fig-primary">40.10s</div>
-            <div className="hero-fig-sub">1,000,000 synthetic claim lines · CMS-only engine</div>
-            <span className="delta-tag">−19.90s under 60.0s SLA</span>
+        <div className="kpi-card">
+          <div className="kpi-card-top">
+            <span className="kpi-card-label">Official CMS MUE Rows</span>
+            <span className="badge badge-stone">Read-Only</span>
           </div>
-          <div className="hero-mini-row">
-            <div>
-              <div className="hero-stat-num">24,940</div>
-              <div className="hero-stat-lbl">lines / second</div>
-            </div>
-            <div>
-              <div className="hero-stat-num">0</div>
-              <div className="hero-stat-lbl">failed claims</div>
-            </div>
+          <div className="kpi-card-value">
+            {cmsActive ? cmsActive.total_mue_rows.toLocaleString() : loading ? "—" : "N/A"}
+          </div>
+          <div className="kpi-card-sub">Practitioner, Hospital &amp; DME (6 tables)</div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-card-top">
+            <span className="kpi-card-label">Active Custom Overlay</span>
+            {activeOverlay && <span className="badge badge-sage mono">v{activeOverlay.version}</span>}
+          </div>
+          <div className="kpi-card-value">
+            {activeOverlay ? activeOverlay.rule_count : loading ? "—" : "0"}
+          </div>
+          <div className="kpi-card-sub">
+            {activeOverlay && activeOverlay.rule_count > 0
+              ? `${totalRules ?? 0} total custom rules authored`
+              : "No custom rules live yet (opt-in only)"}
           </div>
         </div>
       </section>
@@ -145,7 +171,7 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
             <div className="section-overline" style={{ marginBottom: 4 }}>Performance Verification</div>
             <h3>1,000,000 Claim-Line Throughput Benchmark</h3>
             <div className="muted" style={{ marginTop: 4 }}>
-              Verified artifacts: <span className="mono">docs/benchmarks/phase_d_1m_sparse_run&#123;1,2&#125;.json</span> · Cold load, pre-warm &amp; full JSON serialization excluded
+              Measured across 270,251 synthetic claims (1,000,000 lines) · Cold load, pre-warm &amp; full JSON serialization excluded
             </div>
           </div>
           <StatusBadge value="PASS" />

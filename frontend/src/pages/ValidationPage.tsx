@@ -103,9 +103,9 @@ export function ValidationPage({ selectedRuleId, onSelectRule, onNavigate, onNot
     <div>
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">06 · Conflict Verification Desk</div>
+          <div className="page-eyebrow">Custom Rules · Step 2 of 3</div>
           <h2>Validation Center</h2>
-          <p>Deterministic conflict detection against authoritative CMS NCCI tables and custom-rule versions.</p>
+          <p>Check draft rules for duplicates or conflicts against official CMS NCCI tables and existing custom rules.</p>
         </div>
         <button type="button" className="btn" onClick={() => void loadList()} disabled={listLoading}>
           Refresh

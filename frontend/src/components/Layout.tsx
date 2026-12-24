@@ -23,32 +23,35 @@ export type NavPage =
   | "published"
   | "cms";
 
+type NavGroup = "OPERATIONS" | "CUSTOM" | "DATA";
+
 const NAV_ITEMS: Array<{
   id: NavPage;
-  index: string;
+  step?: string;
   label: string;
-  group: "CORE" | "GOVERNANCE";
+  hint: string;
+  group: NavGroup;
   icon: ReactNode;
 }> = [
-  { id: "dashboard", index: "01", label: "Intelligence Overview", group: "CORE", icon: <IconDashboard /> },
-  { id: "adjudicate", index: "02", label: "Live Adjudication", group: "CORE", icon: <IconAdjudicate /> },
-  { id: "editor", index: "03", label: "Rule Studio", group: "CORE", icon: <IconEditor /> },
-  { id: "simulation", index: "04", label: "Impact Analysis", group: "CORE", icon: <IconSimulate /> },
-  { id: "library", index: "05", label: "Rule Library", group: "GOVERNANCE", icon: <IconLibrary /> },
-  { id: "validation", index: "06", label: "Validation Center", group: "GOVERNANCE", icon: <IconValidate /> },
-  { id: "published", index: "07", label: "Release Management", group: "GOVERNANCE", icon: <IconPublished /> },
-  { id: "cms", index: "08", label: "CMS Reference", group: "GOVERNANCE", icon: <IconDatabase /> },
+  { id: "dashboard", label: "Overview", hint: "System health, benchmark & summary", group: "OPERATIONS", icon: <IconDashboard /> },
+  { id: "adjudicate", label: "Live Adjudication", hint: "Check a single claim", group: "OPERATIONS", icon: <IconAdjudicate /> },
+  { id: "editor", step: "1", label: "Rule Studio", hint: "Write a custom rule draft", group: "CUSTOM", icon: <IconEditor /> },
+  { id: "validation", step: "2", label: "Validation Center", hint: "Check conflicts vs CMS", group: "CUSTOM", icon: <IconValidate /> },
+  { id: "simulation", step: "3", label: "Impact Analysis", hint: "Simulate, approve & publish", group: "CUSTOM", icon: <IconSimulate /> },
+  { id: "library", label: "Rule Library", hint: "Your custom rules & versions", group: "CUSTOM", icon: <IconLibrary /> },
+  { id: "published", label: "Release Management", hint: "Published snapshots & rollback", group: "CUSTOM", icon: <IconPublished /> },
+  { id: "cms", label: "CMS Reference", hint: "Read-only official CMS tables", group: "DATA", icon: <IconDatabase /> },
 ];
 
 const PAGE_LABELS: Record<NavPage, { section: string; title: string }> = {
-  dashboard: { section: "Briefing", title: "Intelligence Overview" },
-  adjudicate: { section: "Workspace", title: "Live Adjudication" },
-  editor: { section: "Authoring", title: "Rule Studio" },
-  simulation: { section: "Analysis", title: "Impact Analysis" },
-  library: { section: "Catalog", title: "Rule Library" },
-  validation: { section: "Verification", title: "Validation Center" },
-  published: { section: "Registry", title: "Release Management" },
-  cms: { section: "Provenance", title: "CMS Reference" },
+  dashboard: { section: "Operations", title: "Overview" },
+  adjudicate: { section: "Operations", title: "Live Adjudication" },
+  editor: { section: "Custom Rules", title: "Rule Studio" },
+  validation: { section: "Custom Rules", title: "Validation Center" },
+  simulation: { section: "Custom Rules", title: "Impact Analysis" },
+  library: { section: "Custom Rules", title: "Rule Library" },
+  published: { section: "Custom Rules", title: "Release Management" },
+  cms: { section: "Official Data", title: "CMS Reference" },
 };
 
 interface LayoutProps {
@@ -77,7 +80,7 @@ export function Layout({
     setMobileOpen(false);
   };
 
-  const renderGroup = (group: "CORE" | "GOVERNANCE", heading: string) => (
+  const renderGroup = (group: NavGroup, heading: string) => (
     <div className="nav-group">
       {!collapsed && <div className="nav-group-label">{heading}</div>}
       <ul className="nav-list">
@@ -87,12 +90,14 @@ export function Layout({
               type="button"
               className={`nav-btn${activePage === item.id ? " active" : ""}`}
               onClick={() => handleNav(item.id)}
-              title={collapsed ? item.label : undefined}
+              title={collapsed ? `${item.label} — ${item.hint}` : item.hint}
               aria-current={activePage === item.id ? "page" : undefined}
             >
-              {!collapsed && <span className="nav-idx">{item.index}</span>}
               {item.icon}
               {!collapsed && <span className="nav-text">{item.label}</span>}
+              {!collapsed && item.step && (
+                <span className="nav-step-pill" aria-hidden="true">{item.step}</span>
+              )}
             </button>
           </li>
         ))}
@@ -110,20 +115,21 @@ export function Layout({
         />
       )}
 
-      <aside className="sidebar" aria-label="Primary navigation rail">
+      <aside className="sidebar" aria-label="Primary navigation">
         <div className="brand">
           <BrandMark size={30} variant="forest" />
           {!collapsed && (
             <div className="brand-copy">
-              <div className="brand-name">NCCI INTELLIGENCE</div>
-              <div className="brand-tag">Payment Integrity · PS3</div>
+              <div className="brand-name">NCCI Intelligence</div>
+              <div className="brand-tag">Payment Integrity Console</div>
             </div>
           )}
         </div>
 
         <nav aria-label="Main navigation" className="rail-nav">
-          {renderGroup("CORE", "01–04  Workspace")}
-          {renderGroup("GOVERNANCE", "05–08  Governance")}
+          {renderGroup("OPERATIONS", "Operations")}
+          {renderGroup("CUSTOM", "Custom Rules")}
+          {renderGroup("DATA", "Official Data")}
         </nav>
 
         <div className="rail-bottom">
@@ -134,17 +140,17 @@ export function Layout({
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <IconCollapse flipped={collapsed} />
-            {!collapsed && <span>Compact rail</span>}
+            {!collapsed && <span>Collapse sidebar</span>}
           </button>
           {!collapsed && (
             <div className="rail-meta">
               <div className="rail-meta-row">
-                <span className="rail-meta-key">CMS BASELINE</span>
-                <span className="rail-meta-val">Read-Only</span>
+                <span className="rail-meta-key">CMS baseline</span>
+                <span className="rail-meta-val">Read-only</span>
               </div>
-              <div className="rail-meta-row">
-                <span className="rail-meta-key">ENDPOINT</span>
-                <span className="rail-meta-val mono">127.0.0.1:8000</span>
+              <div className="rail-meta-row" title="Local rules engine at http://127.0.0.1:8000">
+                <span className="rail-meta-key">Engine mode</span>
+                <span className="rail-meta-val">Local</span>
               </div>
             </div>
           )}
@@ -173,19 +179,32 @@ export function Layout({
           </div>
 
           <div className="topbar-telemetry">
-            <span className="telemetry-item" title={healthError ?? undefined}>
+            <span
+              className={`telemetry-item ${apiOk ? "status-pill-ok" : "status-pill-err"}`}
+              title={healthError ?? "FastAPI rules engine status"}
+            >
               <span className={`status-dot ${apiOk ? "ok" : "err"}`} />
-              API {apiOk ? "Online" : "Offline"}
+              {apiOk ? "API Online" : "API Offline"}
             </span>
-            <span className="telemetry-sep" aria-hidden="true" />
-            <span className="telemetry-item telemetry-hide-sm">
+            <span
+              className="telemetry-item telemetry-hide-sm"
+              title="Active read-only CMS rule snapshot loaded in memory"
+            >
               <span className="telemetry-lbl">CMS</span>
               <span className="mono">{health?.active_snapshot_id ?? "Unavailable"}</span>
             </span>
-            <span className="telemetry-sep telemetry-hide-sm" aria-hidden="true" />
-            <span className="telemetry-item">
+            <span
+              className="telemetry-item"
+              title={
+                activeOverlay
+                  ? `Custom rules overlay version v${activeOverlay.version} (${activeOverlay.rule_count} rules)`
+                  : "Custom rules overlay version"
+              }
+            >
               <span className="telemetry-lbl">Overlay</span>
-              <span className="mono">{activeOverlay ? `v${activeOverlay.version}` : "—"}</span>
+              <span className="mono">
+                {activeOverlay ? `v${activeOverlay.version} (${activeOverlay.rule_count})` : "—"}
+              </span>
             </span>
           </div>
         </header>
