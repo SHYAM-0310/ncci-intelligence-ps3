@@ -1,4 +1,4 @@
-# Judge Q&A — **NCCI INTELLIGENCE** (26 Technical Questions)
+# Justification of **NCCI INTELLIGENCE**
 
 ### CMS NCCI Domain & Correctness
 1. **How do you guarantee quarterly correctness?**  
