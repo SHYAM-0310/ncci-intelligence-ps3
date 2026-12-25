@@ -84,7 +84,7 @@ Expected `/health` output: `status: "ok"`, `active_bundle_available: true`, `act
 9. **Post-Rollback Verification:** Return to **Live Adjudication**, run **Mode B** on `DEMO-LIVE-001`, and confirm the rolled-back rule no longer fires (`0` custom findings).
 10. **CMS Reference:** Open **CMS Reference** to show all `4` PTP and `6` MUE tables are strictly read-only with no edit/delete controls.
 
-See [docs/submission/DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) for the exact timed 5-minute script.
+See [docs/submission/JUSTIFICATION.md](docs/submission/JUSTIFICATION.md) for technical and design rationale across key architecture and adjudication decisions.
 
 ---
 

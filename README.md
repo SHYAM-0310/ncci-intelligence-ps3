@@ -18,11 +18,9 @@ NCCI INTELLIGENCE is a local enterprise healthcare claims-integrity platform com
 | [PROJECT_OVERVIEW.md](docs/submission/PROJECT_OVERVIEW.md) | Problem statement, proposed solution, capabilities, stack |
 | [SYSTEM_ARCHITECTURE.md](docs/submission/SYSTEM_ARCHITECTURE.md) | Detailed component & provenance architecture |
 | [PERFORMANCE_REPORT.md](docs/submission/PERFORMANCE_REPORT.md) | 1M sparse benchmarks, Phase 16 overlay benchmark, exclusions |
-| [DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) | Timed 5-minute judge demonstration script |
-| [FINAL_PRESENTATION_NOTES.md](docs/submission/FINAL_PRESENTATION_NOTES.md) | 30s pitch, 2-min walkthrough, closing statement |
 | [DEMO_RECOVERY_PLAN.md](docs/submission/DEMO_RECOVERY_PLAN.md) | Safe recovery steps for live demo issues |
 | [KNOWN_LIMITATIONS.md](docs/submission/KNOWN_LIMITATIONS.md) | Honest data, security, and benchmark disclosures |
-| [JUDGE_QA.md](docs/submission/JUDGE_QA.md) | 26 technical judge Q&As |
+| [JUSTIFICATION.md](docs/submission/JUSTIFICATION.md) | Technical & design justification across 26 key decisions |
 | [SUBMISSION_MANIFEST.md](docs/submission/SUBMISSION_MANIFEST.md) | Complete artifact inventory & verification summary |
 | [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) | Local startup, API health check, troubleshooting |
 
@@ -179,7 +177,7 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 Set-Location frontend; npm run dev -- --host 127.0.0.1
 ```
 
-See [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) and [docs/submission/DEMO_SCRIPT.md](docs/submission/DEMO_SCRIPT.md) for the complete 5-minute demonstration guide.
+See [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) for the complete local startup and walkthrough guide.
 
 ---
 
@@ -191,6 +189,11 @@ See [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md) and [docs/submission/DEMO_SCRIPT.md](docs
 | **CMS NCCI MUE** (`2026_Q4` & `2027_Q1`) | Local only | `6` full tables (`67,137` rows) across `practitioner`, `hospital`, and `dme` |
 | **CMS DE-SynPUF Sample 1** (`2008–2010`) | Local only | `4` archives (Carrier `1A`/`1B`, Outpatient, Inpatient) used as benchmark seed pools |
 | **Historical NCCI (`2008–2010`)** | **Not available** | Not publicly published by CMS; strict mode rejects `2008–2010` DOS |
+
+> **Data Privacy, Licensing & Local Full-Data Verification:**
+> - **Zero real patient data (PHI):** Only official CMS reference rule tables and public synthetic DE-SynPUF / handcrafted demonstration records are used.
+> - **Why raw/processed CMS datasets are excluded from this repository:** Full CMS NCCI PTP tables require individual click-through acceptance of the **AMA CPT® End User Point and Click License Agreement**, and processed CMS/AMA Parquets and DE-SynPUF archives (`~2.5 GB`) cannot be redistributed in a public repository.
+> - **Full local verification passed:** Every single test case passes locally with all 10 full CMS rule tables loaded — **`137 passed, 0 failed`** across all `15` test modules (including all `34` `@pytest.mark.licensed_data` CMS accuracy, boundary, PTP, MUE, and end-to-end tests). In this public repository without the excluded licensed datasets, running `python -m pytest -m "not licensed_data" -q` passes **`103 passed, 34 deselected, 0 failed, 0 errors`**.
 
 See [docs/](docs/) and [datasets/manifests/](datasets/manifests/) for provenance metadata and SHA-256 verification records.
 

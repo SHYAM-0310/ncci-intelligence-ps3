@@ -1,4 +1,6 @@
-# Judge Q&A — **NCCI INTELLIGENCE** (26 Technical Questions)
+# Technical & Design Justification — **NCCI INTELLIGENCE**
+
+*Concise engineering and domain rationale covering 26 key architecture, accuracy, performance, data-licensing, and governance decisions. Note: all `137/137` test cases pass locally with the full CMS datasets loaded; raw/processed AMA-licensed CMS files are excluded from this public repository for licensing compliance (zero PHI / zero real patient data).*
 
 ### CMS NCCI Domain & Correctness
 1. **How do you guarantee quarterly correctness?**  

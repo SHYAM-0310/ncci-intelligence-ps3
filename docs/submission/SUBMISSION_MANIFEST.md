@@ -9,19 +9,24 @@
 1. `docs/submission/PROJECT_OVERVIEW.md`
 2. `docs/submission/SYSTEM_ARCHITECTURE.md`
 3. `docs/submission/PERFORMANCE_REPORT.md`
-4. `docs/submission/DEMO_SCRIPT.md`
+4. `docs/submission/DEMO_RECOVERY_PLAN.md`
 5. `docs/submission/KNOWN_LIMITATIONS.md`
-6. `docs/submission/JUDGE_QA.md`
+6. `docs/submission/JUSTIFICATION.md`
 7. `docs/submission/SUBMISSION_MANIFEST.md`
 
-Root guides: `README.md`, `DEMO_RUNBOOK.md`, `requirements.txt`, `.gitignore`.
+Root guides: `README.md`, `DEMO_RUNBOOK.md`, `requirements.txt`, `pytest.ini`, `.gitignore`.
 
-## 2. Official Dataset Inventory
+## 2. Official Dataset Inventory, Privacy & Licensing Status
+- **Zero PHI / Real Patient Data:** No real patient or protected health information is used anywhere in this project. All claim examples, benchmarks, and UI screenshots use synthetic data (`DEMO-LIVE-001`, DE-SynPUF Sample 1 pools, and documented synthetic overrides).
+- **Why datasets are excluded from the public Git repository:** Full CMS NCCI PTP tables require individual human acceptance of the **AMA CPT® End User Point and Click License Agreement**; processed CMS/AMA-derived Parquets and DE-SynPUF archives (`~2.5 GB` extracted) are therefore retained locally only and excluded via `.gitignore` for strict licensing compliance.
+- **Full-Data Local Verification:** All **`137/137` test cases pass locally** with all 10 full CMS rule tables present (`0` failures across `15` test modules, including all `34` tests marked `@pytest.mark.licensed_data`). Without the excluded datasets, evaluators can run `python -m pytest -m "not licensed_data" -q` (`103 passed, 34 deselected, 0 failures, 0 errors`).
+
+Local dataset counts (verified before exclusion):
 - **CMS NCCI PTP (`2026_Q4 v323r0` & `2027_Q1 v330r0`):** `18` source ZIPs (`16` full + `2` Q1 2027 change), `6` processed Parquets (`4` full = `9,020,318` rows + `2` quarterly-change audit deltas).
 - **CMS NCCI MUE (`2026_Q4` & `2027_Q1`):** `33` raw files, `6` processed Parquets (`67,137` rows across `practitioner`, `hospital`, `dme`).
 - **CMS DE-SynPUF Sample 1:** `4` source ZIP archives (Carrier `1A`/`1B`, Outpatient, Inpatient).
-- **Manifests:** `datasets/manifests/master_manifest.json`, `engine_readiness_report.json`, `final_validation_report.json`.
-- **Persistent Custom Rules DB:** `datasets/processed/custom_rules/custom_rules.db` (clean: `0` rows across all 4 tables).
+- **Manifests (included in repo):** `datasets/manifests/master_manifest.json`, `engine_readiness_report.json`, `final_validation_report.json`.
+- **Persistent Custom Rules DB:** `datasets/processed/custom_rules/custom_rules.db` (local only, gitignored).
 
 ## 3. Technology Stack
 - **Backend (`Python 3.11.1`):** `fastapi==0.115.12`, `uvicorn==0.34.2`, `pydantic==2.11.3`, `numpy==1.26.4`, `pyarrow==23.0.1`, `pandas==3.0.5`, `pytest==8.3.5`, `httpx==0.28.1`, stdlib `sqlite3`.
@@ -49,4 +54,4 @@ Set-Location frontend; npm run dev -- --host 127.0.0.1
 ```
 
 ## 6. Key Limitations
-See `docs/submission/KNOWN_LIMITATIONS.md` (`2008–2010` CMS unavailable, DE-SynPUF synthetic overrides, localhost-only without auth/RBAC, 1M benchmark is CMS-only sparse mode, verbose 1M projected at `~70.15s`, no Git repository initialized).
+See `docs/submission/KNOWN_LIMITATIONS.md` (`2008–2010` CMS unavailable, DE-SynPUF synthetic overrides, localhost-only without auth/RBAC, 1M benchmark is CMS-only sparse mode, verbose 1M projected at `~70.15s`, batch API uses `SINGLE_CLAIM` MUE scope, modifier `25` not in `NCCI_ASSOCIATED_MODIFIERS`).
