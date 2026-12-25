@@ -93,6 +93,41 @@ async function request<T>(
 export const apiClient = {
   getHealth: () => request<HealthResponse>("/health"),
 
+  // Distinguishes HTTP 503 { status: "unavailable", active_bundle_available: false }
+  // (backend live, no CMS Parquets loaded) from true network/server outages.
+  getHealthStatus: async (): Promise<{ health: HealthResponse; httpStatus: number }> => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+    try {
+      const res = await fetch(`${API_BASE_URL}/health`, {
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      const text = await res.text();
+      let parsed: unknown = null;
+      try {
+        parsed = text ? JSON.parse(text) : null;
+      } catch {
+        parsed = null;
+      }
+      if (parsed && typeof parsed === "object" && "status" in parsed && "active_bundle_available" in parsed) {
+        return { health: parsed as HealthResponse, httpStatus: res.status };
+      }
+      throw new ApiError(res.status, `HTTP ${res.status} error`);
+    } catch (err) {
+      if (err instanceof ApiError) throw err;
+      if (err instanceof DOMException && err.name === "AbortError") {
+        throw new ApiError(0, "Request timed out while contacting the backend API.");
+      }
+      throw new ApiError(
+        0,
+        `Unable to reach the backend API (${API_BASE_URL || "http://localhost:8000"}). Confirm the FastAPI server is running.`
+      );
+    } finally {
+      window.clearTimeout(timer);
+    }
+  },
+
   // CMS Rule Reference (strictly read-only)
   getCmsActive: () => request<ActiveRuleBundleResponse>("/api/v1/rules/active"),
   getCmsVersions: () => request<RuleVersionsResponse>("/api/v1/rules/versions"),

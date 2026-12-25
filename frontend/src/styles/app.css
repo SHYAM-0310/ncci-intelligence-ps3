@@ -471,6 +471,12 @@ button, input, select, textarea {
   color: var(--success);
 }
 
+.telemetry-item.status-pill-warn {
+  background: var(--copper-tint);
+  border-color: var(--copper-line);
+  color: var(--copper-deep);
+}
+
 .telemetry-item.status-pill-err {
   background: var(--oxblood-tint);
   border-color: var(--oxblood-line);
@@ -496,6 +502,10 @@ button, input, select, textarea {
 
 .status-dot.ok {
   background: var(--success);
+}
+
+.status-dot.warn {
+  background: var(--copper);
 }
 
 .status-dot.err {

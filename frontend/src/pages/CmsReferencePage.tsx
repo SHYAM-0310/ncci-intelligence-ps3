@@ -10,11 +10,13 @@ export function CmsReferencePage() {
   const [quarterFilter, setQuarterFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [cmsUnavailable, setCmsUnavailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setCmsUnavailable(false);
     try {
       const [vRes, aRes] = await Promise.all([
         apiClient.getCmsVersions(),
@@ -23,7 +25,11 @@ export function CmsReferencePage() {
       setVersions(vRes);
       setActive(aRes);
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Failed to load CMS rule metadata.");
+      if (err instanceof ApiError && err.status === 503) {
+        setCmsUnavailable(true);
+      } else {
+        setError(err instanceof ApiError ? err.detail : "Failed to load CMS rule metadata.");
+      }
     } finally {
       setLoading(false);
     }
@@ -55,6 +61,14 @@ export function CmsReferencePage() {
         </button>
       </div>
 
+      {cmsUnavailable && (
+        <div className="alert alert-warning">
+          <strong>Demo · No CMS Data:</strong> Official CMS NCCI PTP and MUE Parquet files
+          (9.02M PTP + 67.1K MUE rows) are excluded from this cloud deployment due to AMA CPT®
+          licensing and Free-tier memory limits. Run the backend locally with the licensed datasets
+          to inspect live table versions and checksums.
+        </div>
+      )}
       {error && <div className="alert alert-error">{error}</div>}
 
       {loading && !active ? (

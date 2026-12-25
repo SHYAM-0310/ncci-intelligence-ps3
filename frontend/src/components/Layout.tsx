@@ -55,9 +55,12 @@ const PAGE_LABELS: Record<NavPage, { section: string; title: string }> = {
   cms: { section: "Official Data", title: "CMS Reference" },
 };
 
+export type ApiMode = "checking" | "online" | "demo_no_cms" | "offline";
+
 interface LayoutProps {
   activePage: NavPage;
   onNavigate: (page: NavPage) => void;
+  apiMode: ApiMode;
   health: HealthResponse | null;
   healthError: string | null;
   activeOverlay: OverlaySnapshot | null;
@@ -67,6 +70,7 @@ interface LayoutProps {
 export function Layout({
   activePage,
   onNavigate,
+  apiMode,
   health,
   healthError,
   activeOverlay,
@@ -74,7 +78,34 @@ export function Layout({
 }: LayoutProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const apiOk = health?.status === "ok" && health.active_bundle_available;
+  const pillClass =
+    apiMode === "online"
+      ? "status-pill-ok"
+      : apiMode === "demo_no_cms"
+      ? "status-pill-warn"
+      : apiMode === "checking"
+      ? ""
+      : "status-pill-err";
+  const dotClass =
+    apiMode === "online"
+      ? "ok"
+      : apiMode === "demo_no_cms"
+      ? "warn"
+      : apiMode === "checking"
+      ? ""
+      : "err";
+  const statusLabel =
+    apiMode === "online"
+      ? "API Online"
+      : apiMode === "demo_no_cms"
+      ? "Demo · No CMS Data"
+      : apiMode === "checking"
+      ? "Connecting…"
+      : "API Offline";
+  const statusTitle =
+    apiMode === "demo_no_cms"
+      ? "Backend API is online for custom-rule workflows; official CMS PTP/MUE Parquet tables are not loaded in this cloud demo."
+      : healthError ?? "FastAPI rules engine status";
 
   const handleNav = (id: NavPage) => {
     onNavigate(id);
@@ -181,18 +212,24 @@ export function Layout({
 
           <div className="topbar-telemetry">
             <span
-              className={`telemetry-item ${apiOk ? "status-pill-ok" : "status-pill-err"}`}
-              title={healthError ?? "FastAPI rules engine status"}
+              className={`telemetry-item ${pillClass}`}
+              title={statusTitle}
             >
-              <span className={`status-dot ${apiOk ? "ok" : "err"}`} />
-              {apiOk ? "API Online" : "API Offline"}
+              {dotClass && <span className={`status-dot ${dotClass}`} />}
+              {statusLabel}
             </span>
             <span
               className="telemetry-item telemetry-hide-sm"
-              title="Active read-only CMS rule snapshot loaded in memory"
+              title={
+                apiMode === "demo_no_cms"
+                  ? "CMS PTP/MUE Parquet files are excluded from the cloud demo due to AMA CPT licensing and Free-tier RAM limits."
+                  : "Active read-only CMS rule snapshot loaded in memory"
+              }
             >
               <span className="telemetry-lbl">CMS</span>
-              <span className="mono">{health?.active_snapshot_id ?? "Unavailable"}</span>
+              <span className="mono">
+                {health?.active_snapshot_id ?? (apiMode === "demo_no_cms" ? "Not Loaded" : apiMode === "checking" ? "…" : "Unavailable")}
+              </span>
             </span>
             <span
               className="telemetry-item"

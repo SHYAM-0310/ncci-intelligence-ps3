@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Layout, type NavPage } from "./components/Layout";
+import { Layout, type ApiMode, type NavPage } from "./components/Layout";
 import { ToastStack, type ToastItem } from "./components/Toast";
 import { ClaimAdjudicationPage } from "./pages/ClaimAdjudicationPage";
 import { CmsReferencePage } from "./pages/CmsReferencePage";
@@ -15,6 +15,7 @@ import type { HealthResponse, OverlaySnapshot } from "./types/api";
 export default function App() {
   const [page, setPage] = useState<NavPage>("dashboard");
   const [selectedRuleId, setSelectedRuleId] = useState<string | null>(null);
+  const [apiMode, setApiMode] = useState<ApiMode>("checking");
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
   const [activeOverlay, setActiveOverlay] = useState<OverlaySnapshot | null>(null);
@@ -34,18 +35,42 @@ export default function App() {
   }, []);
 
   const refreshStatus = useCallback(async () => {
-    try {
-      const [h, ov] = await Promise.all([
-        apiClient.getHealth(),
-        apiClient.getActivePublication(),
-      ]);
-      setHealth(h);
-      setActiveOverlay(ov);
-      setHealthError(null);
-    } catch (err) {
-      setHealth(null);
-      setHealthError(err instanceof ApiError ? err.detail : "Backend unreachable.");
+    const [hRes, ovRes] = await Promise.allSettled([
+      apiClient.getHealthStatus(),
+      apiClient.getActivePublication(),
+    ]);
+
+    const overlay = ovRes.status === "fulfilled" ? ovRes.value : null;
+    if (overlay) {
+      setActiveOverlay(overlay);
     }
+
+    if (hRes.status === "fulfilled") {
+      const { health: h } = hRes.value;
+      setHealth(h);
+      if (h.status === "ok" && h.active_bundle_available) {
+        setApiMode("online");
+        setHealthError(null);
+      } else {
+        setApiMode("demo_no_cms");
+        setHealthError(null);
+      }
+      return;
+    }
+
+    // If /health failed transiently (e.g. cold-start) but custom-rule API responded 200,
+    // backend is reachable in cloud demo mode without CMS data.
+    if (overlay) {
+      setHealth(null);
+      setApiMode("demo_no_cms");
+      setHealthError(null);
+      return;
+    }
+
+    setHealth(null);
+    setActiveOverlay(null);
+    setApiMode("offline");
+    setHealthError(hRes.reason instanceof ApiError ? hRes.reason.detail : "Backend unreachable.");
   }, []);
 
   useEffect(() => {
@@ -60,13 +85,23 @@ export default function App() {
     <Layout
       activePage={page}
       onNavigate={setPage}
+      apiMode={apiMode}
       health={health}
       healthError={healthError}
       activeOverlay={activeOverlay}
     >
-      {healthError && (
+      {apiMode === "offline" && healthError && (
         <div className="alert alert-error">
           <strong>Backend Connection Issue:</strong> {healthError}
+        </div>
+      )}
+
+      {apiMode === "demo_no_cms" && (
+        <div className="alert alert-warning">
+          <strong>Demo · No CMS Data:</strong> Backend API is live for custom-rule workflows
+          (Rule Studio, Rule Library, Release Management). Official CMS PTP/MUE Parquet tables
+          are excluded from this cloud demo (AMA CPT® licensing &amp; Free-tier RAM limit) —
+          run locally with licensed datasets for full claim adjudication.
         </div>
       )}
 
@@ -75,6 +110,7 @@ export default function App() {
       )}
       {page === "adjudicate" && (
         <ClaimAdjudicationPage
+          apiMode={apiMode}
           activeOverlay={activeOverlay}
           onNotify={pushToast}
           onNavigate={setPage}

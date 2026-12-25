@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CopyableMono } from "../components/CopyableMono";
-import type { NavPage } from "../components/Layout";
+import type { ApiMode, NavPage } from "../components/Layout";
 import { StatusBadge } from "../components/StatusBadge";
 import { apiClient, ApiError } from "../services/apiClient";
 import type {
@@ -11,6 +11,7 @@ import type {
 } from "../types/api";
 
 interface ClaimAdjudicationPageProps {
+  apiMode?: ApiMode;
   activeOverlay: OverlaySnapshot | null;
   onNotify: (kind: "success" | "error" | "info", message: string) => void;
   onNavigate: (page: NavPage) => void;
@@ -46,6 +47,7 @@ function getCmsExplanations(resp: ClaimProcessResponse): Array<Record<string, un
 }
 
 export function ClaimAdjudicationPage({
+  apiMode,
   activeOverlay,
   onNotify,
   onNavigate,
@@ -137,7 +139,11 @@ export function ClaimAdjudicationPage({
     if (err instanceof ApiError) {
       if (err.status === 400) return `Validation error (HTTP 400): ${err.detail}`;
       if (err.status === 422) return `Schema validation error (HTTP 422): ${err.detail}`;
-      if (err.status === 503) return `Service unavailable (HTTP 503): ${err.detail}`;
+      if (err.status === 503) {
+        return apiMode === "demo_no_cms"
+          ? "Claim adjudication requires the official CMS PTP/MUE Parquet tables, which are excluded from this cloud demo. Run locally with licensed datasets to adjudicate claims."
+          : `Service unavailable (HTTP 503): ${err.detail}`;
+      }
       if (err.status === 0) return `Backend unreachable: ${err.detail}`;
       return `HTTP ${err.status}: ${err.detail}`;
     }

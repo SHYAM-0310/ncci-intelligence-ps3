@@ -47,29 +47,50 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
   const [activeOverlay, setActiveOverlay] = useState<OverlaySnapshot | null>(null);
   const [publications, setPublications] = useState<OverlaySnapshot[]>([]);
   const [cmsActive, setCmsActive] = useState<ActiveRuleBundleResponse | null>(null);
+  const [cmsUnavailable, setCmsUnavailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
-    try {
-      const [listRes, activeRes, pubsRes, cmsRes] = await Promise.all([
-        apiClient.listCustomRules({ limit: 200 }),
-        apiClient.getActivePublication(),
-        apiClient.listPublications(),
-        apiClient.getCmsActive(),
-      ]);
-      setRules(listRes.items);
-      setTotalRules(listRes.total);
-      setActiveOverlay(activeRes);
-      setPublications(pubsRes.publications);
-      setCmsActive(cmsRes);
-    } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Failed to load overview data.");
-    } finally {
-      setLoading(false);
+    setCmsUnavailable(false);
+    const [listRes, activeRes, pubsRes, cmsRes] = await Promise.allSettled([
+      apiClient.listCustomRules({ limit: 200 }),
+      apiClient.getActivePublication(),
+      apiClient.listPublications(),
+      apiClient.getCmsActive(),
+    ]);
+
+    if (listRes.status === "fulfilled") {
+      setRules(listRes.value.items);
+      setTotalRules(listRes.value.total);
     }
+    if (activeRes.status === "fulfilled") {
+      setActiveOverlay(activeRes.value);
+    }
+    if (pubsRes.status === "fulfilled") {
+      setPublications(pubsRes.value.publications);
+    }
+    if (cmsRes.status === "fulfilled") {
+      setCmsActive(cmsRes.value);
+    } else if (cmsRes.reason instanceof ApiError && cmsRes.reason.status === 503) {
+      setCmsActive(null);
+      setCmsUnavailable(true);
+    }
+
+    const nonCmsErrors = [listRes, activeRes, pubsRes].filter(
+      (r): r is PromiseRejectedResult => r.status === "rejected"
+    );
+    if (nonCmsErrors.length > 0) {
+      const first = nonCmsErrors[0].reason;
+      setError(first instanceof ApiError ? first.detail : "Failed to load overview data.");
+    } else if (cmsRes.status === "rejected" && !(cmsRes.reason instanceof ApiError && cmsRes.reason.status === 503)) {
+      const reason = cmsRes.reason;
+      setError(reason instanceof ApiError ? reason.detail : "Failed to load CMS baseline.");
+    }
+
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -125,25 +146,37 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
         <div className="kpi-card">
           <div className="kpi-card-top">
             <span className="kpi-card-label">Official CMS PTP Rows</span>
-            <span className="badge badge-stone">Read-Only</span>
+            <span className={`badge ${cmsUnavailable ? "badge-copper" : "badge-stone"}`}>
+              {cmsUnavailable ? "Demo · Not Loaded" : "Read-Only"}
+            </span>
           </div>
           <div className="kpi-card-value">
             {cmsActive ? cmsActive.total_ptp_rows.toLocaleString() : loading ? "—" : "N/A"}
           </div>
           <div className="kpi-card-sub">
-            {cmsActive ? cmsActive.loaded_quarters.join(", ") : "4 full tables across 2 quarters"}
+            {cmsActive
+              ? cmsActive.loaded_quarters.join(", ")
+              : cmsUnavailable
+              ? "Run locally for 9.02M licensed PTP rows"
+              : "4 full tables across 2 quarters"}
           </div>
         </div>
 
         <div className="kpi-card">
           <div className="kpi-card-top">
             <span className="kpi-card-label">Official CMS MUE Rows</span>
-            <span className="badge badge-stone">Read-Only</span>
+            <span className={`badge ${cmsUnavailable ? "badge-copper" : "badge-stone"}`}>
+              {cmsUnavailable ? "Demo · Not Loaded" : "Read-Only"}
+            </span>
           </div>
           <div className="kpi-card-value">
             {cmsActive ? cmsActive.total_mue_rows.toLocaleString() : loading ? "—" : "N/A"}
           </div>
-          <div className="kpi-card-sub">Practitioner, Hospital &amp; DME (6 tables)</div>
+          <div className="kpi-card-sub">
+            {cmsUnavailable
+              ? "Run locally for 67.1K licensed MUE rows"
+              : "Practitioner, Hospital & DME (6 tables)"}
+          </div>
         </div>
 
         <div className="kpi-card">
@@ -229,7 +262,13 @@ export function DashboardPage({ onNavigate, onSelectRule }: DashboardPageProps) 
               </div>
             </div>
           ) : (
-            <div className="empty-state">{loading ? "Loading CMS baseline…" : "CMS metadata unavailable."}</div>
+            <div className="empty-state">
+              {loading
+                ? "Loading CMS baseline…"
+                : cmsUnavailable
+                ? "CMS baseline Parquet files are not loaded in this cloud demo. Run locally with licensed datasets to inspect live tables."
+                : "CMS metadata unavailable."}
+            </div>
           )}
         </section>
 
