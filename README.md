@@ -41,6 +41,12 @@ All screenshots below are captured directly from the running application using *
 ### Rule Studio (Split-Screen Authoring)
 ![Rule Studio](docs/assets/rule_studio.png)
 
+### Validation Center (Conflict & Duplicate Checks)
+![Validation Center](docs/assets/validation_center.png)
+
+### Impact Analysis (Before / After Simulation)
+![Impact Analysis](docs/assets/impact_analysis.png)
+
 ### Rule Library (Immutable Version Lineage)
 ![Rule Library](docs/assets/rule_library.png)
 
