@@ -11,6 +11,17 @@ NCCI INTELLIGENCE is a local enterprise healthcare claims-integrity platform com
 
 ---
 
+## Live Demo (Cloud)
+
+| Component | URL | Notes |
+|---|---|---|
+| **Web Application (Vercel)** | https://ncci-intelligence-ps3.vercel.app | Open this link to view the app — it connects automatically to the backend below |
+| **API & Swagger Docs (Render)** | https://ncci-intelligence-ps3.onrender.com/docs | Base API URL: `https://ncci-intelligence-ps3.onrender.com` |
+
+> **Cloud Demo Scope:** The hosted free-tier deployment runs the full UI, API docs, and custom-rule drafting/parsing APIs. Because AMA CPT®-licensed CMS PTP/MUE Parquet files are excluded from GitHub (and loading all `9.02M` rows exceeds Render Free tier's 512 MB RAM), live CMS adjudication endpoints return `503` in the cloud deployment. Run locally with the licensed datasets for full CMS adjudication, simulation, hot-reload, and the `137/137` pytest suite. Render Free sleeps when idle, so the first request after inactivity may take ~30–60 seconds to wake up.
+
+---
+
 ## Submission Guide (Quick Links)
 
 | Document | Contents |
