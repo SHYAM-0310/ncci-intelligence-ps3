@@ -1,6 +1,10 @@
+<<<<<<<< HEAD:docs/submission/JUSTIFICATION.md
 # Technical & Design Justification — **NCCI INTELLIGENCE**
 
 *Concise engineering and domain rationale covering 26 key architecture, accuracy, performance, data-licensing, and governance decisions. Note: all `137/137` test cases pass locally with the full CMS datasets loaded; raw/processed AMA-licensed CMS files are excluded from this public repository for licensing compliance (zero PHI / zero real patient data).*
+========
+# Justification of **NCCI INTELLIGENCE**
+>>>>>>>> 0ccd6ca241fadb37d4142c38aab03492d8f66f11:docs/submission/Justification_NCCI.md
 
 ### CMS NCCI Domain & Correctness
 1. **How do you guarantee quarterly correctness?**  
