@@ -25,16 +25,17 @@ logger = logging.getLogger(__name__)
 _DEFAULT_CORS_ORIGINS: tuple[str, ...] = (
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://localhost:5173",
 )
 
 
 def _resolve_cors_origins(explicit_origins: Sequence[str] | None) -> list[str]:
     if explicit_origins is not None:
-        return [o.strip() for o in explicit_origins if o.strip() and o.strip() != "*"]
-    env_val = os.getenv("EXL_CORS_ORIGINS", "")
+        return [o.strip().rstrip("/") for o in explicit_origins if o.strip() and o.strip() != "*"]
+    env_val = os.getenv("ALLOWED_ORIGINS") or os.getenv("EXL_CORS_ORIGINS") or ""
     if not env_val.strip():
         return list(_DEFAULT_CORS_ORIGINS)
-    return [o.strip() for o in env_val.split(",") if o.strip() and o.strip() != "*"]
+    return [o.strip().rstrip("/") for o in env_val.split(",") if o.strip() and o.strip() != "*"]
 
 
 def create_app(

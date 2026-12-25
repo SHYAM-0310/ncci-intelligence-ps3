@@ -10,7 +10,7 @@ beautifulsoup4==4.13.4
 pyarrow==23.0.1
 numpy==1.26.4
 fastapi==0.115.12
-uvicorn==0.34.2
+uvicorn[standard]==0.34.2
 pydantic==2.11.3
 
 # Testing

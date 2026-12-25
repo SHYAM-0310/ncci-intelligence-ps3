@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { API_BASE_URL } from "../services/apiClient";
 import type { HealthResponse, OverlaySnapshot } from "../types/api";
 import { BrandMark } from "./BrandMark";
 import {
@@ -148,9 +149,9 @@ export function Layout({
                 <span className="rail-meta-key">CMS baseline</span>
                 <span className="rail-meta-val">Read-only</span>
               </div>
-              <div className="rail-meta-row" title="Local rules engine at http://127.0.0.1:8000">
+              <div className="rail-meta-row" title={API_BASE_URL || "Local rules engine (same-origin proxy)"}>
                 <span className="rail-meta-key">Engine mode</span>
-                <span className="rail-meta-val">Local</span>
+                <span className="rail-meta-val">{API_BASE_URL ? "Remote" : "Local"}</span>
               </div>
             </div>
           )}

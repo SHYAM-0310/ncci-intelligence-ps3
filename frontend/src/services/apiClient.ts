@@ -21,8 +21,12 @@ import type {
 } from "../types/api";
 
 // Empty string in Vite dev mode uses the same-origin proxy to http://127.0.0.1:8000.
-// Can be overridden via VITE_API_BASE_URL for direct API connections.
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+// In production (e.g., Vercel), set VITE_API_URL to your deployed backend origin.
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  import.meta.env.VITE_API_BASE_URL ||
+  ""
+).replace(/\/$/, "");
 export const DEFAULT_TIMEOUT_MS = 15_000;
 
 export class ApiError extends Error {
@@ -79,7 +83,7 @@ async function request<T>(
     }
     throw new ApiError(
       0,
-      `Unable to reach the backend API (${API_BASE_URL || "http://127.0.0.1:8000"}). Confirm the FastAPI server is running.`
+      `Unable to reach the backend API (${API_BASE_URL || "http://localhost:8000"}). Confirm the FastAPI server is running.`
     );
   } finally {
     window.clearTimeout(timer);
